@@ -1,0 +1,377 @@
+{
+  "info": {
+    "name": "VillageNova Backend API",
+    "description": "API collection for VillageNova (Auth, Products, Seller Management, Orders, Notifications, Cloudinary Upload).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:5000/api" },
+    { "key": "token", "value": "" },
+    { "key": "productId", "value": "" },
+    { "key": "orderId", "value": "" },
+    { "key": "notificationId", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/health"
+      }
+    },
+    {
+      "name": "Auth - Register",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"fullName\": \"Lakshmi Devi\",\n  \"email\": \"lakshmi@villagenova.app\",\n  \"village\": \"Kolaripur\",\n  \"district\": \"Kolar\",\n  \"password\": \"password123\",\n  \"role\": \"SELLER\"\n}"
+        },
+        "url": "{{baseUrl}}/auth/register"
+      }
+    },
+    {
+      "name": "Auth - Login",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"identifier\": \"lakshmi@villagenova.app\",\n  \"password\": \"password123\"\n}"
+        },
+        "url": "{{baseUrl}}/auth/login"
+      }
+    },
+    {
+      "name": "Auth - Current User",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": "{{baseUrl}}/auth/me"
+      }
+    },
+    {
+      "name": "Auth - Logout",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": "{{baseUrl}}/auth/logout"
+      }
+    },
+    {
+      "name": "Products - Browse & Search Published",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/products?page=1&limit=20&sort=popularity"
+      }
+    },
+    {
+      "name": "Products - Seller My Products",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": "{{baseUrl}}/products/seller/my-products"
+      }
+    },
+    {
+      "name": "Products - Create (Multipart + Cloudinary)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            { "key": "name", "value": "Organic Finger Millet (Ragi)", "type": "text" },
+            { "key": "description", "value": "Stone-cleaned heirloom finger millet.", "type": "text" },
+            { "key": "category", "value": "Grains & Millets", "type": "text" },
+            { "key": "price", "value": "180", "type": "text" },
+            { "key": "quantity", "value": "24", "type": "text" },
+            { "key": "unit", "value": "Kilogram", "type": "text" },
+            { "key": "location", "value": "Kolaripur", "type": "text" },
+            { "key": "barterAvailable", "value": "true", "type": "text" },
+            { "key": "barterPreferences", "value": "Turmeric or Pulses", "type": "text" },
+            { "key": "listingStatus", "value": "PUBLISHED", "type": "text" },
+            { "key": "images", "type": "file", "src": "" }
+          ]
+        },
+        "url": "{{baseUrl}}/products"
+      }
+    },
+    {
+      "name": "Products - Get By ID",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/products/{{productId}}"
+      }
+    },
+    {
+      "name": "Products - Update",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            { "key": "price", "value": "195", "type": "text" },
+            { "key": "quantity", "value": "20", "type": "text" }
+          ]
+        },
+        "url": "{{baseUrl}}/products/{{productId}}"
+      }
+    },
+    {
+      "name": "Products - Update Availability",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{token}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{ \"listingStatus\": \"UNAVAILABLE\" }"
+        },
+        "url": "{{baseUrl}}/products/{{productId}}/availability"
+      }
+    },
+    {
+      "name": "Products - Update Stock",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{token}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{ \"quantity\": 15 }"
+        },
+        "url": "{{baseUrl}}/products/{{productId}}/stock"
+      }
+    },
+    {
+      "name": "Products - Delete",
+      "request": {
+        "method": "DELETE",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": "{{baseUrl}}/products/{{productId}}"
+      }
+    },
+    {
+      "name": "Orders - Place Order",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{token}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"items\": [{ \"productId\": \"{{productId}}\", \"quantity\": 2 }],\n  \"shippingAddress\": {\n    \"fullName\": \"Aarav Verma\",\n    \"mobileNumber\": \"9876543210\",\n    \"houseName\": \"12 Banyan House\",\n    \"village\": \"Sundarpur\",\n    \"district\": \"Varanasi\",\n    \"pinCode\": \"221001\"\n  },\n  \"paymentMethod\": \"COD\",\n  \"idempotencyKey\": \"demo-checkout-key-001\"\n}"
+        },
+        "url": "{{baseUrl}}/orders"
+      }
+    },
+    {
+      "name": "Orders - My Orders (Customer)",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": "{{baseUrl}}/orders/my-orders"
+      }
+    },
+    {
+      "name": "Orders - Seller Incoming Orders",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": "{{baseUrl}}/orders/seller-orders"
+      }
+    },
+    {
+      "name": "Orders - Get Order Details",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": "{{baseUrl}}/orders/{{orderId}}"
+      }
+    },
+    {
+      "name": "Orders - Update Order Status (Seller)",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{token}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{ \"status\": \"CONFIRMED\", \"note\": \"Packed by producer\" }"
+        },
+        "url": "{{baseUrl}}/orders/{{orderId}}/status"
+      }
+    },
+    {
+      "name": "Orders - Cancel Order (Customer)",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{token}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{ \"reason\": \"Ordered by mistake\" }"
+        },
+        "url": "{{baseUrl}}/orders/{{orderId}}/cancel"
+      }
+    },
+    {
+      "name": "Notifications - List",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": "{{baseUrl}}/notifications"
+      }
+    },
+    {
+      "name": "Notifications - Mark Read",
+      "request": {
+        "method": "PATCH",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": "{{baseUrl}}/notifications/{{notificationId}}/read"
+      }
+    },
+    {
+      "name": "Notifications - Mark All Read",
+      "request": {
+        "method": "PATCH",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": "{{baseUrl}}/notifications/read-all"
+      }
+    },
+    {
+      "name": "AI - Generate Product Description (Seller)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{token}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Kolaripur Red Rice\",\n  \"category\": \"Grains & Millets\",\n  \"basicDetails\": \"Sun-dried traditional village harvest rice packed in 1 kg cotton sacks\",\n  \"materialsOrIngredients\": \"Single-origin unpolished red rice\",\n  \"originLocation\": \"Kolaripur\",\n  \"specialCharacteristics\": \"Hand-cleaned, earthen barn stored\"\n}"
+        },
+        "url": "{{baseUrl}}/ai/generate-description"
+      }
+    },
+    {
+      "name": "AI - Shopping Assistant Chat",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{token}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"message\": \"I need rice under ₹100\",\n  \"history\": []\n}"
+        },
+        "url": "{{baseUrl}}/ai/chat"
+      }
+    },
+    {
+      "name": "AI - Product Recommendations",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": "{{baseUrl}}/ai/recommendations"
+      }
+    },
+    {
+      "name": "AI - Visual Product Image Assessment (Seller)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            { "key": "image", "type": "file", "src": "" },
+            { "key": "productName", "type": "text", "value": "Wild Forest Honey" },
+            { "key": "category", "type": "text", "value": "Honey & Natural Products" }
+          ]
+        },
+        "url": "{{baseUrl}}/ai/analyze-product-image"
+      }
+    },
+    {
+      "name": "Barter - Browse Eligible Products",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/barter/products"
+      }
+    },
+    {
+      "name": "Barter - Submit Exchange Request",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{token}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"requestedProductId\": \"{{productId}}\",\n  \"offeredProductId\": \"{{offeredProductId}}\",\n  \"requestedQuantity\": 1,\n  \"offeredQuantity\": 2,\n  \"message\": \"Fresh harvest rice for honey\",\n  \"cashAdjustmentAmount\": 50,\n  \"cashAdjustmentDirection\": \"REQUESTER_PAYS\"\n}"
+        },
+        "url": "{{baseUrl}}/barter/requests"
+      }
+    },
+    {
+      "name": "Barter - Sent Requests",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": "{{baseUrl}}/barter/requests/sent"
+      }
+    },
+    {
+      "name": "Barter - Received Requests",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": "{{baseUrl}}/barter/requests/received"
+      }
+    },
+    {
+      "name": "Auth - Update Language & Voice Preferences",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{token}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"preferredLanguage\": \"ml\",\n  \"voiceInputEnabled\": true,\n  \"ttsEnabled\": false\n}"
+        },
+        "url": "{{baseUrl}}/auth/preferences"
+      }
+    },
+    {
+      "name": "AI - Translate Product Description",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{token}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"text\": \"Stone-cleaned heirloom finger millet cultivated without synthetic fertilizers.\",\n  \"targetLanguage\": \"ml\"\n}"
+        },
+        "url": "{{baseUrl}}/ai/translate"
+      }
+    }
+  ]
+}

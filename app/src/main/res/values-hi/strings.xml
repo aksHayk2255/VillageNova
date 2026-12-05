@@ -1,0 +1,17 @@
+<resources>
+    <string name="app_name">VillageNova</string>
+    <string name="app_tagline">गाँवों को जोड़ना, समुदायों को सशक्त बनाना।</string>
+    <string name="choose_language">अपनी भाषा चुनें</string>
+    <string name="choose_language_subtitle">VillageNova के लिए अपनी पसंदीदा भाषा चुनें। आप इसे कभी भी बदल सकते हैं।</string>
+    <string name="continue_label">जारी रखें</string>
+    <string name="nav_home">होम</string>
+    <string name="nav_search">खोजें</string>
+    <string name="nav_barter">अदला-बदली</string>
+    <string name="nav_cart">कार्ट</string>
+    <string name="nav_profile">प्रोफ़ाइल</string>
+    <string name="voice_listening">सुन रहा है...</string>
+    <string name="voice_search_cd">आवाज़ से खोजें</string>
+    <string name="speak_response_cd">जवाब सुनें</string>
+    <string name="stop_speech_cd">बोलना बंद करें</string>
+    <string name="translate_description">विवरण अनुवाद करें</string>
+</resources>

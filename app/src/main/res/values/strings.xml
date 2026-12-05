@@ -1,0 +1,17 @@
+<resources>
+    <string name="app_name">VillageNova</string>
+    <string name="app_tagline">Connecting Villages, Empowering Communities.</string>
+    <string name="choose_language">Choose Your Language</string>
+    <string name="choose_language_subtitle">Select your preferred language for VillageNova. You can change this anytime.</string>
+    <string name="continue_label">Continue</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_search">Search</string>
+    <string name="nav_barter">Barter</string>
+    <string name="nav_cart">Cart</string>
+    <string name="nav_profile">Profile</string>
+    <string name="voice_listening">Listening...</string>
+    <string name="voice_search_cd">Voice search</string>
+    <string name="speak_response_cd">Read response aloud</string>
+    <string name="stop_speech_cd">Stop reading</string>
+    <string name="translate_description">Translate Description</string>
+</resources>
