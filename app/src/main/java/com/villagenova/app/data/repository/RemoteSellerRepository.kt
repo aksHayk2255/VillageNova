@@ -10,6 +10,7 @@ import com.villagenova.app.data.remote.ApiErrorParser
 import com.villagenova.app.data.remote.AvailabilityRequest
 import com.villagenova.app.data.remote.StockRequest
 import com.villagenova.app.data.remote.VillageNovaApiService
+import com.villagenova.app.utils.isRemoteOrHostedImageRef
 import java.io.File
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
@@ -120,7 +121,7 @@ class RemoteSellerRepository(
                 barterPreferredItems = barterPreferredItems,
                 barterPartialCashAllowed = barterPartialCashAllowed,
                 listingStatus = listingStatus,
-                existingUrls = imagePaths.filter { it.startsWith("http") || it.startsWith("sample://") }
+                existingUrls = imagePaths.filter(::isRemoteOrHostedImageRef)
             )
             val imageParts = buildMultipartImageParts(imagePaths)
             val response = apiService.createProduct(fields, imageParts)
@@ -155,7 +156,7 @@ class RemoteSellerRepository(
         barterPartialCashAllowed: Boolean
     ): Result<Product> = withContext(ioDispatcher) {
         try {
-            val existingUrls = imagePaths.filter { it.startsWith("http") || it.startsWith("sample://") }
+            val existingUrls = imagePaths.filter(::isRemoteOrHostedImageRef)
             val fields = buildProductFieldsMap(
                 name = name,
                 category = category,
@@ -314,7 +315,7 @@ class RemoteSellerRepository(
 
     private fun buildMultipartImageParts(imagePaths: List<String>): List<MultipartBody.Part> {
         return imagePaths
-            .filterNot { it.startsWith("http") || it.startsWith("sample://") }
+            .filterNot(::isRemoteOrHostedImageRef)
             .mapNotNull { path ->
                 val file = File(path)
                 if (!file.exists() || file.length() == 0L) return@mapNotNull null

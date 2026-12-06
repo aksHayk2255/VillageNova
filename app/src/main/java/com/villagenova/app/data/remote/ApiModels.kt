@@ -126,34 +126,35 @@ data class ProductWrapperDto(
 )
 
 data class ProductDto(
-    val id: String,
-    val sellerId: String = "",
+    val id: String? = null,
+    val sellerId: String? = null,
     val sellerName: String? = null,
     val sellerLocation: String? = null,
     val sellerDistrict: String? = null,
-    val name: String,
-    val description: String,
-    val category: String,
-    val price: Double,
-    val quantity: Int,
-    val unit: String,
-    val images: List<String> = emptyList(),
-    val location: String = "",
-    val district: String = "",
+    val name: String? = null,
+    val description: String? = null,
+    val category: String? = null,
+    val price: Double = 0.0,
+    val quantity: Int = 0,
+    val unit: String? = null,
+    val images: List<String>? = null,
+    val location: String? = null,
+    val district: String? = null,
     val barterAvailable: Boolean = false,
     val barterPreferences: String? = null,
-    val barterPreferredCategories: List<String> = emptyList(),
+    val barterPreferredCategories: List<String>? = null,
     val barterPreferredItems: String? = null,
     val barterPartialCashAllowed: Boolean = true,
     val rating: Double = 4.8,
     val reviewCount: Int = 0,
-    val listingStatus: String = "PUBLISHED",
+    val listingStatus: String? = null,
     val createdAt: String? = null,
     val updatedAt: String? = null
 ) {
     fun toProduct(): Product {
+        val statusName = listingStatus?.takeIf { it.isNotBlank() } ?: "PUBLISHED"
         val status = ListingStatus.entries.firstOrNull {
-            it.name.equals(listingStatus, ignoreCase = true)
+            it.name.equals(statusName, ignoreCase = true)
         } ?: ListingStatus.PUBLISHED
         val createdMillis = createdAt?.let {
             runCatching { Instant.parse(it).toEpochMilli() }.getOrNull()
@@ -161,23 +162,27 @@ data class ProductDto(
         val updatedMillis = updatedAt?.let {
             runCatching { Instant.parse(it).toEpochMilli() }.getOrNull()
         } ?: createdMillis
-        val resolvedLocation = sellerLocation?.takeIf { it.isNotBlank() } ?: location
+        val resolvedLocation = sellerLocation?.takeIf { it.isNotBlank() }
+            ?: location?.takeIf { it.isNotBlank() }
+            ?: ""
         val resolvedDistrict = sellerDistrict?.takeIf { it.isNotBlank() }
-            ?: district.takeIf { it.isNotBlank() }
+            ?: district?.takeIf { it.isNotBlank() }
             ?: resolvedLocation
+        val safeImages = images.orEmpty()
+        val safeCategory = category?.takeIf { it.isNotBlank() } ?: "Other"
 
         return Product(
-            id = id,
-            sellerId = sellerId,
-            name = name,
-            description = description,
+            id = id.orEmpty(),
+            sellerId = sellerId.orEmpty(),
+            name = name.orEmpty(),
+            description = description.orEmpty(),
             price = price,
-            unit = unit,
-            imageUrl = images.firstOrNull(),
-            imagePaths = images,
-            categoryId = SellerCatalogOptions.categoryToId(category),
-            category = category,
-            categoryIconKey = SellerCatalogOptions.categoryToIconKey(category),
+            unit = unit?.takeIf { it.isNotBlank() } ?: "piece",
+            imageUrl = safeImages.firstOrNull(),
+            imagePaths = safeImages,
+            categoryId = SellerCatalogOptions.categoryToId(safeCategory),
+            category = safeCategory,
+            categoryIconKey = SellerCatalogOptions.categoryToIconKey(safeCategory),
             sellerName = sellerName?.takeIf { it.isNotBlank() } ?: "Village Producer",
             sellerLocation = resolvedLocation,
             sellerDistrict = resolvedDistrict,
@@ -186,7 +191,7 @@ data class ProductDto(
             stock = quantity,
             barterAvailable = barterAvailable,
             barterPreference = barterPreferences?.takeIf { it.isNotBlank() },
-            barterPreferredCategories = barterPreferredCategories,
+            barterPreferredCategories = barterPreferredCategories.orEmpty(),
             barterPreferredItems = barterPreferredItems?.takeIf { it.isNotBlank() },
             barterPartialCashAllowed = barterPartialCashAllowed,
             badge = if (status == ListingStatus.DRAFT) "Draft" else null,
@@ -513,40 +518,40 @@ data class AiTranslateDataDto(
 )
 
 data class AiChatDataDto(
-    val reply: String = "",
-    val matchedProducts: List<ProductDto> = emptyList(),
-    val suggestedPrompts: List<String> = emptyList(),
-    val disclaimer: String = ""
+    val reply: String? = null,
+    val matchedProducts: List<ProductDto>? = null,
+    val suggestedPrompts: List<String>? = null,
+    val disclaimer: String? = null
 ) {
     fun toDomain(): AiChatResponse = AiChatResponse(
-        reply = reply,
-        matchedProducts = matchedProducts.map { it.toProduct() },
-        suggestedPrompts = suggestedPrompts,
-        disclaimer = disclaimer
+        reply = reply.orEmpty(),
+        matchedProducts = matchedProducts.orEmpty().map { it.toProduct() },
+        suggestedPrompts = suggestedPrompts.orEmpty(),
+        disclaimer = disclaimer.orEmpty()
     )
 }
 
 data class AiRecommendationSectionDto(
-    val key: String = "",
-    val title: String = "",
-    val subtitle: String = "",
-    val products: List<ProductDto> = emptyList()
+    val key: String? = null,
+    val title: String? = null,
+    val subtitle: String? = null,
+    val products: List<ProductDto>? = null
 ) {
     fun toDomain(): AiRecommendationSection = AiRecommendationSection(
-        key = key,
-        title = title,
-        subtitle = subtitle,
-        products = products.map { it.toProduct() }
+        key = key.orEmpty(),
+        title = title.orEmpty(),
+        subtitle = subtitle.orEmpty(),
+        products = products.orEmpty().map { it.toProduct() }
     )
 }
 
 data class AiRecommendationsDataDto(
-    val sections: List<AiRecommendationSectionDto> = emptyList(),
+    val sections: List<AiRecommendationSectionDto>? = null,
     val personalized: Boolean = false,
     val fallbackUsed: Boolean = true
 ) {
     fun toDomain(): AiRecommendationsResult = AiRecommendationsResult(
-        sections = sections.map { it.toDomain() },
+        sections = sections.orEmpty().map { it.toDomain() },
         personalized = personalized,
         fallbackUsed = fallbackUsed
     )

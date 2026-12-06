@@ -7,7 +7,7 @@ const { ListingReport } = require('../models/ListingReport');
 const { RiskFlag } = require('../models/RiskFlag');
 const { AdminAuditLog } = require('../models/AdminAuditLog');
 const AppError = require('../utils/AppError');
-const { isValidObjectId, maybeLean, maybeSelect } = require('../utils/validators');
+const { isValidObjectId, maybeLean, maybeSelect, toPlainDoc } = require('../utils/validators');
 
 const RANGE_DAYS = {
   '7d': 7,
@@ -389,7 +389,7 @@ function createAdminService({
       fetchAll(riskFlagModel, { createdAt: -1 }, 30, null, { userId: uid }),
     ]);
 
-    const formatDoc = (d) => (typeof d.toJSON === 'function' ? d.toJSON() : d);
+    const formatDoc = (d) => toPlainDoc(d);
 
     return {
       user: toSafeAdminUser(user),
@@ -657,7 +657,7 @@ function createAdminService({
 
     const total = filtered.length;
     const paged = filtered.slice((pageNum - 1) * limitNum, pageNum * limitNum).map((o) =>
-      typeof o.toJSON === 'function' ? o.toJSON() : o
+      toPlainDoc(o)
     );
 
     return {

@@ -58,14 +58,8 @@ import com.villagenova.app.ui.components.CustomTextField
 import com.villagenova.app.ui.components.CustomTopBar
 import com.villagenova.app.ui.components.PrimaryButton
 import com.villagenova.app.ui.screens.auth.AuthFeedbackBanner
-import com.villagenova.app.ui.theme.DarkForestSurface
-import com.villagenova.app.ui.theme.DarkForestSurfaceVariant
-import com.villagenova.app.ui.theme.DarkOutline
-import com.villagenova.app.ui.theme.DarkTextPrimary
-import com.villagenova.app.ui.theme.DarkTextSecondary
 import com.villagenova.app.ui.theme.ForestGreen
-import com.villagenova.app.ui.theme.HarvestYellow
-import com.villagenova.app.ui.theme.MintGreen
+import com.villagenova.app.ui.theme.PureWhite
 import com.villagenova.app.ui.theme.VillageNovaTheme
 import com.villagenova.app.utils.Formatters
 import com.villagenova.app.utils.DeliveryLocationUtils
@@ -122,8 +116,8 @@ fun CheckoutScreen(
                 // Delivery Address Form
                 Surface(
                     shape = MaterialTheme.shapes.large,
-                    color = DarkForestSurface,
-                    border = BorderStroke(1.dp, DarkOutline)
+                    color = MaterialTheme.colorScheme.surface,
+                    border = BorderStroke(1.dp, VillageNovaTheme.colors.cardBorder)
                 ) {
                     Column(
                         modifier = Modifier
@@ -134,7 +128,7 @@ fun CheckoutScreen(
                         Text(
                             text = "Delivery Address",
                             style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
-                            color = DarkTextPrimary
+                            color = VillageNovaTheme.colors.textPrimary
                         )
 
                         CustomTextField(
@@ -226,7 +220,7 @@ fun CheckoutScreen(
                             Text(
                                 text = "Tap the map to pin your delivery location.",
                                 style = MaterialTheme.typography.bodySmall,
-                                color = DarkTextSecondary
+                                color = VillageNovaTheme.colors.textSecondary
                             )
                             GoogleMap(
                                 modifier = Modifier
@@ -251,14 +245,14 @@ fun CheckoutScreen(
                             Text(
                                 text = "Map selection is unavailable without a Maps API key. Enter an address manually below.",
                                 style = MaterialTheme.typography.bodySmall,
-                                color = DarkTextSecondary
+                                color = VillageNovaTheme.colors.textSecondary
                             )
                         }
 
                         Text(
                             text = "Optional coordinates (latitude, longitude)",
                             style = MaterialTheme.typography.labelMedium,
-                            color = DarkTextSecondary
+                            color = VillageNovaTheme.colors.textSecondary
                         )
                         Row(
                             modifier = Modifier.fillMaxWidth(),
@@ -295,8 +289,8 @@ fun CheckoutScreen(
                 // Order Summary
                 Surface(
                     shape = MaterialTheme.shapes.large,
-                    color = DarkForestSurface,
-                    border = BorderStroke(1.dp, DarkOutline)
+                    color = MaterialTheme.colorScheme.surface,
+                    border = BorderStroke(1.dp, VillageNovaTheme.colors.cardBorder)
                 ) {
                     Column(
                         modifier = Modifier
@@ -307,14 +301,14 @@ fun CheckoutScreen(
                         Text(
                             text = "Order Summary",
                             style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
-                            color = DarkTextPrimary
+                            color = VillageNovaTheme.colors.textPrimary
                         )
 
                         if (uiState.sellerShipmentCount > 1) {
                             Text(
                                 text = "Items span ${uiState.sellerShipmentCount} sellers and will create ${uiState.sellerShipmentCount} seller-specific orders.",
                                 style = MaterialTheme.typography.bodySmall,
-                                color = HarvestYellow
+                                color = VillageNovaTheme.colors.onAccentContainer
                             )
                         }
 
@@ -327,23 +321,23 @@ fun CheckoutScreen(
                                     Text(
                                         text = "${item.quantity} × ${item.product.name}",
                                         style = MaterialTheme.typography.bodyMedium,
-                                        color = DarkTextPrimary
+                                        color = VillageNovaTheme.colors.textPrimary
                                     )
                                     Text(
                                         text = "${Formatters.formatCurrency(item.product.price)} each • ${item.product.sellerName}",
                                         style = MaterialTheme.typography.bodySmall,
-                                        color = DarkTextSecondary
+                                        color = VillageNovaTheme.colors.textSecondary
                                     )
                                 }
                                 Text(
                                     text = Formatters.formatCurrency(item.subtotal),
                                     style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.SemiBold),
-                                    color = DarkTextPrimary
+                                    color = VillageNovaTheme.colors.textPrimary
                                 )
                             }
                         }
 
-                        HorizontalDivider(color = DarkOutline)
+                        HorizontalDivider(color = VillageNovaTheme.colors.cardBorder)
 
                         CheckoutAmountRow("Subtotal", Formatters.formatCurrency(uiState.subtotal))
                         CheckoutAmountRow(
@@ -354,7 +348,7 @@ fun CheckoutScreen(
                                 Formatters.formatCurrency(uiState.deliveryCharge)
                             }
                         )
-                        HorizontalDivider(color = DarkOutline)
+                        HorizontalDivider(color = VillageNovaTheme.colors.cardBorder)
                         CheckoutAmountRow(
                             "Final Amount",
                             Formatters.formatCurrency(uiState.totalAmount),
@@ -366,8 +360,8 @@ fun CheckoutScreen(
                 // Payment Options
                 Surface(
                     shape = MaterialTheme.shapes.large,
-                    color = DarkForestSurface,
-                    border = BorderStroke(1.dp, DarkOutline)
+                    color = MaterialTheme.colorScheme.surface,
+                    border = BorderStroke(1.dp, VillageNovaTheme.colors.cardBorder)
                 ) {
                     Column(
                         modifier = Modifier
@@ -378,7 +372,7 @@ fun CheckoutScreen(
                         Text(
                             text = "Payment Options",
                             style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
-                            color = DarkTextPrimary
+                            color = VillageNovaTheme.colors.textPrimary
                         )
 
                         PaymentMethodOptionCard(
@@ -411,7 +405,7 @@ fun CheckoutScreen(
                     isLoading = uiState.isPlacingOrder,
                     enabled = uiState.items.isNotEmpty(),
                     containerColor = ForestGreen,
-                    contentColor = DarkTextPrimary,
+                    contentColor = PureWhite,
                     onClick = viewModel::placeOrder
                 )
 
@@ -432,8 +426,11 @@ private fun PaymentMethodOptionCard(
     Surface(
         onClick = onClick,
         shape = MaterialTheme.shapes.medium,
-        color = if (selected) DarkForestSurfaceVariant else DarkForestSurface,
-        border = BorderStroke(1.dp, if (selected) MintGreen else DarkOutline)
+        color = if (selected) VillageNovaTheme.colors.softSurface else MaterialTheme.colorScheme.surface,
+        border = BorderStroke(
+            1.dp,
+            if (selected) MaterialTheme.colorScheme.primary else VillageNovaTheme.colors.cardBorder
+        )
     ) {
         Row(
             modifier = Modifier
@@ -446,25 +443,25 @@ private fun PaymentMethodOptionCard(
                 selected = selected,
                 onClick = onClick,
                 colors = RadioButtonDefaults.colors(
-                    selectedColor = MintGreen,
-                    unselectedColor = DarkTextSecondary
+                    selectedColor = MaterialTheme.colorScheme.primary,
+                    unselectedColor = VillageNovaTheme.colors.textSecondary
                 )
             )
             Icon(
                 imageVector = icon,
                 contentDescription = null,
-                tint = if (selected) HarvestYellow else MintGreen
+                tint = if (selected) VillageNovaTheme.colors.onAccentContainer else MaterialTheme.colorScheme.primary
             )
             Column(modifier = Modifier.weight(1f)) {
                 Text(
                     text = title,
                     style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.SemiBold),
-                    color = DarkTextPrimary
+                    color = VillageNovaTheme.colors.textPrimary
                 )
                 Text(
                     text = subtitle,
                     style = MaterialTheme.typography.bodySmall,
-                    color = DarkTextSecondary
+                    color = VillageNovaTheme.colors.textSecondary
                 )
             }
         }
@@ -484,7 +481,7 @@ private fun CheckoutAmountRow(
         Text(
             text = label,
             style = if (highlight) MaterialTheme.typography.titleMedium else MaterialTheme.typography.bodyMedium,
-            color = if (highlight) DarkTextPrimary else DarkTextSecondary
+            color = if (highlight) VillageNovaTheme.colors.textPrimary else VillageNovaTheme.colors.textSecondary
         )
         Text(
             text = value,
@@ -493,7 +490,7 @@ private fun CheckoutAmountRow(
             } else {
                 MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.SemiBold)
             },
-            color = if (highlight) MintGreen else DarkTextPrimary
+            color = if (highlight) MaterialTheme.colorScheme.primary else VillageNovaTheme.colors.textPrimary
         )
     }
 }

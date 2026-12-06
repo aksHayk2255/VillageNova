@@ -21,7 +21,6 @@ import androidx.compose.material.icons.rounded.Person
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.CheckboxDefaults
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -42,21 +41,12 @@ import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.villagenova.app.data.model.UserProfile
-import com.villagenova.app.BuildConfig
-import com.villagenova.app.data.model.UserRole
 import com.villagenova.app.ui.components.CustomTextField
 import com.villagenova.app.ui.components.CustomTopBar
 import com.villagenova.app.ui.components.PrimaryButton
 import com.villagenova.app.ui.components.VillageNovaLogo
-import com.villagenova.app.ui.theme.DarkForestBackground
-import com.villagenova.app.ui.theme.DarkForestSurface
-import com.villagenova.app.ui.theme.DarkForestSurfaceVariant
-import com.villagenova.app.ui.theme.DarkOutline
-import com.villagenova.app.ui.theme.DarkTextPrimary
-import com.villagenova.app.ui.theme.DarkTextSecondary
 import com.villagenova.app.ui.theme.ForestGreen
-import com.villagenova.app.ui.theme.HarvestYellow
-import com.villagenova.app.ui.theme.MintGreen
+import com.villagenova.app.ui.theme.PureWhite
 import com.villagenova.app.ui.theme.VillageNovaTheme
 import com.villagenova.app.viewmodel.AuthViewModel
 
@@ -82,11 +72,10 @@ fun LoginScreen(
         onLoginSuccess(user)
     }
 
-    VillageNovaTheme(darkTheme = true) {
-        Scaffold(
-            modifier = modifier.fillMaxSize(),
-            containerColor = DarkForestBackground,
-            topBar = {
+    Scaffold(
+        modifier = modifier.fillMaxSize(),
+        containerColor = MaterialTheme.colorScheme.background,
+        topBar = {
                 if (onNavigateBack != null) {
                     CustomTopBar(
                         title = "Welcome Back",
@@ -117,21 +106,21 @@ fun LoginScreen(
                             Text(
                                 text = "Welcome Back",
                                 style = MaterialTheme.typography.headlineSmall.copy(fontWeight = FontWeight.Bold),
-                                color = DarkTextPrimary
+                                color = VillageNovaTheme.colors.textPrimary
                             )
                             Text(
                                 text = "Your village marketplace awaits.",
                                 style = MaterialTheme.typography.bodyMedium,
-                                color = DarkTextSecondary
+                                color = VillageNovaTheme.colors.textSecondary
                             )
                         }
                     }
 
                     Surface(
                         shape = MaterialTheme.shapes.large,
-                        color = DarkForestSurface,
-                        border = BorderStroke(1.dp, DarkOutline),
-                        shadowElevation = 2.dp
+                        color = MaterialTheme.colorScheme.surface,
+                        border = BorderStroke(1.dp, VillageNovaTheme.colors.cardBorder),
+                        shadowElevation = 1.dp
                     ) {
                         Column(
                             modifier = Modifier
@@ -187,14 +176,14 @@ fun LoginScreen(
                                         onCheckedChange = viewModel::onRememberMeChange,
                                         colors = CheckboxDefaults.colors(
                                             checkedColor = ForestGreen,
-                                            checkmarkColor = DarkTextPrimary,
-                                            uncheckedColor = DarkTextSecondary
+                                            checkmarkColor = PureWhite,
+                                            uncheckedColor = VillageNovaTheme.colors.textSecondary
                                         )
                                     )
                                     Text(
                                         text = "Remember Me",
                                         style = MaterialTheme.typography.bodySmall,
-                                        color = DarkTextSecondary
+                                        color = VillageNovaTheme.colors.textSecondary
                                     )
                                 }
 
@@ -202,7 +191,7 @@ fun LoginScreen(
                                     Text(
                                         text = "Forgot Password?",
                                         style = MaterialTheme.typography.labelMedium,
-                                        color = HarvestYellow
+                                        color = MaterialTheme.colorScheme.primary
                                     )
                                 }
                             }
@@ -218,65 +207,9 @@ fun LoginScreen(
                                 text = "Login",
                                 isLoading = uiState.isLoading,
                                 containerColor = ForestGreen,
-                                contentColor = DarkTextPrimary,
+                                contentColor = PureWhite,
                                 onClick = viewModel::submitLogin
                             )
-                        }
-                    }
-
-                    if (BuildConfig.DEBUG) {
-                        // Local Demonstration Quick-Fill Panel (debug builds only)
-                        Surface(
-                            shape = MaterialTheme.shapes.medium,
-                            color = DarkForestSurfaceVariant,
-                            border = BorderStroke(1.dp, DarkOutline)
-                        ) {
-                            Column(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .padding(14.dp),
-                                verticalArrangement = Arrangement.spacedBy(8.dp)
-                            ) {
-                                Text(
-                                    text = "Quick-Fill Test Credentials",
-                                    style = MaterialTheme.typography.labelMedium,
-                                    color = HarvestYellow
-                                )
-                                Text(
-                                    text = "Fills sample email & password fields for testing against your VillageNova backend.",
-                                    style = MaterialTheme.typography.bodySmall,
-                                    color = DarkTextSecondary
-                                )
-                                Row(
-                                    modifier = Modifier.fillMaxWidth(),
-                                    horizontalArrangement = Arrangement.spacedBy(10.dp)
-                                ) {
-                                    OutlinedButton(
-                                        onClick = { viewModel.fillDemoCredentials(UserRole.CUSTOMER) },
-                                        modifier = Modifier.weight(1f),
-                                        shape = MaterialTheme.shapes.small,
-                                        border = BorderStroke(1.dp, MintGreen.copy(alpha = 0.5f))
-                                    ) {
-                                        Text(
-                                            text = "Demo Customer",
-                                            style = MaterialTheme.typography.labelMedium,
-                                            color = MintGreen
-                                        )
-                                    }
-                                    OutlinedButton(
-                                        onClick = { viewModel.fillDemoCredentials(UserRole.SELLER) },
-                                        modifier = Modifier.weight(1f),
-                                        shape = MaterialTheme.shapes.small,
-                                        border = BorderStroke(1.dp, HarvestYellow.copy(alpha = 0.6f))
-                                    ) {
-                                        Text(
-                                            text = "Demo Seller",
-                                            style = MaterialTheme.typography.labelMedium,
-                                            color = HarvestYellow
-                                        )
-                                    }
-                                }
-                            }
                         }
                     }
 
@@ -290,18 +223,17 @@ fun LoginScreen(
                         Text(
                             text = "New to VillageNova?",
                             style = MaterialTheme.typography.bodyMedium,
-                            color = DarkTextSecondary
+                            color = VillageNovaTheme.colors.textSecondary
                         )
                         TextButton(onClick = onNavigateToRoleSelection) {
                             Text(
                                 text = "Register Now",
                                 style = MaterialTheme.typography.labelLarge,
-                                color = MintGreen
+                                color = MaterialTheme.colorScheme.primary
                             )
                         }
                     }
                 }
             }
         }
-    }
 }

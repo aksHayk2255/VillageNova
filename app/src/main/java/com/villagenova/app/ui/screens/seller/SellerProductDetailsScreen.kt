@@ -53,13 +53,8 @@ import com.villagenova.app.ui.components.EmptyState
 import com.villagenova.app.ui.components.LoadingIndicator
 import com.villagenova.app.ui.components.PrimaryButton
 import com.villagenova.app.ui.components.SecondaryButton
-import com.villagenova.app.ui.theme.DarkForestSurface
-import com.villagenova.app.ui.theme.DarkOutline
-import com.villagenova.app.ui.theme.DarkTextPrimary
-import com.villagenova.app.ui.theme.DarkTextSecondary
 import com.villagenova.app.ui.theme.ForestGreen
-import com.villagenova.app.ui.theme.HarvestYellow
-import com.villagenova.app.ui.theme.MintGreen
+import com.villagenova.app.ui.theme.PureWhite
 import com.villagenova.app.ui.theme.VillageNovaTheme
 import com.villagenova.app.utils.Formatters
 import com.villagenova.app.viewmodel.SellerProductDetailsViewModel
@@ -102,9 +97,9 @@ fun SellerProductDetailsScreen(
         val target = uiState.product!!
         AlertDialog(
             onDismissRequest = { showDeleteConfirm = false },
-            containerColor = DarkForestSurface,
-            titleContentColor = DarkTextPrimary,
-            textContentColor = DarkTextSecondary,
+            containerColor = MaterialTheme.colorScheme.surface,
+            titleContentColor = VillageNovaTheme.colors.textPrimary,
+            textContentColor = VillageNovaTheme.colors.textSecondary,
             title = { Text("Delete Product?") },
             text = {
                 Text("Deleting \"${target.name}\" will permanently remove it from your store listings.")
@@ -121,7 +116,7 @@ fun SellerProductDetailsScreen(
             },
             dismissButton = {
                 TextButton(onClick = { showDeleteConfirm = false }) {
-                    Text("Cancel", color = MintGreen)
+                    Text("Cancel", color = MaterialTheme.colorScheme.primary)
                 }
             }
         )
@@ -211,8 +206,8 @@ fun SellerProductDetailsScreen(
 
             Surface(
                 shape = MaterialTheme.shapes.large,
-                color = DarkForestSurface,
-                border = BorderStroke(1.dp, DarkOutline)
+                color = MaterialTheme.colorScheme.surface,
+                border = BorderStroke(1.dp, VillageNovaTheme.colors.cardBorder)
             ) {
                 Column(
                     modifier = Modifier
@@ -228,16 +223,16 @@ fun SellerProductDetailsScreen(
                         Text(
                             text = product.category,
                             style = MaterialTheme.typography.labelLarge,
-                            color = MintGreen
+                            color = MaterialTheme.colorScheme.primary
                         )
                         Surface(
                             shape = MaterialTheme.shapes.extraSmall,
-                            color = HarvestYellow.copy(alpha = 0.18f)
+                            color = VillageNovaTheme.colors.accentContainer
                         ) {
                             Text(
                                 text = product.listingStatus.label,
                                 style = MaterialTheme.typography.labelMedium,
-                                color = HarvestYellow,
+                                color = VillageNovaTheme.colors.onAccentContainer,
                                 modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
                             )
                         }
@@ -246,19 +241,19 @@ fun SellerProductDetailsScreen(
                     Text(
                         text = product.name,
                         style = MaterialTheme.typography.headlineSmall.copy(fontWeight = FontWeight.Bold),
-                        color = DarkTextPrimary
+                        color = VillageNovaTheme.colors.textPrimary
                     )
 
                     Text(
                         text = "${Formatters.formatCurrency(product.price)} / ${product.unit}",
                         style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
-                        color = MintGreen
+                        color = MaterialTheme.colorScheme.primary
                     )
 
                     Text(
                         text = product.description,
                         style = MaterialTheme.typography.bodyMedium,
-                        color = DarkTextSecondary
+                        color = VillageNovaTheme.colors.textSecondary
                     )
 
                     DetailMetaRow(
@@ -288,7 +283,7 @@ fun SellerProductDetailsScreen(
                 text = "Edit Product",
                 leadingIcon = Icons.Rounded.Edit,
                 containerColor = ForestGreen,
-                contentColor = DarkTextPrimary,
+                contentColor = PureWhite,
                 onClick = { onEditProduct(product.id) }
             )
 
@@ -334,13 +329,13 @@ private fun DetailMetaRow(
         Icon(
             imageVector = icon,
             contentDescription = null,
-            tint = MintGreen,
+            tint = MaterialTheme.colorScheme.primary,
             modifier = Modifier.size(16.dp)
         )
         Text(
             text = label,
             style = MaterialTheme.typography.bodySmall,
-            color = DarkTextPrimary
+            color = VillageNovaTheme.colors.textPrimary
         )
     }
 }

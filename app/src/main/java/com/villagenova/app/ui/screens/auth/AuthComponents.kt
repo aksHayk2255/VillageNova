@@ -20,7 +20,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import com.villagenova.app.ui.theme.MintGreen
 import com.villagenova.app.ui.theme.VillageNovaTheme
 
 /**
@@ -57,12 +56,12 @@ fun AuthFeedbackBanner(
     val borderColor = if (isError) {
         MaterialTheme.colorScheme.error.copy(alpha = 0.6f)
     } else {
-        MintGreen.copy(alpha = 0.6f)
+        MaterialTheme.colorScheme.primary.copy(alpha = 0.45f)
     }
     val contentColor = if (isError) {
         MaterialTheme.colorScheme.error
     } else {
-        MintGreen
+        MaterialTheme.colorScheme.primary
     }
 
     Surface(

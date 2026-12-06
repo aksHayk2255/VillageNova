@@ -11,14 +11,12 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.villagenova.app.data.model.BarterRequestStatus
-import com.villagenova.app.ui.theme.DarkTextSecondary
 import com.villagenova.app.ui.theme.ForestGreen
-import com.villagenova.app.ui.theme.HarvestYellow
-import com.villagenova.app.ui.theme.MintGreen
+import com.villagenova.app.ui.theme.VillageNovaTheme
 
 /**
  * Distinct status badge matching VillageNova Phase 9 color specification:
- * Pending = Yellow, Accepted = Green, Rejected = Red, Completed = Mint, Counter-offered = Blue.
+ * Pending = Amber, Accepted = Green, Rejected = Red, Completed = Forest Mint, Counter-offered = Blue.
  */
 @Composable
 fun BarterStatusBadge(
@@ -26,12 +24,12 @@ fun BarterStatusBadge(
     modifier: Modifier = Modifier
 ) {
     val (bg, fg) = when (status) {
-        BarterRequestStatus.PENDING -> HarvestYellow.copy(alpha = 0.2f) to HarvestYellow
-        BarterRequestStatus.ACCEPTED -> ForestGreen.copy(alpha = 0.45f) to Color(0xFF81C784)
-        BarterRequestStatus.REJECTED -> Color(0xFFD32F2F).copy(alpha = 0.22f) to Color(0xFFEF9A9A)
-        BarterRequestStatus.COMPLETED -> MintGreen.copy(alpha = 0.2f) to MintGreen
-        BarterRequestStatus.COUNTER_OFFERED -> Color(0xFF1976D2).copy(alpha = 0.25f) to Color(0xFF90CAF9)
-        BarterRequestStatus.CANCELLED -> Color.Gray.copy(alpha = 0.2f) to DarkTextSecondary
+        BarterRequestStatus.PENDING -> VillageNovaTheme.colors.accentContainer to VillageNovaTheme.colors.onAccentContainer
+        BarterRequestStatus.ACCEPTED -> MaterialTheme.colorScheme.primaryContainer to MaterialTheme.colorScheme.onPrimaryContainer
+        BarterRequestStatus.REJECTED -> Color(0xFFFCE8E6) to Color(0xFFB3261E)
+        BarterRequestStatus.COMPLETED -> ForestGreen.copy(alpha = 0.14f) to ForestGreen
+        BarterRequestStatus.COUNTER_OFFERED -> Color(0xFFE3F2FD) to Color(0xFF1565C0)
+        BarterRequestStatus.CANCELLED -> VillageNovaTheme.colors.softSurface to VillageNovaTheme.colors.textSecondary
     }
 
     Surface(

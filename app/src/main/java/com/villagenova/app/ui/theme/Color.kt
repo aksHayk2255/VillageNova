@@ -4,21 +4,22 @@ import androidx.compose.runtime.Immutable
 import androidx.compose.ui.graphics.Color
 
 // Core Brand Palette (Light)
-val ForestGreen = Color(0xFF245C3A)
-val LeafGreen = Color(0xFF6D9B57)
-val WarmCream = Color(0xFFF8F7F0)
+val ForestGreen = Color(0xFF1F633D)
+val LeafGreen = Color(0xFF4F8756)
+val WarmCream = Color(0xFFF7F8F4)
 val PureWhite = Color(0xFFFFFFFF)
 val HarvestYellow = Color(0xFFE8B84A)
-val DarkGreenText = Color(0xFF193B29)
-val SecondaryGrayText = Color(0xFF777777)
+val DarkGreenText = Color(0xFF132A1E)
+val SecondaryGrayText = Color(0xFF4A5D52)
 
 // Supporting Light Tones
-val SoftSageSurface = Color(0xFFEFF3EA)
-val SubtleCreamVariant = Color(0xFFEFECE0)
-val OutlineSage = Color(0xFFD6DDD2)
-val DeepForestContainer = Color(0xFFD7EBDD)
+val SoftSageSurface = Color(0xFFEBF2EC)
+val SubtleCreamVariant = Color(0xFFEDF0EA)
+val OutlineSage = Color(0xFFD5DFD7)
+val DeepForestContainer = Color(0xFFD8EDE0)
 val SoftLeafContainer = Color(0xFFE3EFDB)
-val SoftHarvestContainer = Color(0xFFFDF3D7)
+val SoftHarvestContainer = Color(0xFFFEF4DC)
+val DarkAmberText = Color(0xFF6B4700)
 val ErrorRedLight = Color(0xFFBA1A1A)
 val OnErrorRedLight = Color(0xFFFFFFFF)
 
@@ -59,9 +60,9 @@ data class VillageNovaExtendedColors(
 
 val LightVillageNovaExtendedColors = VillageNovaExtendedColors(
     accent = HarvestYellow,
-    onAccent = DarkGreenText,
+    onAccent = DarkAmberText,
     accentContainer = SoftHarvestContainer,
-    onAccentContainer = DarkGreenText,
+    onAccentContainer = DarkAmberText,
     textPrimary = DarkGreenText,
     textSecondary = SecondaryGrayText,
     cardBorder = OutlineSage,

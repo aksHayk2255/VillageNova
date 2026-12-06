@@ -62,14 +62,8 @@ import com.villagenova.app.ui.components.LoadingIndicator
 import com.villagenova.app.ui.components.PrimaryButton
 import com.villagenova.app.ui.screens.auth.AuthFeedbackBanner
 import com.villagenova.app.ui.screens.seller.SellerProductThumbnail
-import com.villagenova.app.ui.theme.DarkForestSurface
-import com.villagenova.app.ui.theme.DarkForestSurfaceVariant
-import com.villagenova.app.ui.theme.DarkOutline
-import com.villagenova.app.ui.theme.DarkTextPrimary
-import com.villagenova.app.ui.theme.DarkTextSecondary
 import com.villagenova.app.ui.theme.ForestGreen
-import com.villagenova.app.ui.theme.HarvestYellow
-import com.villagenova.app.ui.theme.MintGreen
+import com.villagenova.app.ui.theme.PureWhite
 import com.villagenova.app.ui.theme.VillageNovaTheme
 import com.villagenova.app.utils.LocalAppStrings
 import com.villagenova.app.utils.LocalImageStorage
@@ -168,8 +162,8 @@ fun CreateBarterRequestScreen(
                     // Target Requested Product Card
                     Surface(
                         shape = MaterialTheme.shapes.large,
-                        color = DarkForestSurface,
-                        border = BorderStroke(1.dp, DarkOutline)
+                        color = MaterialTheme.colorScheme.surface,
+                        border = BorderStroke(1.dp, VillageNovaTheme.colors.cardBorder)
                     ) {
                         Column(
                             modifier = Modifier
@@ -180,17 +174,17 @@ fun CreateBarterRequestScreen(
                             Text(
                                 text = "YOU ARE REQUESTING",
                                 style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                                color = HarvestYellow
+                                color = VillageNovaTheme.colors.onAccentContainer
                             )
                             Text(
                                 text = requested.name,
                                 style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-                                color = DarkTextPrimary
+                                color = VillageNovaTheme.colors.textPrimary
                             )
                             Text(
                                 text = "Owner: ${requested.sellerName} • ${requested.stock} ${requested.unit} available",
                                 style = MaterialTheme.typography.bodySmall,
-                                color = DarkTextSecondary
+                                color = VillageNovaTheme.colors.textSecondary
                             )
                             QuantityStepperRow(
                                 label = "Requested Quantity (${requested.unit})",
@@ -204,8 +198,8 @@ fun CreateBarterRequestScreen(
                     // Select Offered Product Card
                     Surface(
                         shape = MaterialTheme.shapes.large,
-                        color = DarkForestSurface,
-                        border = BorderStroke(1.dp, DarkOutline)
+                        color = MaterialTheme.colorScheme.surface,
+                        border = BorderStroke(1.dp, VillageNovaTheme.colors.cardBorder)
                     ) {
                         Column(
                             modifier = Modifier
@@ -221,10 +215,10 @@ fun CreateBarterRequestScreen(
                                 Text(
                                     text = "SELECT ITEM TO OFFER",
                                     style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                                    color = MintGreen
+                                    color = MaterialTheme.colorScheme.primary
                                 )
                                 TextButton(onClick = { showAddItemDialog = true }) {
-                                    Text("+ Add My Item", color = HarvestYellow)
+                                    Text("+ Add My Item", color = MaterialTheme.colorScheme.primary)
                                 }
                             }
 
@@ -232,7 +226,7 @@ fun CreateBarterRequestScreen(
                                 Text(
                                     text = "You have no published items to offer yet. Tap \"+ Add My Item\" above to add an item you own.",
                                     style = MaterialTheme.typography.bodySmall,
-                                    color = DarkTextSecondary
+                                    color = VillageNovaTheme.colors.textSecondary
                                 )
                             } else {
                                 uiState.myOwnedProducts.forEach { owned ->
@@ -240,10 +234,10 @@ fun CreateBarterRequestScreen(
                                     Surface(
                                         onClick = { viewModel.selectOfferedProduct(owned.id) },
                                         shape = MaterialTheme.shapes.medium,
-                                        color = if (selected) ForestGreen.copy(alpha = 0.25f) else DarkForestSurfaceVariant,
+                                        color = if (selected) MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.55f) else VillageNovaTheme.colors.softSurface,
                                         border = BorderStroke(
                                             1.dp,
-                                            if (selected) MintGreen else DarkOutline
+                                            if (selected) MaterialTheme.colorScheme.primary else VillageNovaTheme.colors.cardBorder
                                         )
                                     ) {
                                         Row(
@@ -261,12 +255,12 @@ fun CreateBarterRequestScreen(
                                                 Text(
                                                     text = owned.name,
                                                     style = MaterialTheme.typography.titleSmall,
-                                                    color = DarkTextPrimary
+                                                    color = VillageNovaTheme.colors.textPrimary
                                                 )
                                                 Text(
                                                     text = "${owned.stock} ${owned.unit} available • ${owned.category}",
                                                     style = MaterialTheme.typography.bodySmall,
-                                                    color = DarkTextSecondary
+                                                    color = VillageNovaTheme.colors.textSecondary
                                                 )
                                             }
                                         }
@@ -304,17 +298,17 @@ fun CreateBarterRequestScreen(
                                     )
                                 },
                                 shape = MaterialTheme.shapes.medium,
-                                border = BorderStroke(1.dp, MintGreen.copy(alpha = 0.6f)),
+                                border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.55f)),
                                 modifier = Modifier.fillMaxWidth()
                             ) {
                                 Icon(
                                     imageVector = Icons.Rounded.PhotoLibrary,
                                     contentDescription = null,
-                                    tint = MintGreen,
+                                    tint = MaterialTheme.colorScheme.primary,
                                     modifier = Modifier.size(18.dp)
                                 )
                                 Spacer(modifier = Modifier.size(6.dp))
-                                Text("Attach Optional Photos of Offered Item", color = MintGreen)
+                                Text("Attach Optional Photos of Offered Item", color = MaterialTheme.colorScheme.primary)
                             }
 
                             if (uiState.localImagePaths.isNotEmpty()) {
@@ -338,8 +332,8 @@ fun CreateBarterRequestScreen(
                     if (requested.barterPartialCashAllowed) {
                         Surface(
                             shape = MaterialTheme.shapes.large,
-                            color = DarkForestSurface,
-                            border = BorderStroke(1.dp, DarkOutline)
+                            color = MaterialTheme.colorScheme.surface,
+                            border = BorderStroke(1.dp, VillageNovaTheme.colors.cardBorder)
                         ) {
                             Column(
                                 modifier = Modifier
@@ -350,7 +344,7 @@ fun CreateBarterRequestScreen(
                                 Text(
                                     text = "OPTIONAL CASH ADJUSTMENT PROPOSAL",
                                     style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                                    color = HarvestYellow
+                                    color = VillageNovaTheme.colors.onAccentContainer
                                 )
                                 CustomTextField(
                                     value = uiState.cashAdjustmentInput,
@@ -371,7 +365,7 @@ fun CreateBarterRequestScreen(
                                                 label = { Text(dir.label) },
                                                 colors = FilterChipDefaults.filterChipColors(
                                                     selectedContainerColor = ForestGreen,
-                                                    selectedLabelColor = DarkTextPrimary
+                                                    selectedLabelColor = PureWhite
                                                 )
                                             )
                                         }
@@ -380,7 +374,7 @@ fun CreateBarterRequestScreen(
                                 Text(
                                     text = "Note: Cash adjustments are proposed terms settled directly during exchange.",
                                     style = MaterialTheme.typography.labelSmall,
-                                    color = DarkTextSecondary
+                                    color = VillageNovaTheme.colors.textSecondary
                                 )
                             }
                         }
@@ -395,7 +389,7 @@ fun CreateBarterRequestScreen(
                         leadingIcon = Icons.Rounded.SwapHoriz,
                         isLoading = uiState.isSubmitting,
                         containerColor = ForestGreen,
-                        contentColor = DarkTextPrimary,
+                        contentColor = PureWhite,
                         onClick = viewModel::submitRequest
                     )
 
@@ -421,7 +415,7 @@ private fun QuantityStepperRow(
         Text(
             text = label,
             style = MaterialTheme.typography.bodyMedium,
-            color = DarkTextPrimary
+            color = VillageNovaTheme.colors.textPrimary
         )
         Row(verticalAlignment = Alignment.CenterVertically) {
             IconButton(onClick = onDecrement) {
@@ -430,7 +424,7 @@ private fun QuantityStepperRow(
             Text(
                 text = value.toString(),
                 style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-                color = MintGreen,
+                color = MaterialTheme.colorScheme.primary,
                 modifier = Modifier.padding(horizontal = 8.dp)
             )
             IconButton(onClick = onIncrement) {
@@ -456,9 +450,9 @@ private fun AddOfferedItemDialog(
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        containerColor = DarkForestSurface,
-        titleContentColor = DarkTextPrimary,
-        textContentColor = DarkTextSecondary,
+        containerColor = MaterialTheme.colorScheme.surface,
+        titleContentColor = VillageNovaTheme.colors.textPrimary,
+        textContentColor = VillageNovaTheme.colors.textSecondary,
         title = { Text("Add Item to Offer in Barter") },
         text = {
             Column(
@@ -519,12 +513,12 @@ private fun AddOfferedItemDialog(
                 enabled = !isSaving,
                 onClick = { onSave(name, description, selectedCategory, price, quantity, selectedUnit) }
             ) {
-                Text("Add Item", color = MintGreen)
+                Text("Add Item", color = MaterialTheme.colorScheme.primary)
             }
         },
         dismissButton = {
             TextButton(onClick = onDismiss) {
-                Text("Cancel", color = DarkTextSecondary)
+                Text("Cancel", color = VillageNovaTheme.colors.textSecondary)
             }
         }
     )

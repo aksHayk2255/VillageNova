@@ -18,11 +18,11 @@ import androidx.compose.material.icons.rounded.LocationOn
 import androidx.compose.material.icons.rounded.Star
 import androidx.compose.material.icons.rounded.SwapHoriz
 import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.ElevatedCard
 import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedCard
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -49,48 +49,52 @@ fun ProductCard(
     showDistance: Boolean = false,
     modifier: Modifier = Modifier
 ) {
-    ElevatedCard(
+    OutlinedCard(
         onClick = onClick,
         modifier = modifier.fillMaxWidth(),
         shape = MaterialTheme.shapes.large,
-        elevation = CardDefaults.elevatedCardElevation(
-            defaultElevation = VillageNovaTheme.dimens.cardElevation,
-            pressedElevation = 4.dp
+        border = BorderStroke(1.dp, VillageNovaTheme.colors.cardBorder),
+        elevation = CardDefaults.outlinedCardElevation(
+            defaultElevation = 1.dp,
+            pressedElevation = 3.dp
         ),
-        colors = CardDefaults.elevatedCardColors(
+        colors = CardDefaults.outlinedCardColors(
             containerColor = MaterialTheme.colorScheme.surface
         )
     ) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(VillageNovaTheme.dimens.spaceMedium)
+                .padding(12.dp)
         ) {
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(118.dp)
+                    .height(108.dp)
                     .clip(MaterialTheme.shapes.medium)
             ) {
                 ProductArtwork(
                     product = product,
-                    modifier = Modifier.fillMaxSize()
+                    modifier = Modifier.fillMaxSize(),
+                    iconContainerSize = 48.dp
                 )
 
                 if (!product.badge.isNullOrBlank()) {
                     Surface(
                         modifier = Modifier
                             .align(Alignment.TopStart)
-                            .padding(8.dp),
+                            .padding(6.dp),
                         shape = MaterialTheme.shapes.extraSmall,
-                        color = VillageNovaTheme.colors.accent,
-                        border = BorderStroke(0.5.dp, VillageNovaTheme.colors.onAccent.copy(alpha = 0.25f))
+                        color = VillageNovaTheme.colors.accentContainer,
+                        border = BorderStroke(0.5.dp, VillageNovaTheme.colors.accent.copy(alpha = 0.45f))
                     ) {
                         Text(
                             text = product.badge,
                             style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.SemiBold),
-                            color = VillageNovaTheme.colors.onAccent,
-                            modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
+                            color = VillageNovaTheme.colors.onAccentContainer,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                            modifier = Modifier.padding(horizontal = 7.dp, vertical = 3.dp)
                         )
                     }
                 }
@@ -99,10 +103,10 @@ fun ProductCard(
                     Surface(
                         modifier = Modifier
                             .align(Alignment.BottomEnd)
-                            .padding(8.dp),
+                            .padding(6.dp),
                         shape = MaterialTheme.shapes.extraSmall,
-                        color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.94f),
-                        border = BorderStroke(0.5.dp, VillageNovaTheme.colors.mintAccent.copy(alpha = 0.5f))
+                        color = MaterialTheme.colorScheme.surface.copy(alpha = 0.94f),
+                        border = BorderStroke(0.5.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.35f))
                     ) {
                         Row(
                             verticalAlignment = Alignment.CenterVertically,
@@ -111,14 +115,14 @@ fun ProductCard(
                             Icon(
                                 imageVector = Icons.Rounded.SwapHoriz,
                                 contentDescription = "Barter available",
-                                tint = VillageNovaTheme.colors.mintAccent,
-                                modifier = Modifier.size(13.dp)
+                                tint = MaterialTheme.colorScheme.primary,
+                                modifier = Modifier.size(12.dp)
                             )
                             Spacer(modifier = Modifier.width(3.dp))
                             Text(
                                 text = "Barter",
                                 style = MaterialTheme.typography.labelSmall,
-                                color = MaterialTheme.colorScheme.onPrimaryContainer
+                                color = MaterialTheme.colorScheme.primary
                             )
                         }
                     }
@@ -129,8 +133,9 @@ fun ProductCard(
 
             Text(
                 text = product.name,
-                style = MaterialTheme.typography.titleMedium,
+                style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.SemiBold),
                 color = VillageNovaTheme.colors.textPrimary,
+                minLines = 2,
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis
             )
@@ -144,8 +149,8 @@ fun ProductCard(
                 Icon(
                     imageVector = Icons.Rounded.LocationOn,
                     contentDescription = null,
-                    tint = VillageNovaTheme.colors.mintAccent,
-                    modifier = Modifier.size(14.dp)
+                    tint = MaterialTheme.colorScheme.primary,
+                    modifier = Modifier.size(13.dp)
                 )
                 val originLabel = if (product.sellerDistrict.isNotBlank() &&
                     !product.sellerDistrict.equals(product.sellerLocation, ignoreCase = true)
@@ -175,18 +180,20 @@ fun ProductCard(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
-                Column {
+                Column(modifier = Modifier.weight(1f)) {
                     Text(
                         text = Formatters.formatCurrency(product.price),
                         style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-                        color = VillageNovaTheme.colors.mintAccent
+                        color = MaterialTheme.colorScheme.primary,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
                     )
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Icon(
                             imageVector = Icons.Rounded.Star,
                             contentDescription = null,
                             tint = VillageNovaTheme.colors.accent,
-                            modifier = Modifier.size(14.dp)
+                            modifier = Modifier.size(13.dp)
                         )
                         Spacer(modifier = Modifier.width(3.dp))
                         Text(
@@ -200,6 +207,7 @@ fun ProductCard(
                 if (onAddToCart != null) {
                     FilledTonalIconButton(
                         onClick = onAddToCart,
+                        modifier = Modifier.size(38.dp),
                         colors = IconButtonDefaults.filledTonalIconButtonColors(
                             containerColor = MaterialTheme.colorScheme.primaryContainer,
                             contentColor = MaterialTheme.colorScheme.onPrimaryContainer

@@ -51,14 +51,9 @@ import com.villagenova.app.ui.components.LoadingIndicator
 import com.villagenova.app.ui.components.PrimaryButton
 import com.villagenova.app.ui.components.SecondaryButton
 import com.villagenova.app.ui.screens.seller.SellerProductThumbnail
-import com.villagenova.app.ui.theme.DarkForestSurface
-import com.villagenova.app.ui.theme.DarkForestSurfaceVariant
-import com.villagenova.app.ui.theme.DarkOutline
-import com.villagenova.app.ui.theme.DarkTextPrimary
-import com.villagenova.app.ui.theme.DarkTextSecondary
 import com.villagenova.app.ui.theme.ForestGreen
-import com.villagenova.app.ui.theme.HarvestYellow
-import com.villagenova.app.ui.theme.MintGreen
+import com.villagenova.app.ui.theme.PureWhite
+import com.villagenova.app.ui.theme.VillageNovaTheme
 import com.villagenova.app.utils.Formatters
 import com.villagenova.app.viewmodel.AdminDashboardUiState
 import com.villagenova.app.viewmodel.AdminDashboardViewModel
@@ -74,7 +69,9 @@ fun AdminUsersSection(
         var reason by remember { mutableStateOf("") }
         AlertDialog(
             onDismissRequest = { pendingStatusChange = null },
-            containerColor = DarkForestSurface,
+            containerColor = MaterialTheme.colorScheme.surface,
+            titleContentColor = VillageNovaTheme.colors.textPrimary,
+            textContentColor = VillageNovaTheme.colors.textSecondary,
             title = { Text(if (activate) "Activate Account?" else "Suspend Account?") },
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -84,7 +81,7 @@ fun AdminUsersSection(
                         } else {
                             "Suspending ${targetUser.fullName} preserves all user & transaction history but blocks login."
                         },
-                        color = DarkTextSecondary
+                        color = VillageNovaTheme.colors.textSecondary
                     )
                     OutlinedTextField(
                         value = reason,
@@ -104,7 +101,7 @@ fun AdminUsersSection(
                 ) {
                     Text(
                         if (activate) "Activate" else "Confirm Suspend",
-                        color = if (activate) MintGreen else MaterialTheme.colorScheme.error
+                        color = if (activate) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error
                     )
                 }
             },
@@ -159,22 +156,37 @@ fun AdminUsersSection(
             }
             else -> items(state.users, key = { it.id }) { user ->
                 val isSelf = user.id == state.adminUserId
-                ElevatedCard(colors = CardDefaults.elevatedCardColors(containerColor = DarkForestSurface)) {
+                ElevatedCard(
+                    colors = CardDefaults.elevatedCardColors(containerColor = MaterialTheme.colorScheme.surface),
+                    elevation = CardDefaults.elevatedCardElevation(defaultElevation = 1.dp)
+                ) {
                     Column(modifier = Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-                            Text(user.fullName, style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold), color = DarkTextPrimary)
+                            Text(
+                                user.fullName,
+                                style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
+                                color = VillageNovaTheme.colors.textPrimary
+                            )
                             StatusBadge(
                                 text = if (user.isActive) "ACTIVE" else "SUSPENDED",
-                                color = if (user.isActive) MintGreen else MaterialTheme.colorScheme.error
+                                color = if (user.isActive) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error
                             )
                         }
-                        Text("${user.role.displayName} • ${user.district.ifBlank { "Kerala" }} (${user.village})", style = MaterialTheme.typography.bodySmall, color = HarvestYellow)
-                        Text(listOf(user.email, user.mobileNumber).filter { it.isNotBlank() }.joinToString(" • "), style = MaterialTheme.typography.bodySmall, color = DarkTextSecondary)
+                        Text(
+                            "${user.role.displayName} • ${user.district.ifBlank { "Kerala" }} (${user.village})",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = VillageNovaTheme.colors.onAccentContainer
+                        )
+                        Text(
+                            listOf(user.email, user.mobileNumber).filter { it.isNotBlank() }.joinToString(" • "),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = VillageNovaTheme.colors.textSecondary
+                        )
                         if (user.openRiskFlagsCount > 0) {
                             Text("Open risk flags: ${user.openRiskFlagsCount}", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.error)
                         }
                         if (user.createdAt.isNotBlank()) {
-                            Text("Registered: ${user.createdAt.take(10)}", style = MaterialTheme.typography.labelSmall, color = DarkTextSecondary)
+                            Text("Registered: ${user.createdAt.take(10)}", style = MaterialTheme.typography.labelSmall, color = VillageNovaTheme.colors.textSecondary)
                         }
                         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                             OutlinedButton(onClick = { viewModel.openUserDetail(user.id) }, modifier = Modifier.weight(1f)) {
@@ -185,7 +197,7 @@ fun AdminUsersSection(
                                     onClick = { pendingStatusChange = user to !user.isActive },
                                     modifier = Modifier.weight(1f),
                                     colors = ButtonDefaults.outlinedButtonColors(
-                                        contentColor = if (user.isActive) MaterialTheme.colorScheme.error else MintGreen
+                                        contentColor = if (user.isActive) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary
                                     )
                                 ) {
                                     Text(if (user.isActive) "Suspend" else "Activate")
@@ -203,25 +215,27 @@ fun AdminUsersSection(
 private fun UserDetailDialog(detail: AdminUserDetail, onDismiss: () -> Unit) {
     AlertDialog(
         onDismissRequest = onDismiss,
-        containerColor = DarkForestSurface,
+        containerColor = MaterialTheme.colorScheme.surface,
+        titleContentColor = VillageNovaTheme.colors.textPrimary,
+        textContentColor = VillageNovaTheme.colors.textSecondary,
         title = { Text(detail.user.fullName) },
         text = {
             Column(modifier = Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text("Role: ${detail.user.role.displayName}", color = HarvestYellow)
-                Text("District: ${detail.user.district} • Village: ${detail.user.village}", color = DarkTextSecondary)
-                Text("Listings: ${detail.sellerListings.size} • Customer Orders: ${detail.customerOrders.size}", color = MintGreen)
+                Text("Role: ${detail.user.role.displayName}", color = VillageNovaTheme.colors.onAccentContainer)
+                Text("District: ${detail.user.district} • Village: ${detail.user.village}", color = VillageNovaTheme.colors.textSecondary)
+                Text("Listings: ${detail.sellerListings.size} • Customer Orders: ${detail.customerOrders.size}", color = MaterialTheme.colorScheme.primary)
                 if (detail.user.suspensionReason.isNotBlank()) {
                     Text("Suspension reason: ${detail.user.suspensionReason}", color = MaterialTheme.colorScheme.error)
                 }
                 detail.sellerListings.take(5).forEach { p ->
-                    Text("• Listing: ${p.name} (${Formatters.formatCurrency(p.price)})", style = MaterialTheme.typography.bodySmall, color = DarkTextPrimary)
+                    Text("• Listing: ${p.name} (${Formatters.formatCurrency(p.price)})", style = MaterialTheme.typography.bodySmall, color = VillageNovaTheme.colors.textPrimary)
                 }
                 detail.customerOrders.take(5).forEach { o ->
-                    Text("• Order ${o.orderNumber}: ${o.orderStatus.label} (${Formatters.formatCurrency(o.totalAmount)})", style = MaterialTheme.typography.bodySmall, color = DarkTextPrimary)
+                    Text("• Order ${o.orderNumber}: ${o.orderStatus.label} (${Formatters.formatCurrency(o.totalAmount)})", style = MaterialTheme.typography.bodySmall, color = VillageNovaTheme.colors.textPrimary)
                 }
             }
         },
-        confirmButton = { TextButton(onClick = onDismiss) { Text("Close", color = MintGreen) } }
+        confirmButton = { TextButton(onClick = onDismiss) { Text("Close", color = MaterialTheme.colorScheme.primary) } }
     )
 }
 
@@ -236,7 +250,9 @@ fun AdminProductsSection(
         var reason by remember { mutableStateOf("") }
         AlertDialog(
             onDismissRequest = { moderationDialog = null },
-            containerColor = DarkForestSurface,
+            containerColor = MaterialTheme.colorScheme.surface,
+            titleContentColor = VillageNovaTheme.colors.textPrimary,
+            textContentColor = VillageNovaTheme.colors.textSecondary,
             title = { Text("${action.lowercase().replaceFirstChar { it.uppercase() }} \"${product.name}\"?") },
             text = {
                 OutlinedTextField(
@@ -308,7 +324,10 @@ fun AdminProductsSection(
                 EmptyState(title = "No products matched", description = "Adjust category, status or search filters.")
             }
             else -> items(state.products, key = { it.id }) { prod ->
-                ElevatedCard(colors = CardDefaults.elevatedCardColors(containerColor = DarkForestSurface)) {
+                ElevatedCard(
+                    colors = CardDefaults.elevatedCardColors(containerColor = MaterialTheme.colorScheme.surface),
+                    elevation = CardDefaults.elevatedCardElevation(defaultElevation = 1.dp)
+                ) {
                     Column(modifier = Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
                             SellerProductThumbnail(
@@ -319,28 +338,41 @@ fun AdminProductsSection(
                             )
                             Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
                                 Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                                    Text(prod.name, style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold), color = DarkTextPrimary, modifier = Modifier.weight(1f))
+                                    Text(
+                                        prod.name,
+                                        style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
+                                        color = VillageNovaTheme.colors.textPrimary,
+                                        modifier = Modifier.weight(1f)
+                                    )
                                     StatusBadge(
                                         text = prod.moderationStatus,
                                         color = when (prod.moderationStatus) {
-                                            "APPROVED" -> MintGreen
-                                            "PENDING" -> HarvestYellow
+                                            "APPROVED" -> MaterialTheme.colorScheme.primary
+                                            "PENDING" -> VillageNovaTheme.colors.onAccentContainer
                                             else -> MaterialTheme.colorScheme.error
                                         }
                                     )
                                 }
-                                Text("${prod.category} • ${Formatters.formatCurrency(prod.price)} / ${prod.unit} • Stock: ${prod.stock}", style = MaterialTheme.typography.bodySmall, color = HarvestYellow)
-                                Text("Seller: ${prod.sellerName} (${prod.sellerDistrict})", style = MaterialTheme.typography.bodySmall, color = DarkTextSecondary)
+                                Text(
+                                    "${prod.category} • ${Formatters.formatCurrency(prod.price)} / ${prod.unit} • Stock: ${prod.stock}",
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = VillageNovaTheme.colors.onAccentContainer
+                                )
+                                Text(
+                                    "Seller: ${prod.sellerName} (${prod.sellerDistrict})",
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = VillageNovaTheme.colors.textSecondary
+                                )
                             }
                         }
                         if (prod.reportCount > 0) {
                             Text("User reports (${prod.reportCount}): ${prod.reports.joinToString { it.reason }}", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
                         }
                         if (prod.moderationReason.isNotBlank()) {
-                            Text("Moderation note: ${prod.moderationReason}", style = MaterialTheme.typography.bodySmall, color = DarkTextSecondary)
+                            Text("Moderation note: ${prod.moderationReason}", style = MaterialTheme.typography.bodySmall, color = VillageNovaTheme.colors.textSecondary)
                         }
                         if (prod.moderationHistory.isNotEmpty()) {
-                            Text("History: ${prod.moderationHistory.last().action} by ${prod.moderationHistory.last().actorName}", style = MaterialTheme.typography.labelSmall, color = MintGreen)
+                            Text("History: ${prod.moderationHistory.last().action} by ${prod.moderationHistory.last().actorName}", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary)
                         }
                         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                             if (prod.moderationStatus != "APPROVED") {
@@ -348,7 +380,7 @@ fun AdminProductsSection(
                             }
                             if (prod.moderationStatus != "REJECTED") {
                                 OutlinedButton(onClick = { moderationDialog = prod to "REJECT" }, modifier = Modifier.weight(1f)) {
-                                    Text("Reject", color = HarvestYellow)
+                                    Text("Reject", color = VillageNovaTheme.colors.onAccentContainer)
                                 }
                             }
                             if (prod.moderationStatus != "REMOVED") {
@@ -372,27 +404,29 @@ fun AdminOrdersSection(
     state.selectedOrder?.let { ord ->
         AlertDialog(
             onDismissRequest = { viewModel.selectOrder(null) },
-            containerColor = DarkForestSurface,
+            containerColor = MaterialTheme.colorScheme.surface,
+            titleContentColor = VillageNovaTheme.colors.textPrimary,
+            textContentColor = VillageNovaTheme.colors.textSecondary,
             title = { Text(ord.orderNumber) },
             text = {
                 Column(modifier = Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    Text("Customer: ${ord.customerName} • Seller: ${ord.sellerName}", color = DarkTextPrimary)
-                    Text("Status: ${ord.orderStatus.label} • Payment: ${ord.paymentMethod.label} (${ord.paymentStatus.label})", color = HarvestYellow)
+                    Text("Customer: ${ord.customerName} • Seller: ${ord.sellerName}", color = VillageNovaTheme.colors.textPrimary)
+                    Text("Status: ${ord.orderStatus.label} • Payment: ${ord.paymentMethod.label} (${ord.paymentStatus.label})", color = VillageNovaTheme.colors.onAccentContainer)
                     if (ord.paymentMethod.name == "ONLINE") {
-                        Text("DEMO / SIMULATED PAYMENT — No money transferred", style = MaterialTheme.typography.labelSmall, color = MintGreen)
+                        Text("DEMO / SIMULATED PAYMENT — No money transferred", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary)
                     }
-                    Text("Address: ${ord.shippingAddress.houseName}, ${ord.shippingAddress.village}, ${ord.shippingAddress.district} - ${ord.shippingAddress.pinCode}", color = DarkTextSecondary)
-                    HorizontalDivider(color = DarkOutline)
+                    Text("Address: ${ord.shippingAddress.houseName}, ${ord.shippingAddress.village}, ${ord.shippingAddress.district} - ${ord.shippingAddress.pinCode}", color = VillageNovaTheme.colors.textSecondary)
+                    HorizontalDivider(color = VillageNovaTheme.colors.cardBorder)
                     ord.items.forEach { item ->
-                        Text("${item.quantity} × ${item.productName} = ${Formatters.formatCurrency(item.totalPrice)}", color = DarkTextPrimary)
+                        Text("${item.quantity} × ${item.productName} = ${Formatters.formatCurrency(item.totalPrice)}", color = VillageNovaTheme.colors.textPrimary)
                     }
-                    HorizontalDivider(color = DarkOutline)
+                    HorizontalDivider(color = VillageNovaTheme.colors.cardBorder)
                     ord.statusHistory.forEach { step ->
-                        Text("• ${step.status.label}: ${step.note}", style = MaterialTheme.typography.bodySmall, color = DarkTextSecondary)
+                        Text("• ${step.status.label}: ${step.note}", style = MaterialTheme.typography.bodySmall, color = VillageNovaTheme.colors.textSecondary)
                     }
                 }
             },
-            confirmButton = { TextButton(onClick = { viewModel.selectOrder(null) }) { Text("Close", color = MintGreen) } }
+            confirmButton = { TextButton(onClick = { viewModel.selectOrder(null) }) { Text("Close", color = MaterialTheme.colorScheme.primary) } }
         )
     }
 
@@ -433,16 +467,17 @@ fun AdminOrdersSection(
             else -> items(state.orders, key = { it.id }) { order ->
                 ElevatedCard(
                     onClick = { viewModel.selectOrder(order) },
-                    colors = CardDefaults.elevatedCardColors(containerColor = DarkForestSurface)
+                    colors = CardDefaults.elevatedCardColors(containerColor = MaterialTheme.colorScheme.surface),
+                    elevation = CardDefaults.elevatedCardElevation(defaultElevation = 1.dp)
                 ) {
                     Column(modifier = Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                            Text(order.orderNumber, style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold), color = MintGreen)
-                            StatusBadge(text = order.orderStatus.label, color = HarvestYellow)
+                            Text(order.orderNumber, style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold), color = MaterialTheme.colorScheme.primary)
+                            StatusBadge(text = order.orderStatus.label, color = VillageNovaTheme.colors.onAccentContainer)
                         }
-                        Text("${order.summaryTitle} • ${Formatters.formatCurrency(order.totalAmount)}", color = DarkTextPrimary)
-                        Text("Customer: ${order.customerName} → Seller: ${order.sellerName}", style = MaterialTheme.typography.bodySmall, color = DarkTextSecondary)
-                        Text("${order.paymentMethod.label} (${if (order.paymentMethod.name == "ONLINE") "DEMO" else "COD"}) • ${order.paymentStatus.label}", style = MaterialTheme.typography.labelSmall, color = MintGreen)
+                        Text("${order.summaryTitle} • ${Formatters.formatCurrency(order.totalAmount)}", color = VillageNovaTheme.colors.textPrimary)
+                        Text("Customer: ${order.customerName} → Seller: ${order.sellerName}", style = MaterialTheme.typography.bodySmall, color = VillageNovaTheme.colors.textSecondary)
+                        Text("${order.paymentMethod.label} (${if (order.paymentMethod.name == "ONLINE") "DEMO" else "COD"}) • ${order.paymentStatus.label}", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary)
                     }
                 }
             }
@@ -462,14 +497,16 @@ fun AdminBarterSection(
         var note by remember { mutableStateOf("") }
         AlertDialog(
             onDismissRequest = { noteTarget = null },
-            containerColor = DarkForestSurface,
+            containerColor = MaterialTheme.colorScheme.surface,
+            titleContentColor = VillageNovaTheme.colors.textPrimary,
+            textContentColor = VillageNovaTheme.colors.textSecondary,
             title = { Text("Add Investigation Note") },
             text = {
                 OutlinedTextField(value = note, onValueChange = { note = it.take(1000) }, label = { Text("Administrative note") }, modifier = Modifier.fillMaxWidth())
             },
             confirmButton = {
                 TextButton(enabled = note.trim().length >= 3, onClick = { noteTarget = null; viewModel.addBarterNote(req.id, note) }) {
-                    Text("Save Note", color = MintGreen)
+                    Text("Save Note", color = MaterialTheme.colorScheme.primary)
                 }
             },
             dismissButton = { TextButton(onClick = { noteTarget = null }) { Text("Cancel") } }
@@ -481,21 +518,23 @@ fun AdminBarterSection(
         var clearFlag by remember { mutableStateOf(false) }
         AlertDialog(
             onDismissRequest = { resolveTarget = null },
-            containerColor = DarkForestSurface,
+            containerColor = MaterialTheme.colorScheme.surface,
+            titleContentColor = VillageNovaTheme.colors.textPrimary,
+            textContentColor = VillageNovaTheme.colors.textSecondary,
             title = { Text("Resolve Barter Dispute") },
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Text("Resolving records your decision without forcing completion or altering inventory.", style = MaterialTheme.typography.bodySmall, color = DarkTextSecondary)
+                    Text("Resolving records your decision without forcing completion or altering inventory.", style = MaterialTheme.typography.bodySmall, color = VillageNovaTheme.colors.textSecondary)
                     OutlinedTextField(value = resolution, onValueChange = { resolution = it.take(1000) }, label = { Text("Resolution details (min 5 chars)") }, modifier = Modifier.fillMaxWidth())
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Checkbox(checked = clearFlag, onCheckedChange = { clearFlag = it })
-                        Text("Clear review flag after resolving", color = DarkTextPrimary)
+                        Text("Clear review flag after resolving", color = VillageNovaTheme.colors.textPrimary)
                     }
                 }
             },
             confirmButton = {
                 TextButton(enabled = resolution.trim().length >= 5, onClick = { resolveTarget = null; viewModel.resolveBarterDispute(req.id, resolution, clearFlag) }) {
-                    Text("Resolve Dispute", color = MintGreen)
+                    Text("Resolve Dispute", color = MaterialTheme.colorScheme.primary)
                 }
             },
             dismissButton = { TextButton(onClick = { resolveTarget = null }) { Text("Cancel") } }
@@ -530,25 +569,31 @@ fun AdminBarterSection(
             state.isLoading && state.barterRequests.isEmpty() -> item { LoadingIndicator(message = "Loading barter requests...") }
             state.barterRequests.isEmpty() -> item { EmptyState(title = "No barter requests found", description = "Try clearing filters.") }
             else -> items(state.barterRequests, key = { it.id }) { req ->
-                ElevatedCard(colors = CardDefaults.elevatedCardColors(containerColor = DarkForestSurface)) {
+                ElevatedCard(
+                    colors = CardDefaults.elevatedCardColors(containerColor = MaterialTheme.colorScheme.surface),
+                    elevation = CardDefaults.elevatedCardElevation(defaultElevation = 1.dp)
+                ) {
                     Column(modifier = Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                            Text("ID: ${req.id.takeLast(8)}", style = MaterialTheme.typography.labelLarge, color = MintGreen)
-                            StatusBadge(text = req.status, color = if (req.flaggedForReview) MaterialTheme.colorScheme.error else HarvestYellow)
+                            Text("ID: ${req.id.takeLast(8)}", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
+                            StatusBadge(
+                                text = req.status,
+                                color = if (req.flaggedForReview) MaterialTheme.colorScheme.error else VillageNovaTheme.colors.onAccentContainer
+                            )
                         }
-                        Text("${req.requesterName} offers ${req.offeredQuantity} × ${req.offeredProductName}", color = DarkTextPrimary)
-                        Text("For ${req.receiverName}'s ${req.requestedQuantity} × ${req.requestedProductName}", color = DarkTextSecondary)
+                        Text("${req.requesterName} offers ${req.offeredQuantity} × ${req.offeredProductName}", color = VillageNovaTheme.colors.textPrimary)
+                        Text("For ${req.receiverName}'s ${req.requestedQuantity} × ${req.requestedProductName}", color = VillageNovaTheme.colors.textSecondary)
                         if (req.cashAdjustmentAmount > 0) {
-                            Text("Cash adjustment: ${Formatters.formatCurrency(req.cashAdjustmentAmount)} (${req.cashAdjustmentDirection})", style = MaterialTheme.typography.bodySmall, color = HarvestYellow)
+                            Text("Cash adjustment: ${Formatters.formatCurrency(req.cashAdjustmentAmount)} (${req.cashAdjustmentDirection})", style = MaterialTheme.typography.bodySmall, color = VillageNovaTheme.colors.onAccentContainer)
                         }
                         if (req.flaggedForReview) {
                             Text("Dispute (${req.disputeStatus}): ${req.flagReason}", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
                         }
                         if (req.disputeResolution.isNotBlank()) {
-                            Text("Resolution: ${req.disputeResolution}", style = MaterialTheme.typography.bodySmall, color = MintGreen)
+                            Text("Resolution: ${req.disputeResolution}", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary)
                         }
                         req.adminNotes.forEach { n ->
-                            Text("Note (${n.adminName}): ${n.note}", style = MaterialTheme.typography.labelSmall, color = DarkTextSecondary)
+                            Text("Note (${n.adminName}): ${n.note}", style = MaterialTheme.typography.labelSmall, color = VillageNovaTheme.colors.textSecondary)
                         }
                         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                             OutlinedButton(onClick = { noteTarget = req }, modifier = Modifier.weight(1f)) { Text("Add Note") }
@@ -588,26 +633,43 @@ fun AdminRisksSection(
             state.riskFlags.isEmpty() -> item { EmptyState(title = "No matching risk flags", description = "Automated risk indicators appear here for human review.") }
             else -> items(state.riskFlags, key = { it.id }) { flag ->
                 var note by remember(flag.id) { mutableStateOf("") }
-                ElevatedCard(colors = CardDefaults.elevatedCardColors(containerColor = DarkForestSurface)) {
+                ElevatedCard(
+                    colors = CardDefaults.elevatedCardColors(containerColor = MaterialTheme.colorScheme.surface),
+                    elevation = CardDefaults.elevatedCardElevation(defaultElevation = 1.dp)
+                ) {
                     Column(modifier = Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                            Text("${flag.risk} (${flag.score}/100) • ${flag.type.replace('_', ' ')}", style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold), color = if (flag.risk == "HIGH") MaterialTheme.colorScheme.error else HarvestYellow, modifier = Modifier.weight(1f))
-                            StatusBadge(text = flag.status, color = MintGreen)
+                            Text(
+                                "${flag.risk} (${flag.score}/100) • ${flag.type.replace('_', ' ')}",
+                                style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
+                                color = if (flag.risk == "HIGH") MaterialTheme.colorScheme.error else VillageNovaTheme.colors.onAccentContainer,
+                                modifier = Modifier.weight(1f)
+                            )
+                            StatusBadge(text = flag.status, color = MaterialTheme.colorScheme.primary)
                         }
-                        Text(flag.reason, color = DarkTextPrimary)
-                        if (flag.userName.isNotBlank()) Text("User: ${flag.userName}", style = MaterialTheme.typography.bodySmall, color = DarkTextSecondary)
-                        if (flag.productName.isNotBlank()) Text("Product: ${flag.productName}", style = MaterialTheme.typography.bodySmall, color = DarkTextSecondary)
-                        if (flag.orderNumber.isNotBlank()) Text("Order: ${flag.orderNumber}", style = MaterialTheme.typography.bodySmall, color = DarkTextSecondary)
+                        Text(flag.reason, color = VillageNovaTheme.colors.textPrimary)
+                        if (flag.userName.isNotBlank()) Text("User: ${flag.userName}", style = MaterialTheme.typography.bodySmall, color = VillageNovaTheme.colors.textSecondary)
+                        if (flag.productName.isNotBlank()) Text("Product: ${flag.productName}", style = MaterialTheme.typography.bodySmall, color = VillageNovaTheme.colors.textSecondary)
+                        if (flag.orderNumber.isNotBlank()) Text("Order: ${flag.orderNumber}", style = MaterialTheme.typography.bodySmall, color = VillageNovaTheme.colors.textSecondary)
                         flag.auditNotes.forEach { n ->
-                            Text("Audit: $n", style = MaterialTheme.typography.labelSmall, color = DarkTextSecondary)
+                            Text("Audit: $n", style = MaterialTheme.typography.labelSmall, color = VillageNovaTheme.colors.textSecondary)
                         }
                         OutlinedTextField(value = note, onValueChange = { note = it.take(500) }, label = { Text("Investigation note") }, modifier = Modifier.fillMaxWidth())
-                        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                             PrimaryButton(text = "Review", onClick = { viewModel.reviewRiskFlag(flag.id, note) }, modifier = Modifier.weight(1f))
                             SecondaryButton(text = "Escalate", onClick = { viewModel.escalateRiskFlag(flag.id, note) }, modifier = Modifier.weight(1f))
-                            OutlinedButton(onClick = { viewModel.dismissRiskFlag(flag.id, note) }, modifier = Modifier.weight(1f)) { Text("Dismiss") }
                         }
-                        Text("Note: Risk flags are potential concerns, not proof of fraud. Review before suspending accounts.", style = MaterialTheme.typography.labelSmall, color = MintGreen)
+                        OutlinedButton(
+                            onClick = { viewModel.dismissRiskFlag(flag.id, note) },
+                            modifier = Modifier.fillMaxWidth()
+                        ) {
+                            Text("Dismiss")
+                        }
+                        Text(
+                            "Note: Risk flags are potential concerns, not proof of fraud. Review before suspending accounts.",
+                            style = MaterialTheme.typography.labelSmall,
+                            color = MaterialTheme.colorScheme.primary
+                        )
                     }
                 }
             }
@@ -629,7 +691,7 @@ fun AdminNotificationsSection(
             item {
                 Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
                     TextButton(onClick = viewModel::markAllNotificationsRead) {
-                        Text("Mark all read", color = MintGreen)
+                        Text("Mark all read", color = MaterialTheme.colorScheme.primary)
                     }
                 }
             }
@@ -643,16 +705,21 @@ fun AdminNotificationsSection(
                 ElevatedCard(
                     onClick = { viewModel.onNotificationClicked(notif) },
                     colors = CardDefaults.elevatedCardColors(
-                        containerColor = if (notif.isRead) DarkForestSurface else DarkForestSurfaceVariant
-                    )
+                        containerColor = if (notif.isRead) MaterialTheme.colorScheme.surface else VillageNovaTheme.colors.softSurface
+                    ),
+                    elevation = CardDefaults.elevatedCardElevation(defaultElevation = 1.dp)
                 ) {
                     Column(modifier = Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                            Text(notif.title, style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold), color = DarkTextPrimary)
-                            if (!notif.isRead) StatusBadge(text = "NEW", color = HarvestYellow)
+                            Text(
+                                notif.title,
+                                style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
+                                color = VillageNovaTheme.colors.textPrimary
+                            )
+                            if (!notif.isRead) StatusBadge(text = "NEW", color = VillageNovaTheme.colors.onAccentContainer)
                         }
-                        Text(notif.message, style = MaterialTheme.typography.bodySmall, color = DarkTextSecondary)
-                        Text("Tap to open ${notif.type.replace('_', ' ').lowercase()}", style = MaterialTheme.typography.labelSmall, color = MintGreen)
+                        Text(notif.message, style = MaterialTheme.typography.bodySmall, color = VillageNovaTheme.colors.textSecondary)
+                        Text("Tap to open ${notif.type.replace('_', ' ').lowercase()}", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary)
                     }
                 }
             }
@@ -668,7 +735,7 @@ private fun AdminFilterChip(selected: Boolean, onClick: () -> Unit, label: Strin
         label = { Text(label) },
         colors = FilterChipDefaults.filterChipColors(
             selectedContainerColor = ForestGreen,
-            selectedLabelColor = DarkTextPrimary
+            selectedLabelColor = PureWhite
         )
     )
 }
@@ -677,8 +744,8 @@ private fun AdminFilterChip(selected: Boolean, onClick: () -> Unit, label: Strin
 private fun StatusBadge(text: String, color: Color) {
     Surface(
         shape = MaterialTheme.shapes.extraSmall,
-        color = color.copy(alpha = 0.16f),
-        border = BorderStroke(0.5.dp, color.copy(alpha = 0.65f))
+        color = color.copy(alpha = 0.12f),
+        border = BorderStroke(0.5.dp, color.copy(alpha = 0.45f))
     ) {
         Text(
             text = text,

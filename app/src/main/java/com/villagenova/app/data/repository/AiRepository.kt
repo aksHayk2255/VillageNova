@@ -14,6 +14,7 @@ import com.villagenova.app.data.remote.AiDescriptionRequest
 import com.villagenova.app.data.remote.AiTranslateRequest
 import com.villagenova.app.data.remote.ApiErrorParser
 import com.villagenova.app.data.remote.VillageNovaApiService
+import com.villagenova.app.utils.isRemoteOrHostedImageRef
 import java.io.File
 import okhttp3.MediaType.Companion.toMediaTypeOrNull
 import okhttp3.MultipartBody
@@ -174,7 +175,7 @@ class RemoteAiRepository(
         productName: String,
         category: String
     ): Result<AiImageAssessment> {
-        if (localImagePath.startsWith("sample://") || localImagePath.startsWith("http")) {
+        if (isRemoteOrHostedImageRef(localImagePath)) {
             return Result.failure(
                 IllegalArgumentException("Please select a photo from your device gallery to run AI visual assessment.")
             )

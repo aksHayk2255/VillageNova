@@ -42,12 +42,8 @@ import com.villagenova.app.data.model.PaymentStatus
 import com.villagenova.app.ui.components.CustomTopBar
 import com.villagenova.app.ui.components.EmptyState
 import com.villagenova.app.ui.components.LoadingIndicator
-import com.villagenova.app.ui.theme.DarkForestSurface
-import com.villagenova.app.ui.theme.DarkTextPrimary
-import com.villagenova.app.ui.theme.DarkTextSecondary
 import com.villagenova.app.ui.theme.ForestGreen
-import com.villagenova.app.ui.theme.HarvestYellow
-import com.villagenova.app.ui.theme.MintGreen
+import com.villagenova.app.ui.theme.PureWhite
 import com.villagenova.app.ui.theme.VillageNovaTheme
 import com.villagenova.app.utils.Formatters
 import com.villagenova.app.viewmodel.SellerOrdersViewModel
@@ -176,8 +172,9 @@ private fun IncomingSellerOrderCard(
     onCollectCod: () -> Unit
 ) {
     val statusColor = when (order.orderStatus) {
-        OrderStatus.PENDING -> HarvestYellow
-        OrderStatus.CONFIRMED, OrderStatus.PROCESSING, OrderStatus.SHIPPED, OrderStatus.DELIVERED -> MintGreen
+        OrderStatus.PENDING -> VillageNovaTheme.colors.onAccentContainer
+        OrderStatus.CONFIRMED, OrderStatus.PROCESSING, OrderStatus.SHIPPED, OrderStatus.DELIVERED ->
+            MaterialTheme.colorScheme.primary
         OrderStatus.CANCELLED, OrderStatus.REJECTED -> MaterialTheme.colorScheme.error
     }
 
@@ -191,8 +188,8 @@ private fun IncomingSellerOrderCard(
 
     ElevatedCard(
         shape = MaterialTheme.shapes.large,
-        colors = CardDefaults.elevatedCardColors(containerColor = DarkForestSurface),
-        elevation = CardDefaults.elevatedCardElevation(defaultElevation = 2.dp)
+        colors = CardDefaults.elevatedCardColors(containerColor = MaterialTheme.colorScheme.surface),
+        elevation = CardDefaults.elevatedCardElevation(defaultElevation = 1.dp)
     ) {
         Column(
             modifier = Modifier
@@ -208,12 +205,12 @@ private fun IncomingSellerOrderCard(
                 Text(
                     text = order.orderNumber,
                     style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold),
-                    color = MintGreen
+                    color = MaterialTheme.colorScheme.primary
                 )
                 Surface(
                     shape = MaterialTheme.shapes.extraSmall,
-                    color = statusColor.copy(alpha = 0.16f),
-                    border = BorderStroke(0.5.dp, statusColor.copy(alpha = 0.6f))
+                    color = statusColor.copy(alpha = 0.12f),
+                    border = BorderStroke(0.5.dp, statusColor.copy(alpha = 0.45f))
                 ) {
                     Text(
                         text = order.orderStatus.label,
@@ -227,18 +224,18 @@ private fun IncomingSellerOrderCard(
             Text(
                 text = order.summaryTitle,
                 style = MaterialTheme.typography.titleMedium,
-                color = DarkTextPrimary
+                color = VillageNovaTheme.colors.textPrimary
             )
 
             Text(
                 text = "Customer: ${order.customerName} (${order.shippingAddress.village}) • Qty: ${order.items.sumOf { it.quantity }}",
                 style = MaterialTheme.typography.bodySmall,
-                color = DarkTextSecondary
+                color = VillageNovaTheme.colors.textSecondary
             )
             Text(
                 text = "${order.paymentMethod.label} • ${order.paymentStatus.label}",
                 style = MaterialTheme.typography.bodySmall,
-                color = DarkTextSecondary
+                color = VillageNovaTheme.colors.textSecondary
             )
 
             Row(
@@ -249,13 +246,13 @@ private fun IncomingSellerOrderCard(
                 Text(
                     text = Formatters.formatCurrency(order.totalAmount),
                     style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-                    color = HarvestYellow
+                    color = VillageNovaTheme.colors.onAccentContainer
                 )
 
                 Text(
                     text = "Ordered $formattedDate",
                     style = MaterialTheme.typography.bodySmall,
-                    color = DarkTextSecondary
+                    color = VillageNovaTheme.colors.textSecondary
                 )
             }
 
@@ -279,7 +276,7 @@ private fun IncomingSellerOrderCard(
                             onClick = { onUpdateStatus(OrderStatus.CONFIRMED) },
                             colors = ButtonDefaults.buttonColors(
                                 containerColor = ForestGreen,
-                                contentColor = DarkTextPrimary
+                                contentColor = PureWhite
                             ),
                             shape = MaterialTheme.shapes.small,
                             modifier = Modifier.weight(1f)
@@ -304,7 +301,7 @@ private fun IncomingSellerOrderCard(
                         onClick = { onUpdateStatus(OrderStatus.PROCESSING) },
                         colors = ButtonDefaults.buttonColors(
                             containerColor = ForestGreen,
-                            contentColor = DarkTextPrimary
+                            contentColor = PureWhite
                         ),
                         shape = MaterialTheme.shapes.small,
                         modifier = Modifier.fillMaxWidth()
@@ -317,7 +314,7 @@ private fun IncomingSellerOrderCard(
                         onClick = { onUpdateStatus(OrderStatus.SHIPPED) },
                         colors = ButtonDefaults.buttonColors(
                             containerColor = ForestGreen,
-                            contentColor = DarkTextPrimary
+                            contentColor = PureWhite
                         ),
                         shape = MaterialTheme.shapes.small,
                         modifier = Modifier.fillMaxWidth()
@@ -330,7 +327,7 @@ private fun IncomingSellerOrderCard(
                         onClick = { onUpdateStatus(OrderStatus.DELIVERED) },
                         colors = ButtonDefaults.buttonColors(
                             containerColor = ForestGreen,
-                            contentColor = DarkTextPrimary
+                            contentColor = PureWhite
                         ),
                         shape = MaterialTheme.shapes.small,
                         modifier = Modifier.fillMaxWidth()

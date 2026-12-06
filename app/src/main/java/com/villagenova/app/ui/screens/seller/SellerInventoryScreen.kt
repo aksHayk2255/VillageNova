@@ -43,12 +43,6 @@ import com.villagenova.app.data.model.StockStatus
 import com.villagenova.app.data.model.computeStockStatus
 import com.villagenova.app.ui.components.CustomTopBar
 import com.villagenova.app.ui.components.EmptyState
-import com.villagenova.app.ui.theme.DarkForestSurface
-import com.villagenova.app.ui.theme.DarkOutline
-import com.villagenova.app.ui.theme.DarkTextPrimary
-import com.villagenova.app.ui.theme.DarkTextSecondary
-import com.villagenova.app.ui.theme.HarvestYellow
-import com.villagenova.app.ui.theme.MintGreen
 import com.villagenova.app.ui.theme.VillageNovaTheme
 import com.villagenova.app.utils.Formatters
 import com.villagenova.app.viewmodel.SellerInventoryViewModel
@@ -95,8 +89,8 @@ fun SellerInventoryScreen(
             // Configurable low-stock threshold card
             Surface(
                 shape = MaterialTheme.shapes.medium,
-                color = DarkForestSurface,
-                border = BorderStroke(1.dp, DarkOutline)
+                color = MaterialTheme.colorScheme.surface,
+                border = BorderStroke(1.dp, VillageNovaTheme.colors.cardBorder)
             ) {
                 Row(
                     modifier = Modifier
@@ -109,12 +103,12 @@ fun SellerInventoryScreen(
                         Text(
                             text = "Low-Stock Threshold",
                             style = MaterialTheme.typography.titleSmall,
-                            color = DarkTextPrimary
+                            color = VillageNovaTheme.colors.textPrimary
                         )
                         Text(
                             text = "Alert when quantity is ≤ ${uiState.lowStockThreshold}",
                             style = MaterialTheme.typography.bodySmall,
-                            color = DarkTextSecondary
+                            color = VillageNovaTheme.colors.textSecondary
                         )
                     }
                     Row(verticalAlignment = Alignment.CenterVertically) {
@@ -127,7 +121,7 @@ fun SellerInventoryScreen(
                         Text(
                             text = uiState.lowStockThreshold.toString(),
                             style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-                            color = HarvestYellow
+                            color = VillageNovaTheme.colors.onAccentContainer
                         )
                         IconButton(
                             onClick = { viewModel.updateThreshold(uiState.lowStockThreshold + 1) }
@@ -189,15 +183,15 @@ private fun InventoryRowCard(
 ) {
     val stockStatus = computeStockStatus(product.stock, lowStockThreshold)
     val badgeColor = when (stockStatus) {
-        StockStatus.IN_STOCK -> MintGreen
-        StockStatus.LOW_STOCK -> HarvestYellow
+        StockStatus.IN_STOCK -> MaterialTheme.colorScheme.primary
+        StockStatus.LOW_STOCK -> VillageNovaTheme.colors.onAccentContainer
         StockStatus.OUT_OF_STOCK -> MaterialTheme.colorScheme.error
     }
 
     ElevatedCard(
         shape = MaterialTheme.shapes.medium,
-        colors = CardDefaults.elevatedCardColors(containerColor = DarkForestSurface),
-        elevation = CardDefaults.elevatedCardElevation(defaultElevation = 2.dp)
+        colors = CardDefaults.elevatedCardColors(containerColor = MaterialTheme.colorScheme.surface),
+        elevation = CardDefaults.elevatedCardElevation(defaultElevation = 1.dp)
     ) {
         Row(
             modifier = Modifier
@@ -213,17 +207,17 @@ private fun InventoryRowCard(
                 Text(
                     text = product.name,
                     style = MaterialTheme.typography.titleMedium,
-                    color = DarkTextPrimary
+                    color = VillageNovaTheme.colors.textPrimary
                 )
                 Text(
                     text = "${Formatters.formatCurrency(product.price)} / ${product.unit}",
                     style = MaterialTheme.typography.bodySmall,
-                    color = DarkTextSecondary
+                    color = VillageNovaTheme.colors.textSecondary
                 )
                 Surface(
                     shape = MaterialTheme.shapes.extraSmall,
-                    color = badgeColor.copy(alpha = 0.16f),
-                    border = BorderStroke(0.5.dp, badgeColor.copy(alpha = 0.6f))
+                    color = badgeColor.copy(alpha = 0.12f),
+                    border = BorderStroke(0.5.dp, badgeColor.copy(alpha = 0.45f))
                 ) {
                     Text(
                         text = stockStatus.label,
@@ -248,7 +242,7 @@ private fun InventoryRowCard(
                 Text(
                     text = product.stock.toString(),
                     style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-                    color = DarkTextPrimary,
+                    color = VillageNovaTheme.colors.textPrimary,
                     modifier = Modifier.padding(horizontal = 6.dp)
                 )
                 IconButton(

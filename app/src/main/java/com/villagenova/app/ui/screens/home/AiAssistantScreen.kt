@@ -68,15 +68,8 @@ import com.villagenova.app.ui.components.SpeakerButton
 import com.villagenova.app.ui.components.VoiceInputButton
 import com.villagenova.app.utils.LocalAppStrings
 import com.villagenova.app.utils.LocalVoiceInputEnabled
-import com.villagenova.app.ui.theme.DarkForestBackground
-import com.villagenova.app.ui.theme.DarkForestSurface
-import com.villagenova.app.ui.theme.DarkForestSurfaceVariant
-import com.villagenova.app.ui.theme.DarkOutline
-import com.villagenova.app.ui.theme.DarkTextPrimary
-import com.villagenova.app.ui.theme.DarkTextSecondary
 import com.villagenova.app.ui.theme.ForestGreen
-import com.villagenova.app.ui.theme.HarvestYellow
-import com.villagenova.app.ui.theme.MintGreen
+import com.villagenova.app.ui.theme.PureWhite
 import com.villagenova.app.ui.theme.VillageNovaTheme
 import com.villagenova.app.viewmodel.AiAssistantViewModel
 
@@ -112,7 +105,7 @@ fun AiAssistantScreen(
         modifier = modifier
             .fillMaxSize()
             .imePadding(),
-        containerColor = DarkForestBackground,
+        containerColor = MaterialTheme.colorScheme.background,
         snackbarHost = { SnackbarHost(hostState = snackbarHostState) },
         topBar = {
             CustomTopBar(
@@ -187,14 +180,14 @@ private fun ChatMessageItem(
             color = when {
                 isUser -> ForestGreen
                 message.isError -> MaterialTheme.colorScheme.errorContainer
-                else -> DarkForestSurface
+                else -> MaterialTheme.colorScheme.surface
             },
             border = BorderStroke(
                 width = 1.dp,
                 color = when {
-                    isUser -> MintGreen.copy(alpha = 0.45f)
-                    message.isError -> MaterialTheme.colorScheme.error.copy(alpha = 0.6f)
-                    else -> DarkOutline
+                    isUser -> ForestGreen
+                    message.isError -> MaterialTheme.colorScheme.error.copy(alpha = 0.45f)
+                    else -> VillageNovaTheme.colors.cardBorder
                 }
             )
         ) {
@@ -210,13 +203,13 @@ private fun ChatMessageItem(
                         Icon(
                             imageVector = Icons.Rounded.AutoAwesome,
                             contentDescription = null,
-                            tint = if (message.isError) MaterialTheme.colorScheme.error else MintGreen,
+                            tint = if (message.isError) MaterialTheme.colorScheme.error else ForestGreen,
                             modifier = Modifier.size(14.dp)
                         )
                         Text(
                             text = if (message.isError) "Connection Issue" else "VillageNova AI",
                             style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.SemiBold),
-                            color = if (message.isError) MaterialTheme.colorScheme.error else MintGreen
+                            color = if (message.isError) MaterialTheme.colorScheme.error else ForestGreen
                         )
                     }
                 }
@@ -224,7 +217,11 @@ private fun ChatMessageItem(
                 Text(
                     text = message.text,
                     style = MaterialTheme.typography.bodyMedium,
-                    color = if (message.isError) MaterialTheme.colorScheme.onErrorContainer else DarkTextPrimary
+                    color = when {
+                        isUser -> PureWhite
+                        message.isError -> MaterialTheme.colorScheme.onErrorContainer
+                        else -> VillageNovaTheme.colors.textPrimary
+                    }
                 )
 
                 if (!isUser && !message.isError) {
@@ -240,7 +237,7 @@ private fun ChatMessageItem(
                     Text(
                         text = message.disclaimer,
                         style = MaterialTheme.typography.labelSmall,
-                        color = DarkTextSecondary
+                        color = if (isUser) PureWhite.copy(alpha = 0.85f) else VillageNovaTheme.colors.textSecondary
                     )
                 }
             }
@@ -256,7 +253,7 @@ private fun ChatMessageItem(
                         product = product,
                         onClick = { onProductClick(product.id) },
                         onAddToCart = { onAddToCart(product) },
-                        modifier = Modifier.width(210.dp)
+                        modifier = Modifier.width(194.dp)
                     )
                 }
             }
@@ -274,13 +271,13 @@ private fun ChatMessageItem(
                             Text(
                                 text = prompt,
                                 style = MaterialTheme.typography.labelMedium,
-                                color = MintGreen
+                                color = ForestGreen
                             )
                         },
                         colors = AssistChipDefaults.assistChipColors(
-                            containerColor = DarkForestSurfaceVariant
+                            containerColor = VillageNovaTheme.colors.softSurface
                         ),
-                        border = BorderStroke(1.dp, MintGreen.copy(alpha = 0.45f))
+                        border = BorderStroke(1.dp, VillageNovaTheme.colors.cardBorder)
                     )
                 }
             }
@@ -306,8 +303,8 @@ private fun TypingIndicatorBubble() {
 
     Surface(
         shape = RoundedCornerShape(18.dp, 18.dp, 18.dp, 4.dp),
-        color = DarkForestSurface,
-        border = BorderStroke(1.dp, DarkOutline)
+        color = MaterialTheme.colorScheme.surface,
+        border = BorderStroke(1.dp, VillageNovaTheme.colors.cardBorder)
     ) {
         Row(
             modifier = Modifier.padding(horizontal = 14.dp, vertical = 10.dp),
@@ -318,25 +315,25 @@ private fun TypingIndicatorBubble() {
                 modifier = Modifier
                     .size(8.dp)
                     .alpha(dot1)
-                    .background(MintGreen, CircleShape)
+                    .background(ForestGreen, CircleShape)
             )
             Box(
                 modifier = Modifier
                     .size(8.dp)
                     .alpha(dot2)
-                    .background(MintGreen, CircleShape)
+                    .background(ForestGreen, CircleShape)
             )
             Box(
                 modifier = Modifier
                     .size(8.dp)
                     .alpha(dot1)
-                    .background(MintGreen, CircleShape)
+                    .background(ForestGreen, CircleShape)
             )
             Spacer(modifier = Modifier.width(4.dp))
             Text(
                 text = "Searching marketplace...",
                 style = MaterialTheme.typography.bodySmall,
-                color = DarkTextSecondary
+                color = VillageNovaTheme.colors.textSecondary
             )
         }
     }
@@ -353,8 +350,8 @@ private fun ChatComposerBar(
     voiceInputEnabled: Boolean
 ) {
     Surface(
-        color = DarkForestSurface,
-        border = BorderStroke(1.dp, DarkOutline),
+        color = MaterialTheme.colorScheme.surface,
+        border = BorderStroke(1.dp, VillageNovaTheme.colors.cardBorder),
         modifier = Modifier.navigationBarsPadding()
     ) {
         Column(
@@ -368,17 +365,17 @@ private fun ChatComposerBar(
                     onClick = onRetry,
                     enabled = !isSending,
                     shape = MaterialTheme.shapes.medium,
-                    border = BorderStroke(1.dp, HarvestYellow.copy(alpha = 0.7f)),
+                    border = BorderStroke(1.dp, VillageNovaTheme.colors.accent.copy(alpha = 0.7f)),
                     modifier = Modifier.fillMaxWidth()
                 ) {
                     Icon(
                         imageVector = Icons.Rounded.Refresh,
                         contentDescription = null,
-                        tint = HarvestYellow,
+                        tint = VillageNovaTheme.colors.onAccentContainer,
                         modifier = Modifier.size(16.dp)
                     )
                     Spacer(modifier = Modifier.width(6.dp))
-                    Text("Retry last question", color = HarvestYellow)
+                    Text("Retry last question", color = VillageNovaTheme.colors.onAccentContainer)
                 }
             }
 
@@ -393,19 +390,19 @@ private fun ChatComposerBar(
                     placeholder = {
                         Text(
                             text = "Ask for rice under ₹100, handmade crafts, or barter...",
-                            color = DarkTextSecondary,
+                            color = VillageNovaTheme.colors.textSecondary,
                             style = MaterialTheme.typography.bodySmall
                         )
                     },
                     singleLine = true,
                     shape = MaterialTheme.shapes.large,
                     colors = OutlinedTextFieldDefaults.colors(
-                        focusedBorderColor = MintGreen,
-                        unfocusedBorderColor = DarkOutline,
-                        focusedTextColor = DarkTextPrimary,
-                        unfocusedTextColor = DarkTextPrimary,
-                        focusedContainerColor = DarkForestSurfaceVariant,
-                        unfocusedContainerColor = DarkForestSurfaceVariant
+                        focusedBorderColor = ForestGreen,
+                        unfocusedBorderColor = VillageNovaTheme.colors.cardBorder,
+                        focusedTextColor = VillageNovaTheme.colors.textPrimary,
+                        unfocusedTextColor = VillageNovaTheme.colors.textPrimary,
+                        focusedContainerColor = VillageNovaTheme.colors.softSurface,
+                        unfocusedContainerColor = MaterialTheme.colorScheme.surfaceVariant
                     ),
                     keyboardOptions = KeyboardOptions(imeAction = ImeAction.Send),
                     keyboardActions = KeyboardActions(onSend = { onSend() }),
@@ -421,10 +418,10 @@ private fun ChatComposerBar(
                     onClick = onSend,
                     enabled = !isSending && inputText.trim().length >= 2,
                     colors = IconButtonDefaults.filledIconButtonColors(
-                        containerColor = MintGreen,
-                        contentColor = DarkForestBackground
+                        containerColor = ForestGreen,
+                        contentColor = PureWhite
                     ),
-                    modifier = Modifier.size(48.dp)
+                    modifier = Modifier.size(44.dp)
                 ) {
                     Icon(
                         imageVector = Icons.AutoMirrored.Rounded.Send,

@@ -53,15 +53,8 @@ import com.villagenova.app.ui.components.EmptyState
 import com.villagenova.app.ui.components.LoadingIndicator
 import com.villagenova.app.ui.components.PrimaryButton
 import com.villagenova.app.ui.components.ProductArtwork
-import com.villagenova.app.ui.theme.DarkForestBackground
-import com.villagenova.app.ui.theme.DarkForestSurface
-import com.villagenova.app.ui.theme.DarkForestSurfaceVariant
-import com.villagenova.app.ui.theme.DarkOutline
-import com.villagenova.app.ui.theme.DarkTextPrimary
-import com.villagenova.app.ui.theme.DarkTextSecondary
 import com.villagenova.app.ui.theme.ForestGreen
-import com.villagenova.app.ui.theme.HarvestYellow
-import com.villagenova.app.ui.theme.MintGreen
+import com.villagenova.app.ui.theme.PureWhite
 import com.villagenova.app.ui.theme.VillageNovaTheme
 import com.villagenova.app.utils.Formatters
 import com.villagenova.app.utils.LocalAppStrings
@@ -100,7 +93,7 @@ fun BarterScreen(
                         label = {
                             Text(
                                 text = "My Requests",
-                                color = DarkForestBackground,
+                                color = VillageNovaTheme.colors.onAccentContainer,
                                 fontWeight = FontWeight.SemiBold
                             )
                         },
@@ -108,12 +101,14 @@ fun BarterScreen(
                             Icon(
                                 imageVector = Icons.Rounded.SwapHoriz,
                                 contentDescription = null,
-                                tint = DarkForestBackground,
+                                tint = VillageNovaTheme.colors.onAccentContainer,
                                 modifier = Modifier.size(16.dp)
                             )
                         },
-                        colors = AssistChipDefaults.assistChipColors(containerColor = HarvestYellow),
-                        border = null,
+                        colors = AssistChipDefaults.assistChipColors(
+                            containerColor = VillageNovaTheme.colors.accentContainer
+                        ),
+                        border = BorderStroke(0.5.dp, VillageNovaTheme.colors.accent.copy(alpha = 0.5f)),
                         modifier = Modifier.padding(end = 8.dp)
                     )
                 }
@@ -138,14 +133,14 @@ fun BarterScreen(
                     placeholder = {
                         Text(
                             text = "Search product name, type, or swap item...",
-                            color = DarkTextSecondary
+                            color = VillageNovaTheme.colors.textSecondary
                         )
                     },
                     leadingIcon = {
                         Icon(
                             imageVector = Icons.Rounded.Search,
                             contentDescription = null,
-                            tint = MintGreen
+                            tint = MaterialTheme.colorScheme.primary
                         )
                     },
                     trailingIcon = {
@@ -154,7 +149,7 @@ fun BarterScreen(
                                 Icon(
                                     imageVector = Icons.Rounded.Clear,
                                     contentDescription = "Clear search",
-                                    tint = DarkTextSecondary
+                                    tint = VillageNovaTheme.colors.textSecondary
                                 )
                             }
                         }
@@ -162,10 +157,10 @@ fun BarterScreen(
                     singleLine = true,
                     shape = MaterialTheme.shapes.large,
                     colors = OutlinedTextFieldDefaults.colors(
-                        focusedBorderColor = MintGreen,
-                        unfocusedBorderColor = DarkOutline,
-                        focusedContainerColor = DarkForestSurface,
-                        unfocusedContainerColor = DarkForestSurface
+                        focusedBorderColor = MaterialTheme.colorScheme.primary,
+                        unfocusedBorderColor = VillageNovaTheme.colors.cardBorder,
+                        focusedContainerColor = MaterialTheme.colorScheme.surface,
+                        unfocusedContainerColor = MaterialTheme.colorScheme.surface
                     ),
                     modifier = Modifier.fillMaxWidth()
                 )
@@ -181,7 +176,7 @@ fun BarterScreen(
                             label = { Text(mode.label) },
                             colors = FilterChipDefaults.filterChipColors(
                                 selectedContainerColor = ForestGreen,
-                                selectedLabelColor = DarkTextPrimary
+                                selectedLabelColor = PureWhite
                             )
                         )
                     }
@@ -197,8 +192,8 @@ fun BarterScreen(
                             onClick = { viewModel.selectCategory(category) },
                             label = { Text(strings.translateCategory(category)) },
                             colors = FilterChipDefaults.filterChipColors(
-                                selectedContainerColor = HarvestYellow.copy(alpha = 0.25f),
-                                selectedLabelColor = HarvestYellow
+                                selectedContainerColor = VillageNovaTheme.colors.accentContainer,
+                                selectedLabelColor = VillageNovaTheme.colors.onAccentContainer
                             )
                         )
                     }
@@ -278,8 +273,8 @@ fun BarterScreen(
 private fun BarterHubHeroBanner(onOpenMyRequests: () -> Unit) {
     Card(
         shape = MaterialTheme.shapes.large,
-        colors = CardDefaults.cardColors(containerColor = DarkForestSurface),
-        border = BorderStroke(1.dp, HarvestYellow.copy(alpha = 0.55f))
+        colors = CardDefaults.cardColors(containerColor = VillageNovaTheme.colors.accentContainer.copy(alpha = 0.65f)),
+        border = BorderStroke(1.dp, VillageNovaTheme.colors.accent.copy(alpha = 0.5f))
     ) {
         Row(
             modifier = Modifier
@@ -290,13 +285,13 @@ private fun BarterHubHeroBanner(onOpenMyRequests: () -> Unit) {
         ) {
             Surface(
                 shape = MaterialTheme.shapes.medium,
-                color = HarvestYellow.copy(alpha = 0.18f),
+                color = MaterialTheme.colorScheme.surface,
                 modifier = Modifier.size(44.dp)
             ) {
                 Icon(
                     imageVector = Icons.Rounded.SwapHoriz,
                     contentDescription = null,
-                    tint = HarvestYellow,
+                    tint = VillageNovaTheme.colors.onAccentContainer,
                     modifier = Modifier.padding(10.dp)
                 )
             }
@@ -304,20 +299,20 @@ private fun BarterHubHeroBanner(onOpenMyRequests: () -> Unit) {
                 Text(
                     text = "Village Goods Exchange",
                     style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-                    color = DarkTextPrimary
+                    color = VillageNovaTheme.colors.textPrimary
                 )
                 Text(
                     text = "Swap produce or crafts directly with local sellers, with optional counter-offers.",
                     style = MaterialTheme.typography.bodySmall,
-                    color = DarkTextSecondary
+                    color = VillageNovaTheme.colors.textSecondary
                 )
             }
             OutlinedButton(
                 onClick = onOpenMyRequests,
                 shape = MaterialTheme.shapes.medium,
-                border = BorderStroke(1.dp, MintGreen.copy(alpha = 0.6f))
+                border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.55f))
             ) {
-                Text("Requests", color = MintGreen)
+                Text("Requests", color = MaterialTheme.colorScheme.primary)
             }
         }
     }
@@ -331,8 +326,8 @@ private fun BarterListingCard(
 ) {
     ElevatedCard(
         shape = MaterialTheme.shapes.large,
-        colors = CardDefaults.elevatedCardColors(containerColor = DarkForestSurface),
-        elevation = CardDefaults.elevatedCardElevation(defaultElevation = 2.dp)
+        colors = CardDefaults.elevatedCardColors(containerColor = MaterialTheme.colorScheme.surface),
+        elevation = CardDefaults.elevatedCardElevation(defaultElevation = 1.dp)
     ) {
         Column(
             modifier = Modifier
@@ -358,19 +353,19 @@ private fun BarterListingCard(
                     Text(
                         text = product.category.uppercase(),
                         style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                        color = MintGreen
+                        color = MaterialTheme.colorScheme.primary
                     )
                     Text(
                         text = product.name,
                         style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-                        color = DarkTextPrimary,
+                        color = VillageNovaTheme.colors.textPrimary,
                         maxLines = 2,
                         overflow = TextOverflow.Ellipsis
                     )
                     Text(
                         text = "${product.sellerName} • ${product.sellerLocation}",
                         style = MaterialTheme.typography.bodySmall,
-                        color = DarkTextSecondary,
+                        color = VillageNovaTheme.colors.textSecondary,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis
                     )
@@ -381,12 +376,12 @@ private fun BarterListingCard(
                         Text(
                             text = "${product.stock} ${product.unit} available",
                             style = MaterialTheme.typography.labelMedium,
-                            color = HarvestYellow
+                            color = VillageNovaTheme.colors.onAccentContainer
                         )
                         Text(
                             text = "• Ref ${Formatters.formatCurrency(product.price)}",
                             style = MaterialTheme.typography.labelSmall,
-                            color = DarkTextSecondary
+                            color = VillageNovaTheme.colors.textSecondary
                         )
                     }
                 }
@@ -394,8 +389,8 @@ private fun BarterListingCard(
 
             Surface(
                 shape = MaterialTheme.shapes.medium,
-                color = DarkForestSurfaceVariant,
-                border = BorderStroke(1.dp, DarkOutline)
+                color = VillageNovaTheme.colors.softSurface,
+                border = BorderStroke(1.dp, VillageNovaTheme.colors.cardBorder)
             ) {
                 Column(
                     modifier = Modifier
@@ -406,7 +401,7 @@ private fun BarterListingCard(
                     Text(
                         text = "Exchange Preferences",
                         style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                        color = HarvestYellow
+                        color = VillageNovaTheme.colors.onAccentContainer
                     )
                     val prefSummary = buildString {
                         if (!product.barterPreferredItems.isNullOrBlank()) {
@@ -423,7 +418,7 @@ private fun BarterListingCard(
                     Text(
                         text = prefSummary,
                         style = MaterialTheme.typography.bodySmall,
-                        color = DarkTextPrimary
+                        color = VillageNovaTheme.colors.textPrimary
                     )
                     Text(
                         text = if (product.barterPartialCashAllowed) {
@@ -432,7 +427,11 @@ private fun BarterListingCard(
                             "Partial cash adjustment: Goods-only swap"
                         },
                         style = MaterialTheme.typography.labelSmall,
-                        color = if (product.barterPartialCashAllowed) MintGreen else DarkTextSecondary
+                        color = if (product.barterPartialCashAllowed) {
+                            MaterialTheme.colorScheme.primary
+                        } else {
+                            VillageNovaTheme.colors.textSecondary
+                        }
                     )
                 }
             }
@@ -445,15 +444,15 @@ private fun BarterListingCard(
                     onClick = onViewDetails,
                     modifier = Modifier.weight(1f),
                     shape = MaterialTheme.shapes.medium,
-                    border = BorderStroke(1.dp, MintGreen.copy(alpha = 0.65f))
+                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.55f))
                 ) {
-                    Text("View Details", color = MintGreen)
+                    Text("View Details", color = MaterialTheme.colorScheme.primary)
                 }
                 PrimaryButton(
                     text = "Request Exchange",
                     onClick = onRequestExchange,
                     containerColor = ForestGreen,
-                    contentColor = DarkTextPrimary,
+                    contentColor = PureWhite,
                     modifier = Modifier.weight(1f)
                 )
             }

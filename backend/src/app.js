@@ -1,4 +1,5 @@
 const express = require('express');
+const path = require('path');
 const cors = require('cors');
 const { env } = require('./config/env');
 const healthRoutes = require('./routes/healthRoutes');
@@ -106,6 +107,13 @@ function createApp(overrides = {}) {
   const optionalAuthMiddleware = overrides.optionalAuthenticate || optionalAuthenticate;
   const aiLimiter = overrides.aiRateLimiter || aiRateLimiter;
   const analyticsLimiter = overrides.analyticsRateLimiter || aiLimiter;
+
+  app.use(
+    '/images',
+    express.static(path.join(__dirname, '..', 'public', 'images'), {
+      maxAge: '7d',
+    })
+  );
 
   app.use('/api/health', healthRoutes);
   app.use(

@@ -7,7 +7,7 @@ const {
 } = require('../models/Product');
 const defaultCloudinaryService = require('./cloudinaryService');
 const AppError = require('../utils/AppError');
-const { isValidObjectId, escapeRegex, isSafeImageUrl, maybeLean } = require('../utils/validators');
+const { isValidObjectId, escapeRegex, isSafeImageUrl, maybeLean, toPlainDoc } = require('../utils/validators');
 const { normalizeRegionalQuery } = require('../utils/multilingualSearch');
 
 function parseBoolean(value, fallback = false) {
@@ -61,8 +61,8 @@ function parsePreferredCategories(raw) {
 }
 
 function formatProductResponse(productDoc) {
-  if (!productDoc) return null;
-  const obj = typeof productDoc.toJSON === 'function' ? productDoc.toJSON() : { ...productDoc };
+  const obj = toPlainDoc(productDoc);
+  if (!obj) return null;
   if (obj.sellerId && typeof obj.sellerId === 'object' && obj.sellerId.fullName) {
     obj.sellerName = obj.sellerId.fullName;
     obj.sellerLocation = obj.district || obj.sellerId.district || obj.sellerId.village || obj.location;

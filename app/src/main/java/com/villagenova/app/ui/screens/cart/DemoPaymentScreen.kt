@@ -1,5 +1,6 @@
 package com.villagenova.app.ui.screens.cart
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -8,6 +9,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
@@ -23,11 +25,9 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.villagenova.app.data.model.PaymentStatus
 import com.villagenova.app.ui.components.CustomTopBar
 import com.villagenova.app.ui.components.LoadingIndicator
-import com.villagenova.app.ui.theme.DarkForestSurface
-import com.villagenova.app.ui.theme.DarkTextPrimary
-import com.villagenova.app.ui.theme.DarkTextSecondary
 import com.villagenova.app.ui.theme.ForestGreen
-import com.villagenova.app.ui.theme.MintGreen
+import com.villagenova.app.ui.theme.PureWhite
+import com.villagenova.app.ui.theme.VillageNovaTheme
 import com.villagenova.app.utils.Formatters
 import com.villagenova.app.viewmodel.DemoPaymentViewModel
 import com.villagenova.app.viewmodel.PaymentHistoryViewModel
@@ -70,8 +70,9 @@ fun DemoPaymentScreen(
                 OutlinedButton(onClick = viewModel::retryLoading) { Text("Retry") }
             } else {
                 Surface(
-                    color = DarkForestSurface,
-                    shape = MaterialTheme.shapes.large
+                    color = MaterialTheme.colorScheme.surface,
+                    shape = MaterialTheme.shapes.large,
+                    border = BorderStroke(1.dp, VillageNovaTheme.colors.cardBorder)
                 ) {
                     Column(
                         modifier = Modifier
@@ -81,29 +82,29 @@ fun DemoPaymentScreen(
                     ) {
                         Text(
                             text = if (state.result == null) "DEMO TRANSACTION" else "DEMO PAYMENT RESULT",
-                            color = MintGreen,
+                            color = MaterialTheme.colorScheme.primary,
                             style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold)
                         )
                         Text(
                             text = "This is a simulated academic transaction. No gateway is connected and no money is transferred.",
-                            color = DarkTextSecondary,
+                            color = VillageNovaTheme.colors.textSecondary,
                             style = MaterialTheme.typography.bodyMedium
                         )
                         Text(
                             text = "Amount: ${Formatters.formatCurrency(state.transaction?.amount ?: 0.0)}",
-                            color = DarkTextPrimary,
+                            color = VillageNovaTheme.colors.textPrimary,
                             style = MaterialTheme.typography.titleLarge
                         )
                         state.orders.forEach { order ->
                             Text(
                                 text = "${order.orderNumber} • ${order.summaryTitle}",
-                                color = DarkTextSecondary
+                                color = VillageNovaTheme.colors.textSecondary
                             )
                         }
                         state.transaction?.let { transaction ->
                             Text(
                                 text = "Demo reference: ${transaction.transactionReference}",
-                                color = DarkTextPrimary,
+                                color = VillageNovaTheme.colors.textPrimary,
                                 style = MaterialTheme.typography.bodySmall
                             )
                             Text(
@@ -111,7 +112,7 @@ fun DemoPaymentScreen(
                                 color = if (transaction.status == PaymentStatus.FAILED) {
                                     MaterialTheme.colorScheme.error
                                 } else {
-                                    MintGreen
+                                    MaterialTheme.colorScheme.primary
                                 }
                             )
                         }
@@ -127,8 +128,9 @@ fun DemoPaymentScreen(
                         },
                         enabled = !state.isProcessing,
                         modifier = Modifier.fillMaxWidth(),
-                        colors = androidx.compose.material3.ButtonDefaults.buttonColors(
-                            containerColor = ForestGreen
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = ForestGreen,
+                            contentColor = PureWhite
                         )
                     ) {
                         Text(
@@ -143,8 +145,9 @@ fun DemoPaymentScreen(
                     Button(
                         onClick = viewModel::startDemoPayment,
                         modifier = Modifier.fillMaxWidth(),
-                        colors = androidx.compose.material3.ButtonDefaults.buttonColors(
-                            containerColor = ForestGreen
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = ForestGreen,
+                            contentColor = PureWhite
                         )
                     ) {
                         Text("Pay Now (DEMO)")
@@ -152,15 +155,16 @@ fun DemoPaymentScreen(
                 } else {
                     Text(
                         text = "Choose a result to simulate:",
-                        color = DarkTextPrimary,
+                        color = VillageNovaTheme.colors.textPrimary,
                         style = MaterialTheme.typography.titleSmall
                     )
                     Button(
                         onClick = viewModel::simulateSuccess,
                         enabled = !state.isProcessing,
                         modifier = Modifier.fillMaxWidth(),
-                        colors = androidx.compose.material3.ButtonDefaults.buttonColors(
-                            containerColor = ForestGreen
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = ForestGreen,
+                            contentColor = PureWhite
                         )
                     ) {
                         Text(if (state.isProcessing) "Updating..." else "Simulate Success")
@@ -214,12 +218,13 @@ fun PaymentHistoryScreen(
                 )
                 state.transactions.isEmpty() -> Text(
                     "No payment records yet.",
-                    color = DarkTextSecondary
+                    color = VillageNovaTheme.colors.textSecondary
                 )
                 else -> state.transactions.forEach { transaction ->
                     Surface(
-                        color = DarkForestSurface,
-                        shape = MaterialTheme.shapes.medium
+                        color = MaterialTheme.colorScheme.surface,
+                        shape = MaterialTheme.shapes.medium,
+                        border = BorderStroke(1.dp, VillageNovaTheme.colors.cardBorder)
                     ) {
                         Column(
                             modifier = Modifier
@@ -229,25 +234,25 @@ fun PaymentHistoryScreen(
                         ) {
                             Text(
                                 transaction.transactionReference,
-                                color = MintGreen,
+                                color = MaterialTheme.colorScheme.primary,
                                 style = MaterialTheme.typography.titleSmall
                             )
                             Text(
                                 "Order ID: ${transaction.orderIds.joinToString()}",
-                                color = DarkTextPrimary
+                                color = VillageNovaTheme.colors.textPrimary
                             )
                             Text(
                                 "${transaction.paymentMethod.label} • ${Formatters.formatCurrency(transaction.amount)}",
-                                color = DarkTextSecondary
+                                color = VillageNovaTheme.colors.textSecondary
                             )
-                            Text("Status: ${transaction.status.label}", color = DarkTextPrimary)
+                            Text("Status: ${transaction.status.label}", color = VillageNovaTheme.colors.textPrimary)
                             Text(
                                 DateFormat.getDateTimeInstance().format(Date(transaction.createdAt)),
-                                color = DarkTextSecondary,
+                                color = VillageNovaTheme.colors.textSecondary,
                                 style = MaterialTheme.typography.bodySmall
                             )
                             if (transaction.paymentMethod.name == "ONLINE") {
-                                Text("DEMO — no money transferred", color = MintGreen)
+                                Text("DEMO — no money transferred", color = MaterialTheme.colorScheme.primary)
                             }
                         }
                     }

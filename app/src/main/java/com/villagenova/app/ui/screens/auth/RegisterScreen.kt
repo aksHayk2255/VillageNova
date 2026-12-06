@@ -54,15 +54,8 @@ import com.villagenova.app.data.model.UserRole
 import com.villagenova.app.ui.components.CustomTextField
 import com.villagenova.app.ui.components.CustomTopBar
 import com.villagenova.app.ui.components.PrimaryButton
-import com.villagenova.app.ui.theme.DarkForestBackground
-import com.villagenova.app.ui.theme.DarkForestSurface
-import com.villagenova.app.ui.theme.DarkForestSurfaceVariant
-import com.villagenova.app.ui.theme.DarkOutline
-import com.villagenova.app.ui.theme.DarkTextPrimary
-import com.villagenova.app.ui.theme.DarkTextSecondary
 import com.villagenova.app.ui.theme.ForestGreen
-import com.villagenova.app.ui.theme.HarvestYellow
-import com.villagenova.app.ui.theme.MintGreen
+import com.villagenova.app.ui.theme.PureWhite
 import com.villagenova.app.ui.theme.VillageNovaTheme
 import com.villagenova.app.viewmodel.AuthViewModel
 
@@ -95,11 +88,10 @@ fun RegisterScreen(
 
     val activeRole = if (selectedRole == UserRole.SELLER) UserRole.SELLER else UserRole.CUSTOMER
 
-    VillageNovaTheme(darkTheme = true) {
-        Scaffold(
-            modifier = modifier.fillMaxSize(),
-            containerColor = DarkForestBackground,
-            topBar = {
+    Scaffold(
+        modifier = modifier.fillMaxSize(),
+        containerColor = MaterialTheme.colorScheme.background,
+        topBar = {
                 CustomTopBar(
                     title = "Join VillageNova",
                     subtitle = "Create your community account",
@@ -127,9 +119,9 @@ fun RegisterScreen(
 
                     Surface(
                         shape = MaterialTheme.shapes.large,
-                        color = DarkForestSurface,
-                        border = BorderStroke(1.dp, DarkOutline),
-                        shadowElevation = 2.dp
+                        color = MaterialTheme.colorScheme.surface,
+                        border = BorderStroke(1.dp, VillageNovaTheme.colors.cardBorder),
+                        shadowElevation = 1.dp
                     ) {
                         Column(
                             modifier = Modifier
@@ -140,7 +132,7 @@ fun RegisterScreen(
                             Text(
                                 text = "Member Details",
                                 style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
-                                color = DarkTextPrimary
+                                color = VillageNovaTheme.colors.textPrimary
                             )
 
                             CustomTextField(
@@ -257,7 +249,7 @@ fun RegisterScreen(
                                 text = "Create Account",
                                 isLoading = uiState.isLoading,
                                 containerColor = ForestGreen,
-                                contentColor = DarkTextPrimary,
+                                contentColor = PureWhite,
                                 onClick = { viewModel.submitRegister(activeRole) }
                             )
                         }
@@ -271,20 +263,19 @@ fun RegisterScreen(
                         Text(
                             text = "Already registered?",
                             style = MaterialTheme.typography.bodyMedium,
-                            color = DarkTextSecondary
+                            color = VillageNovaTheme.colors.textSecondary
                         )
                         TextButton(onClick = onNavigateToLogin) {
                             Text(
                                 text = "Sign In",
                                 style = MaterialTheme.typography.labelLarge,
-                                color = MintGreen
+                                color = MaterialTheme.colorScheme.primary
                             )
                         }
                     }
                 }
             }
         }
-    }
 }
 
 @Composable
@@ -295,8 +286,8 @@ private fun SelectedRoleBanner(
     Surface(
         modifier = Modifier.fillMaxWidth(),
         shape = MaterialTheme.shapes.medium,
-        color = DarkForestSurfaceVariant,
-        border = BorderStroke(1.dp, MintGreen.copy(alpha = 0.45f))
+        color = VillageNovaTheme.colors.softSurface,
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.35f))
     ) {
         Row(
             modifier = Modifier
@@ -316,19 +307,19 @@ private fun SelectedRoleBanner(
                         Icons.Rounded.ShoppingBag
                     },
                     contentDescription = null,
-                    tint = HarvestYellow,
+                    tint = MaterialTheme.colorScheme.primary,
                     modifier = Modifier.size(20.dp)
                 )
                 Column {
                     Text(
                         text = "Selected Role",
                         style = MaterialTheme.typography.labelSmall,
-                        color = DarkTextSecondary
+                        color = VillageNovaTheme.colors.textSecondary
                     )
                     Text(
                         text = "${role.displayName} Account",
                         style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.SemiBold),
-                        color = DarkTextPrimary
+                        color = VillageNovaTheme.colors.textPrimary
                     )
                 }
             }
@@ -337,7 +328,7 @@ private fun SelectedRoleBanner(
                 Text(
                     text = "Change",
                     style = MaterialTheme.typography.labelLarge,
-                    color = MintGreen
+                    color = MaterialTheme.colorScheme.primary
                 )
             }
         }

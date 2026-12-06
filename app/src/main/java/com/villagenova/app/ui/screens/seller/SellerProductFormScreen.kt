@@ -80,16 +80,11 @@ import com.villagenova.app.ui.components.LoadingIndicator
 import com.villagenova.app.ui.components.PrimaryButton
 import com.villagenova.app.ui.components.SecondaryButton
 import com.villagenova.app.ui.screens.auth.AuthFeedbackBanner
-import com.villagenova.app.ui.theme.DarkForestSurface
-import com.villagenova.app.ui.theme.DarkForestSurfaceVariant
-import com.villagenova.app.ui.theme.DarkOutline
-import com.villagenova.app.ui.theme.DarkTextPrimary
-import com.villagenova.app.ui.theme.DarkTextSecondary
 import com.villagenova.app.ui.theme.ForestGreen
-import com.villagenova.app.ui.theme.HarvestYellow
-import com.villagenova.app.ui.theme.MintGreen
+import com.villagenova.app.ui.theme.PureWhite
 import com.villagenova.app.ui.theme.VillageNovaTheme
 import com.villagenova.app.utils.LocalImageStorage
+import com.villagenova.app.utils.isRemoteOrHostedImageRef
 import com.villagenova.app.viewmodel.SellerProductFormViewModel
 import kotlinx.coroutines.launch
 
@@ -172,8 +167,8 @@ fun SellerProductFormScreen(
             ) {
                 Surface(
                     shape = MaterialTheme.shapes.large,
-                    color = DarkForestSurface,
-                    border = BorderStroke(1.dp, DarkOutline)
+                    color = MaterialTheme.colorScheme.surface,
+                    border = BorderStroke(1.dp, VillageNovaTheme.colors.cardBorder)
                 ) {
                     Column(
                         modifier = Modifier
@@ -184,7 +179,7 @@ fun SellerProductFormScreen(
                         Text(
                             text = "Product Information",
                             style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
-                            color = DarkTextPrimary
+                            color = VillageNovaTheme.colors.textPrimary
                         )
 
                         CustomTextField(
@@ -219,8 +214,8 @@ fun SellerProductFormScreen(
                         // AI Product Description Helper
                         Surface(
                             shape = MaterialTheme.shapes.medium,
-                            color = DarkForestSurfaceVariant,
-                            border = BorderStroke(1.dp, MintGreen.copy(alpha = 0.4f))
+                            color = VillageNovaTheme.colors.softSurface,
+                            border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.28f))
                         ) {
                             Column(
                                 modifier = Modifier
@@ -235,19 +230,19 @@ fun SellerProductFormScreen(
                                     Icon(
                                         imageVector = Icons.Rounded.AutoAwesome,
                                         contentDescription = null,
-                                        tint = MintGreen,
+                                        tint = MaterialTheme.colorScheme.primary,
                                         modifier = Modifier.size(18.dp)
                                     )
                                     Text(
                                         text = "AI Description Assistant",
                                         style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.SemiBold),
-                                        color = MintGreen
+                                        color = MaterialTheme.colorScheme.primary
                                     )
                                 }
                                 Text(
                                     text = "Add optional ingredients/materials or special traits. AI uses only your entered facts.",
                                     style = MaterialTheme.typography.bodySmall,
-                                    color = DarkTextSecondary
+                                    color = VillageNovaTheme.colors.textSecondary
                                 )
 
                                 CustomTextField(
@@ -269,27 +264,27 @@ fun SellerProductFormScreen(
                                     enabled = !uiState.isGeneratingDescription,
                                     modifier = Modifier.fillMaxWidth(),
                                     shape = MaterialTheme.shapes.medium,
-                                    border = BorderStroke(1.dp, MintGreen)
+                                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary)
                                 ) {
                                     if (uiState.isGeneratingDescription) {
                                         CircularProgressIndicator(
                                             modifier = Modifier.size(16.dp),
                                             strokeWidth = 2.dp,
-                                            color = MintGreen
+                                            color = MaterialTheme.colorScheme.primary
                                         )
                                         Spacer(modifier = Modifier.size(8.dp))
-                                        Text("Generating with Gemini AI...", color = MintGreen)
+                                        Text("Generating with Gemini AI...", color = MaterialTheme.colorScheme.primary)
                                     } else {
                                         Icon(
                                             imageVector = Icons.Rounded.AutoAwesome,
                                             contentDescription = null,
-                                            tint = MintGreen,
+                                            tint = MaterialTheme.colorScheme.primary,
                                             modifier = Modifier.size(18.dp)
                                         )
                                         Spacer(modifier = Modifier.size(8.dp))
                                         Text(
                                             text = if (uiState.generatedDescription != null) "Regenerate with AI" else "Generate with AI",
-                                            color = MintGreen
+                                            color = MaterialTheme.colorScheme.primary
                                         )
                                     }
                                 }
@@ -306,8 +301,11 @@ fun SellerProductFormScreen(
                                 if (generated != null) {
                                     Surface(
                                         shape = MaterialTheme.shapes.medium,
-                                        color = DarkForestSurface,
-                                        border = BorderStroke(1.dp, HarvestYellow.copy(alpha = 0.6f))
+                                        color = MaterialTheme.colorScheme.surface,
+                                        border = BorderStroke(
+                                            1.dp,
+                                            VillageNovaTheme.colors.onAccentContainer.copy(alpha = 0.4f)
+                                        )
                                     ) {
                                         Column(
                                             modifier = Modifier
@@ -318,46 +316,46 @@ fun SellerProductFormScreen(
                                             Text(
                                                 text = "AI-GENERATED PREVIEW (APPROVE & EDIT BEFORE PUBLISHING)",
                                                 style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                                                color = HarvestYellow
+                                                color = VillageNovaTheme.colors.onAccentContainer
                                             )
                                             Text(
                                                 text = generated.attractiveTitle,
                                                 style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
-                                                color = DarkTextPrimary
+                                                color = VillageNovaTheme.colors.textPrimary
                                             )
                                             if (generated.shortDescription.isNotBlank()) {
                                                 Text(
                                                     text = generated.shortDescription,
                                                     style = MaterialTheme.typography.bodySmall,
-                                                    color = MintGreen
+                                                    color = MaterialTheme.colorScheme.primary
                                                 )
                                             }
                                             if (generated.detailedDescription.isNotBlank()) {
                                                 Text(
                                                     text = generated.detailedDescription,
                                                     style = MaterialTheme.typography.bodySmall,
-                                                    color = DarkTextPrimary
+                                                    color = VillageNovaTheme.colors.textPrimary
                                                 )
                                             }
                                             if (generated.keyHighlights.isNotEmpty()) {
                                                 Text(
                                                     text = generated.keyHighlights.joinToString("\n") { "• $it" },
                                                     style = MaterialTheme.typography.bodySmall,
-                                                    color = DarkTextSecondary
+                                                    color = VillageNovaTheme.colors.textSecondary
                                                 )
                                             }
                                             if (generated.suggestedTags.isNotEmpty()) {
                                                 Text(
                                                     text = "Suggested tags: ${generated.suggestedTags.joinToString(", ")}",
                                                     style = MaterialTheme.typography.labelSmall,
-                                                    color = DarkTextSecondary
+                                                    color = VillageNovaTheme.colors.textSecondary
                                                 )
                                             }
                                             if (generated.aiDisclaimer.isNotBlank()) {
                                                 Text(
                                                     text = generated.aiDisclaimer,
                                                     style = MaterialTheme.typography.labelSmall,
-                                                    color = HarvestYellow.copy(alpha = 0.9f)
+                                                    color = VillageNovaTheme.colors.onAccentContainer
                                                 )
                                             }
                                             Row(
@@ -368,32 +366,35 @@ fun SellerProductFormScreen(
                                                     onClick = viewModel::applyGeneratedDescription,
                                                     modifier = Modifier.weight(1f),
                                                     shape = MaterialTheme.shapes.medium,
-                                                    border = BorderStroke(1.dp, MintGreen)
+                                                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary)
                                                 ) {
-                                                    Text("Apply & Edit", color = MintGreen)
+                                                    Text("Apply & Edit", color = MaterialTheme.colorScheme.primary)
                                                 }
                                                 OutlinedButton(
                                                     onClick = viewModel::generateDescriptionWithAi,
                                                     enabled = !uiState.isGeneratingDescription,
                                                     modifier = Modifier.weight(1f),
                                                     shape = MaterialTheme.shapes.medium,
-                                                    border = BorderStroke(1.dp, HarvestYellow.copy(alpha = 0.7f))
+                                                    border = BorderStroke(
+                                                        1.dp,
+                                                        VillageNovaTheme.colors.onAccentContainer.copy(alpha = 0.55f)
+                                                    )
                                                 ) {
                                                     Icon(
                                                         imageVector = Icons.Rounded.Refresh,
                                                         contentDescription = null,
-                                                        tint = HarvestYellow,
+                                                        tint = VillageNovaTheme.colors.onAccentContainer,
                                                         modifier = Modifier.size(16.dp)
                                                     )
                                                     Spacer(modifier = Modifier.size(4.dp))
-                                                    Text("Regenerate", color = HarvestYellow)
+                                                    Text("Regenerate", color = VillageNovaTheme.colors.onAccentContainer)
                                                 }
                                             }
                                             TextButton(
                                                 onClick = viewModel::dismissGeneratedDescription,
                                                 modifier = Modifier.align(Alignment.End)
                                             ) {
-                                                Text("Dismiss", color = DarkTextSecondary)
+                                                Text("Dismiss", color = VillageNovaTheme.colors.textSecondary)
                                             }
                                         }
                                     }
@@ -455,7 +456,7 @@ fun SellerProductFormScreen(
                         Text(
                             text = "Quick-Select Kerala District",
                             style = MaterialTheme.typography.labelLarge,
-                            color = DarkTextPrimary
+                            color = VillageNovaTheme.colors.textPrimary
                         )
                         LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                             items(SellerCatalogOptions.keralaDistricts, key = { it }) { district ->
@@ -479,7 +480,7 @@ fun SellerProductFormScreen(
                                     label = { Text(district) },
                                     colors = FilterChipDefaults.filterChipColors(
                                         selectedContainerColor = ForestGreen,
-                                        selectedLabelColor = DarkTextPrimary
+                                        selectedLabelColor = PureWhite
                                     )
                                 )
                             }
@@ -490,8 +491,8 @@ fun SellerProductFormScreen(
                 // Product Images Upload & Preview Card
                 Surface(
                     shape = MaterialTheme.shapes.large,
-                    color = DarkForestSurface,
-                    border = BorderStroke(1.dp, DarkOutline)
+                    color = MaterialTheme.colorScheme.surface,
+                    border = BorderStroke(1.dp, VillageNovaTheme.colors.cardBorder)
                 ) {
                     Column(
                         modifier = Modifier
@@ -502,12 +503,12 @@ fun SellerProductFormScreen(
                         Text(
                             text = "Product Images",
                             style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.SemiBold),
-                            color = DarkTextPrimary
+                            color = VillageNovaTheme.colors.textPrimary
                         )
                         Text(
                             text = "Select one or more local photos from your gallery, or add a sample preview.",
                             style = MaterialTheme.typography.bodySmall,
-                            color = DarkTextSecondary
+                            color = VillageNovaTheme.colors.textSecondary
                         )
 
                         Row(
@@ -524,32 +525,35 @@ fun SellerProductFormScreen(
                                 },
                                 modifier = Modifier.weight(1f),
                                 shape = MaterialTheme.shapes.medium,
-                                border = BorderStroke(1.dp, MintGreen.copy(alpha = 0.65f))
+                                border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.65f))
                             ) {
                                 Icon(
                                     imageVector = Icons.Rounded.PhotoLibrary,
                                     contentDescription = null,
-                                    tint = MintGreen,
+                                    tint = MaterialTheme.colorScheme.primary,
                                     modifier = Modifier.size(18.dp)
                                 )
                                 Spacer(modifier = Modifier.size(6.dp))
-                                Text("Gallery", color = MintGreen)
+                                Text("Gallery", color = MaterialTheme.colorScheme.primary)
                             }
 
                             OutlinedButton(
                                 onClick = viewModel::addSampleImageForCategory,
                                 modifier = Modifier.weight(1f),
                                 shape = MaterialTheme.shapes.medium,
-                                border = BorderStroke(1.dp, HarvestYellow.copy(alpha = 0.65f))
+                                border = BorderStroke(
+                                    1.dp,
+                                    VillageNovaTheme.colors.onAccentContainer.copy(alpha = 0.55f)
+                                )
                             ) {
                                 Icon(
                                     imageVector = Icons.Rounded.AddPhotoAlternate,
                                     contentDescription = null,
-                                    tint = HarvestYellow,
+                                    tint = VillageNovaTheme.colors.onAccentContainer,
                                     modifier = Modifier.size(18.dp)
                                 )
                                 Spacer(modifier = Modifier.size(6.dp))
-                                Text("Sample", color = HarvestYellow)
+                                Text("Sample", color = VillageNovaTheme.colors.onAccentContainer)
                             }
                         }
 
@@ -571,7 +575,7 @@ fun SellerProductFormScreen(
                                                 .padding(4.dp)
                                                 .size(22.dp),
                                             shape = CircleShape,
-                                            color = DarkForestSurface.copy(alpha = 0.85f)
+                                            color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.78f)
                                         ) {
                                             IconButton(
                                                 onClick = { viewModel.removeImage(path) },
@@ -580,7 +584,7 @@ fun SellerProductFormScreen(
                                                 Icon(
                                                     imageVector = Icons.Rounded.Close,
                                                     contentDescription = "Remove image",
-                                                    tint = DarkTextPrimary,
+                                                    tint = PureWhite,
                                                     modifier = Modifier.size(14.dp)
                                                 )
                                             }
@@ -599,7 +603,7 @@ fun SellerProductFormScreen(
                         }
 
                         val localImagePath = uiState.imagePaths.firstOrNull {
-                            !it.startsWith("sample://") && !it.startsWith("http")
+                            !isRemoteOrHostedImageRef(it)
                         }
                         if (localImagePath != null) {
                             OutlinedButton(
@@ -607,25 +611,25 @@ fun SellerProductFormScreen(
                                 enabled = !uiState.isAssessingImage,
                                 modifier = Modifier.fillMaxWidth(),
                                 shape = MaterialTheme.shapes.medium,
-                                border = BorderStroke(1.dp, MintGreen.copy(alpha = 0.75f))
+                                border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.65f))
                             ) {
                                 if (uiState.isAssessingImage) {
                                     CircularProgressIndicator(
                                         modifier = Modifier.size(16.dp),
                                         strokeWidth = 2.dp,
-                                        color = MintGreen
+                                        color = MaterialTheme.colorScheme.primary
                                     )
                                     Spacer(modifier = Modifier.size(8.dp))
-                                    Text("Inspecting photo visually...", color = MintGreen)
+                                    Text("Inspecting photo visually...", color = MaterialTheme.colorScheme.primary)
                                 } else {
                                     Icon(
                                         imageVector = Icons.Rounded.Visibility,
                                         contentDescription = null,
-                                        tint = MintGreen,
+                                        tint = MaterialTheme.colorScheme.primary,
                                         modifier = Modifier.size(18.dp)
                                     )
                                     Spacer(modifier = Modifier.size(8.dp))
-                                    Text("Optional AI Photo Visual Check", color = MintGreen)
+                                    Text("Optional AI Photo Visual Check", color = MaterialTheme.colorScheme.primary)
                                 }
                             }
                         }
@@ -642,8 +646,8 @@ fun SellerProductFormScreen(
                         if (assessment != null) {
                             Surface(
                                 shape = MaterialTheme.shapes.medium,
-                                color = DarkForestSurfaceVariant,
-                                border = BorderStroke(1.dp, MintGreen.copy(alpha = 0.5f))
+                                color = VillageNovaTheme.colors.softSurface,
+                                border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.35f))
                             ) {
                                 Column(
                                     modifier = Modifier
@@ -659,23 +663,23 @@ fun SellerProductFormScreen(
                                         Text(
                                             text = "AI VISUAL OBSERVATIONS",
                                             style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                                            color = MintGreen
+                                            color = MaterialTheme.colorScheme.primary
                                         )
                                         TextButton(onClick = viewModel::dismissImageAssessment) {
-                                            Text("Close", color = DarkTextSecondary)
+                                            Text("Close", color = VillageNovaTheme.colors.textSecondary)
                                         }
                                     }
                                     Text(
                                         text = assessment.summary,
                                         style = MaterialTheme.typography.bodySmall,
-                                        color = DarkTextPrimary
+                                        color = VillageNovaTheme.colors.textPrimary
                                     )
                                     if (assessment.visibleObservations.isNotEmpty()) {
                                         Text(
                                             text = "Visible observations:\n" +
                                                 assessment.visibleObservations.joinToString("\n") { "• $it" },
                                             style = MaterialTheme.typography.bodySmall,
-                                            color = DarkTextSecondary
+                                            color = VillageNovaTheme.colors.textSecondary
                                         )
                                     }
                                     if (assessment.possibleConcerns.isNotEmpty()) {
@@ -683,7 +687,7 @@ fun SellerProductFormScreen(
                                             text = "Possible visual concerns:\n" +
                                                 assessment.possibleConcerns.joinToString("\n") { "• $it" },
                                             style = MaterialTheme.typography.bodySmall,
-                                            color = HarvestYellow
+                                            color = VillageNovaTheme.colors.onAccentContainer
                                         )
                                     }
                                     if (assessment.imageQualityFeedback.isNotEmpty()) {
@@ -691,14 +695,14 @@ fun SellerProductFormScreen(
                                             text = "Image clarity & framing:\n" +
                                                 assessment.imageQualityFeedback.joinToString("\n") { "• $it" },
                                             style = MaterialTheme.typography.bodySmall,
-                                            color = DarkTextSecondary
+                                            color = VillageNovaTheme.colors.textSecondary
                                         )
                                     }
                                     if (assessment.disclaimer.isNotBlank()) {
                                         Text(
                                             text = assessment.disclaimer,
                                             style = MaterialTheme.typography.labelSmall,
-                                            color = HarvestYellow.copy(alpha = 0.9f)
+                                            color = VillageNovaTheme.colors.onAccentContainer
                                         )
                                     }
                                 }
@@ -710,8 +714,8 @@ fun SellerProductFormScreen(
                 // Barter Options Card
                 Surface(
                     shape = MaterialTheme.shapes.large,
-                    color = DarkForestSurface,
-                    border = BorderStroke(1.dp, DarkOutline)
+                    color = MaterialTheme.colorScheme.surface,
+                    border = BorderStroke(1.dp, VillageNovaTheme.colors.cardBorder)
                 ) {
                     Column(
                         modifier = Modifier
@@ -728,22 +732,22 @@ fun SellerProductFormScreen(
                                 Text(
                                     text = "Available for Barter",
                                     style = MaterialTheme.typography.titleMedium,
-                                    color = DarkTextPrimary
+                                    color = VillageNovaTheme.colors.textPrimary
                                 )
                                 Text(
                                     text = "Allow rural community members to propose direct goods swaps.",
                                     style = MaterialTheme.typography.bodySmall,
-                                    color = DarkTextSecondary
+                                    color = VillageNovaTheme.colors.textSecondary
                                 )
                             }
                             Switch(
                                 checked = uiState.barterAvailable,
                                 onCheckedChange = viewModel::onBarterToggle,
                                 colors = SwitchDefaults.colors(
-                                    checkedThumbColor = DarkTextPrimary,
+                                    checkedThumbColor = PureWhite,
                                     checkedTrackColor = ForestGreen,
-                                    uncheckedThumbColor = DarkTextSecondary,
-                                    uncheckedTrackColor = DarkForestSurfaceVariant
+                                    uncheckedThumbColor = VillageNovaTheme.colors.textSecondary,
+                                    uncheckedTrackColor = VillageNovaTheme.colors.softSurface
                                 )
                             )
                         }
@@ -752,7 +756,7 @@ fun SellerProductFormScreen(
                             Text(
                                 text = "Preferred Exchange Categories",
                                 style = MaterialTheme.typography.labelLarge,
-                                color = DarkTextPrimary
+                                color = VillageNovaTheme.colors.textPrimary
                             )
                             LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                                 items(SellerCatalogOptions.keralaCategories, key = { it }) { cat ->
@@ -763,7 +767,7 @@ fun SellerProductFormScreen(
                                         label = { Text(cat) },
                                         colors = FilterChipDefaults.filterChipColors(
                                             selectedContainerColor = ForestGreen,
-                                            selectedLabelColor = DarkTextPrimary
+                                            selectedLabelColor = PureWhite
                                         )
                                     )
                                 }
@@ -794,22 +798,22 @@ fun SellerProductFormScreen(
                                     Text(
                                         text = "Accept Partial Cash Adjustment",
                                         style = MaterialTheme.typography.titleSmall,
-                                        color = DarkTextPrimary
+                                        color = VillageNovaTheme.colors.textPrimary
                                     )
                                     Text(
                                         text = "Allow traders to balance value differences with partial cash.",
                                         style = MaterialTheme.typography.bodySmall,
-                                        color = DarkTextSecondary
+                                        color = VillageNovaTheme.colors.textSecondary
                                     )
                                 }
                                 Switch(
                                     checked = uiState.barterPartialCashAllowed,
                                     onCheckedChange = viewModel::onPartialCashToggle,
                                     colors = SwitchDefaults.colors(
-                                        checkedThumbColor = DarkTextPrimary,
+                                        checkedThumbColor = PureWhite,
                                         checkedTrackColor = ForestGreen,
-                                        uncheckedThumbColor = DarkTextSecondary,
-                                        uncheckedTrackColor = DarkForestSurfaceVariant
+                                        uncheckedThumbColor = VillageNovaTheme.colors.textSecondary,
+                                        uncheckedTrackColor = VillageNovaTheme.colors.softSurface
                                     )
                                 )
                             }
@@ -830,7 +834,7 @@ fun SellerProductFormScreen(
                         text = "Save Changes",
                         isLoading = uiState.isSaving,
                         containerColor = ForestGreen,
-                        contentColor = DarkTextPrimary,
+                        contentColor = PureWhite,
                         onClick = { viewModel.saveProduct(uiState.currentStatus) }
                     )
                     if (uiState.currentStatus != ListingStatus.PUBLISHED) {
@@ -845,7 +849,7 @@ fun SellerProductFormScreen(
                         text = "Publish Listing",
                         isLoading = uiState.isSaving,
                         containerColor = ForestGreen,
-                        contentColor = DarkTextPrimary,
+                        contentColor = PureWhite,
                         onClick = { viewModel.saveProduct(ListingStatus.PUBLISHED) }
                     )
                     SecondaryButton(

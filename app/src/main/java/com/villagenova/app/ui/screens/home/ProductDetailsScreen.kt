@@ -49,14 +49,9 @@ import com.villagenova.app.ui.components.LoadingIndicator
 import com.villagenova.app.ui.components.PrimaryButton
 import com.villagenova.app.ui.components.ProductArtwork
 import com.villagenova.app.ui.components.SecondaryButton
-import com.villagenova.app.ui.theme.DarkForestSurface
-import com.villagenova.app.ui.theme.DarkForestSurfaceVariant
-import com.villagenova.app.ui.theme.DarkOutline
-import com.villagenova.app.ui.theme.DarkTextPrimary
-import com.villagenova.app.ui.theme.DarkTextSecondary
 import com.villagenova.app.ui.theme.ForestGreen
 import com.villagenova.app.ui.theme.HarvestYellow
-import com.villagenova.app.ui.theme.MintGreen
+import com.villagenova.app.ui.theme.PureWhite
 import com.villagenova.app.ui.theme.VillageNovaTheme
 import com.villagenova.app.utils.Formatters
 import com.villagenova.app.utils.LocalAppStrings
@@ -156,12 +151,12 @@ fun ProductDetailsScreen(
                             .align(Alignment.TopStart)
                             .padding(12.dp),
                         shape = MaterialTheme.shapes.small,
-                        color = HarvestYellow
+                        color = VillageNovaTheme.colors.accentContainer
                     ) {
                         Text(
                             text = product.badge,
                             style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.SemiBold),
-                            color = VillageNovaTheme.colors.onAccent,
+                            color = VillageNovaTheme.colors.onAccentContainer,
                             modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp)
                         )
                     }
@@ -173,8 +168,8 @@ fun ProductDetailsScreen(
                             .align(Alignment.BottomEnd)
                             .padding(12.dp),
                         shape = MaterialTheme.shapes.small,
-                        color = ForestGreen,
-                        border = BorderStroke(1.dp, MintGreen.copy(alpha = 0.6f))
+                        color = MaterialTheme.colorScheme.surface.copy(alpha = 0.94f),
+                        border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.4f))
                     ) {
                         Row(
                             verticalAlignment = Alignment.CenterVertically,
@@ -183,14 +178,14 @@ fun ProductDetailsScreen(
                             Icon(
                                 imageVector = Icons.Rounded.SwapHoriz,
                                 contentDescription = null,
-                                tint = MintGreen,
+                                tint = MaterialTheme.colorScheme.primary,
                                 modifier = Modifier.size(16.dp)
                             )
                             Spacer(modifier = Modifier.width(4.dp))
                             Text(
                                 text = "Barter Available",
                                 style = MaterialTheme.typography.labelMedium,
-                                color = DarkTextPrimary
+                                color = MaterialTheme.colorScheme.primary
                             )
                         }
                     }
@@ -202,7 +197,7 @@ fun ProductDetailsScreen(
                 Text(
                     text = product.name,
                     style = MaterialTheme.typography.headlineSmall.copy(fontWeight = FontWeight.Bold),
-                    color = DarkTextPrimary
+                    color = VillageNovaTheme.colors.textPrimary
                 )
 
                 Row(
@@ -214,13 +209,13 @@ fun ProductDetailsScreen(
                         Text(
                             text = Formatters.formatCurrency(product.price),
                             style = MaterialTheme.typography.headlineMedium.copy(fontWeight = FontWeight.Bold),
-                            color = MintGreen
+                            color = MaterialTheme.colorScheme.primary
                         )
                         Spacer(modifier = Modifier.width(6.dp))
                         Text(
                             text = "/ ${product.unit}",
                             style = MaterialTheme.typography.bodyMedium,
-                            color = DarkTextSecondary
+                            color = VillageNovaTheme.colors.textSecondary
                         )
                     }
 
@@ -228,22 +223,22 @@ fun ProductDetailsScreen(
                         Icon(
                             imageVector = Icons.Rounded.Star,
                             contentDescription = null,
-                            tint = HarvestYellow,
+                            tint = VillageNovaTheme.colors.accent,
                             modifier = Modifier.size(18.dp)
                         )
                         Spacer(modifier = Modifier.width(4.dp))
                         Text(
                             text = "${Formatters.formatRating(product.rating)} (${product.reviewCount} reviews)",
                             style = MaterialTheme.typography.bodyMedium,
-                            color = DarkTextPrimary
+                            color = VillageNovaTheme.colors.textPrimary
                         )
                     }
                 }
 
                 Surface(
                     shape = MaterialTheme.shapes.small,
-                    color = DarkForestSurfaceVariant,
-                    border = BorderStroke(1.dp, DarkOutline)
+                    color = VillageNovaTheme.colors.softSurface,
+                    border = BorderStroke(1.dp, VillageNovaTheme.colors.cardBorder)
                 ) {
                     Row(
                         verticalAlignment = Alignment.CenterVertically,
@@ -252,7 +247,7 @@ fun ProductDetailsScreen(
                         Icon(
                             imageVector = Icons.Rounded.Inventory2,
                             contentDescription = null,
-                            tint = MintGreen,
+                            tint = MaterialTheme.colorScheme.primary,
                             modifier = Modifier.size(16.dp)
                         )
                         Spacer(modifier = Modifier.width(6.dp))
@@ -263,7 +258,7 @@ fun ProductDetailsScreen(
                                 "Currently out of stock"
                             },
                             style = MaterialTheme.typography.labelMedium,
-                            color = DarkTextPrimary
+                            color = VillageNovaTheme.colors.textPrimary
                         )
                     }
                 }
@@ -272,8 +267,8 @@ fun ProductDetailsScreen(
             // Seller Information Card
             Surface(
                 shape = MaterialTheme.shapes.large,
-                color = DarkForestSurface,
-                border = BorderStroke(1.dp, DarkOutline)
+                color = MaterialTheme.colorScheme.surface,
+                border = BorderStroke(1.dp, VillageNovaTheme.colors.cardBorder)
             ) {
                 Row(
                     modifier = Modifier
@@ -285,13 +280,13 @@ fun ProductDetailsScreen(
                     Surface(
                         modifier = Modifier.size(44.dp),
                         shape = MaterialTheme.shapes.medium,
-                        color = ForestGreen
+                        color = MaterialTheme.colorScheme.primaryContainer
                     ) {
                         Box(contentAlignment = Alignment.Center) {
                             Icon(
                                 imageVector = Icons.Rounded.Storefront,
                                 contentDescription = null,
-                                tint = HarvestYellow,
+                                tint = MaterialTheme.colorScheme.onPrimaryContainer,
                                 modifier = Modifier.size(22.dp)
                             )
                         }
@@ -301,13 +296,13 @@ fun ProductDetailsScreen(
                         Text(
                             text = product.sellerName,
                             style = MaterialTheme.typography.titleMedium,
-                            color = DarkTextPrimary
+                            color = VillageNovaTheme.colors.textPrimary
                         )
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Icon(
                                 imageVector = Icons.Rounded.LocationOn,
                                 contentDescription = null,
-                                tint = MintGreen,
+                                tint = MaterialTheme.colorScheme.primary,
                                 modifier = Modifier.size(14.dp)
                             )
                             Spacer(modifier = Modifier.width(4.dp))
@@ -321,7 +316,7 @@ fun ProductDetailsScreen(
                             Text(
                                 text = "${product.sellerLocation}$districtSuffix • ${strings.translateCategory(product.category)} • ${String.format(Locale.US, "%.1f km away", product.distanceKm)}",
                                 style = MaterialTheme.typography.bodySmall,
-                                color = DarkTextSecondary
+                                color = VillageNovaTheme.colors.textSecondary
                             )
                         }
                     }
@@ -333,12 +328,12 @@ fun ProductDetailsScreen(
                 Text(
                     text = strings.originalDescriptionHeader,
                     style = MaterialTheme.typography.titleMedium,
-                    color = DarkTextPrimary
+                    color = VillageNovaTheme.colors.textPrimary
                 )
                 Text(
                     text = product.description,
                     style = MaterialTheme.typography.bodyMedium,
-                    color = DarkTextSecondary
+                    color = VillageNovaTheme.colors.textSecondary
                 )
                 SecondaryButton(
                     text = if (uiState.isTranslating) {
@@ -362,17 +357,17 @@ fun ProductDetailsScreen(
                         Text(
                             text = strings.aiTranslationHeader,
                             style = MaterialTheme.typography.titleSmall,
-                            color = MintGreen
+                            color = MaterialTheme.colorScheme.primary
                         )
                         Text(
                             text = uiState.translatedDescription.orEmpty(),
                             style = MaterialTheme.typography.bodyMedium,
-                            color = DarkTextPrimary
+                            color = VillageNovaTheme.colors.textPrimary
                         )
                         Text(
                             text = uiState.translationDisclaimer ?: strings.aiTranslationDisclaimer,
                             style = MaterialTheme.typography.labelSmall,
-                            color = DarkTextSecondary
+                            color = VillageNovaTheme.colors.textSecondary
                         )
                     }
                 }
@@ -381,8 +376,8 @@ fun ProductDetailsScreen(
             // Quantity Selector
             Surface(
                 shape = MaterialTheme.shapes.medium,
-                color = DarkForestSurface,
-                border = BorderStroke(1.dp, DarkOutline)
+                color = MaterialTheme.colorScheme.surface,
+                border = BorderStroke(1.dp, VillageNovaTheme.colors.cardBorder)
             ) {
                 Row(
                     modifier = Modifier
@@ -394,7 +389,7 @@ fun ProductDetailsScreen(
                     Text(
                         text = "Quantity",
                         style = MaterialTheme.typography.titleSmall,
-                        color = DarkTextPrimary
+                        color = VillageNovaTheme.colors.textPrimary
                     )
 
                     Row(verticalAlignment = Alignment.CenterVertically) {
@@ -410,7 +405,7 @@ fun ProductDetailsScreen(
                         Text(
                             text = uiState.quantity.toString(),
                             style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-                            color = MintGreen,
+                            color = MaterialTheme.colorScheme.primary,
                             modifier = Modifier.padding(horizontal = 8.dp)
                         )
                         IconButton(
@@ -433,7 +428,7 @@ fun ProductDetailsScreen(
                     leadingIcon = Icons.Rounded.AddShoppingCart,
                     enabled = product.inStock,
                     containerColor = ForestGreen,
-                    contentColor = DarkTextPrimary,
+                    contentColor = PureWhite,
                     onClick = viewModel::addToCart
                 )
 

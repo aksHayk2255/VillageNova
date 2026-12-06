@@ -37,12 +37,6 @@ import com.villagenova.app.data.model.CashAdjustmentDirection
 import com.villagenova.app.ui.components.CustomTopBar
 import com.villagenova.app.ui.components.EmptyState
 import com.villagenova.app.ui.components.LoadingIndicator
-import com.villagenova.app.ui.theme.DarkForestSurface
-import com.villagenova.app.ui.theme.DarkOutline
-import com.villagenova.app.ui.theme.DarkTextPrimary
-import com.villagenova.app.ui.theme.DarkTextSecondary
-import com.villagenova.app.ui.theme.HarvestYellow
-import com.villagenova.app.ui.theme.MintGreen
 import com.villagenova.app.ui.theme.VillageNovaTheme
 import com.villagenova.app.utils.Formatters
 import com.villagenova.app.viewmodel.MyBarterRequestsViewModel
@@ -80,8 +74,8 @@ fun MyBarterRequestsScreen(
         ) {
             PrimaryTabRow(
                 selectedTabIndex = uiState.selectedTab,
-                containerColor = DarkForestSurface,
-                contentColor = MintGreen
+                containerColor = MaterialTheme.colorScheme.surface,
+                contentColor = MaterialTheme.colorScheme.primary
             ) {
                 Tab(
                     selected = uiState.selectedTab == 0,
@@ -176,8 +170,8 @@ private fun BarterRequestSummaryCard(
     ElevatedCard(
         onClick = onClick,
         shape = MaterialTheme.shapes.large,
-        colors = CardDefaults.elevatedCardColors(containerColor = DarkForestSurface),
-        elevation = CardDefaults.elevatedCardElevation(defaultElevation = 2.dp)
+        colors = CardDefaults.elevatedCardColors(containerColor = MaterialTheme.colorScheme.surface),
+        elevation = CardDefaults.elevatedCardElevation(defaultElevation = 1.dp)
     ) {
         Column(
             modifier = Modifier
@@ -197,7 +191,7 @@ private fun BarterRequestSummaryCard(
                         "To: ${request.receiver.fullName}"
                     },
                     style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.SemiBold),
-                    color = DarkTextPrimary
+                    color = VillageNovaTheme.colors.textPrimary
                 )
                 BarterStatusBadge(status = request.status)
             }
@@ -205,19 +199,19 @@ private fun BarterRequestSummaryCard(
             Text(
                 text = "Requested: ${request.requestedQuantity} × ${request.requestedProduct?.name ?: "Product"}",
                 style = MaterialTheme.typography.bodyMedium,
-                color = MintGreen
+                color = MaterialTheme.colorScheme.primary
             )
             Text(
                 text = "Offered: ${request.offeredQuantity} × ${request.offeredProduct?.name ?: "Offered Item"}",
                 style = MaterialTheme.typography.bodySmall,
-                color = DarkTextSecondary
+                color = VillageNovaTheme.colors.textSecondary
             )
 
             if (request.cashAdjustment.amount > 0 && request.cashAdjustment.direction != CashAdjustmentDirection.NONE) {
                 Text(
                     text = "Cash proposal: ${Formatters.formatCurrency(request.cashAdjustment.amount)} (${request.cashAdjustment.direction.label})",
                     style = MaterialTheme.typography.labelMedium,
-                    color = HarvestYellow
+                    color = VillageNovaTheme.colors.onAccentContainer
                 )
             }
 

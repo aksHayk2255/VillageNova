@@ -41,15 +41,8 @@ import com.villagenova.app.data.model.UserRole
 import com.villagenova.app.ui.components.CustomTopBar
 import com.villagenova.app.ui.components.PrimaryButton
 import com.villagenova.app.ui.components.VillageNovaLogo
-import com.villagenova.app.ui.theme.DarkForestBackground
-import com.villagenova.app.ui.theme.DarkForestSurface
-import com.villagenova.app.ui.theme.DarkForestSurfaceVariant
-import com.villagenova.app.ui.theme.DarkOutline
-import com.villagenova.app.ui.theme.DarkTextPrimary
-import com.villagenova.app.ui.theme.DarkTextSecondary
 import com.villagenova.app.ui.theme.ForestGreen
-import com.villagenova.app.ui.theme.HarvestYellow
-import com.villagenova.app.ui.theme.MintGreen
+import com.villagenova.app.ui.theme.PureWhite
 import com.villagenova.app.ui.theme.VillageNovaTheme
 
 /**
@@ -64,11 +57,10 @@ fun RoleSelectionScreen(
 ) {
     var selectedRole by rememberSaveable { mutableStateOf<UserRole?>(null) }
 
-    VillageNovaTheme(darkTheme = true) {
-        Scaffold(
-            modifier = modifier.fillMaxSize(),
-            containerColor = DarkForestBackground,
-            topBar = {
+    Scaffold(
+        modifier = modifier.fillMaxSize(),
+        containerColor = MaterialTheme.colorScheme.background,
+        topBar = {
                 if (onNavigateBack != null) {
                     CustomTopBar(
                         title = "Choose Your Role",
@@ -98,13 +90,13 @@ fun RoleSelectionScreen(
                             Text(
                                 text = "Welcome to VillageNova",
                                 style = MaterialTheme.typography.headlineSmall.copy(fontWeight = FontWeight.Bold),
-                                color = DarkTextPrimary
+                                color = VillageNovaTheme.colors.textPrimary
                             )
                             Spacer(modifier = Modifier.height(2.dp))
                             Text(
                                 text = "How would you like to join our community?",
                                 style = MaterialTheme.typography.bodyMedium,
-                                color = DarkTextSecondary
+                                color = VillageNovaTheme.colors.textSecondary
                             )
                         }
                     }
@@ -135,7 +127,7 @@ fun RoleSelectionScreen(
                         text = "Continue",
                         enabled = selectedRole != null,
                         containerColor = ForestGreen,
-                        contentColor = DarkTextPrimary,
+                        contentColor = PureWhite,
                         onClick = {
                             selectedRole?.let(onContinueWithRole)
                         }
@@ -145,7 +137,7 @@ fun RoleSelectionScreen(
                         Text(
                             text = "Select Customer or Seller above to continue.",
                             style = MaterialTheme.typography.bodySmall,
-                            color = DarkTextSecondary,
+                            color = VillageNovaTheme.colors.textSecondary,
                             modifier = Modifier.align(Alignment.CenterHorizontally)
                         )
                     }
@@ -158,20 +150,19 @@ fun RoleSelectionScreen(
                         Text(
                             text = "Already registered?",
                             style = MaterialTheme.typography.bodyMedium,
-                            color = DarkTextSecondary
+                            color = VillageNovaTheme.colors.textSecondary
                         )
                         TextButton(onClick = onNavigateToLogin) {
                             Text(
                                 text = "Sign In",
                                 style = MaterialTheme.typography.labelLarge,
-                                color = MintGreen
+                                color = MaterialTheme.colorScheme.primary
                             )
                         }
                     }
                 }
             }
         }
-    }
 }
 
 @Composable
@@ -184,12 +175,12 @@ private fun RoleOptionCard(
     onClick: () -> Unit
 ) {
     val containerColor by animateColorAsState(
-        targetValue = if (isSelected) DarkForestSurfaceVariant else DarkForestSurface,
+        targetValue = if (isSelected) VillageNovaTheme.colors.softSurface else MaterialTheme.colorScheme.surface,
         animationSpec = tween(220),
         label = "roleCardContainer"
     )
     val borderColor by animateColorAsState(
-        targetValue = if (isSelected) MintGreen else DarkOutline,
+        targetValue = if (isSelected) MaterialTheme.colorScheme.primary else VillageNovaTheme.colors.cardBorder,
         animationSpec = tween(220),
         label = "roleCardBorder"
     )
@@ -200,7 +191,7 @@ private fun RoleOptionCard(
         shape = MaterialTheme.shapes.large,
         color = containerColor,
         border = BorderStroke(if (isSelected) 1.75.dp else 1.dp, borderColor),
-        shadowElevation = if (isSelected) 4.dp else 1.dp
+        shadowElevation = if (isSelected) 3.dp else 1.dp
     ) {
         Row(
             modifier = Modifier
@@ -212,13 +203,13 @@ private fun RoleOptionCard(
             Surface(
                 modifier = Modifier.size(56.dp),
                 shape = CircleShape,
-                color = if (isSelected) ForestGreen else DarkForestSurfaceVariant
+                color = if (isSelected) ForestGreen else VillageNovaTheme.colors.softSurface
             ) {
                 Box(contentAlignment = Alignment.Center) {
                     Icon(
                         imageVector = icon,
                         contentDescription = title,
-                        tint = if (isSelected) HarvestYellow else MintGreen,
+                        tint = if (isSelected) PureWhite else ForestGreen,
                         modifier = Modifier.size(28.dp)
                     )
                 }
@@ -235,16 +226,24 @@ private fun RoleOptionCard(
                     Text(
                         text = title,
                         style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
-                        color = DarkTextPrimary
+                        color = VillageNovaTheme.colors.textPrimary
                     )
                     Surface(
                         shape = MaterialTheme.shapes.extraSmall,
-                        color = if (isSelected) HarvestYellow.copy(alpha = 0.2f) else ForestGreen.copy(alpha = 0.45f)
+                        color = if (isSelected) {
+                            VillageNovaTheme.colors.accentContainer
+                        } else {
+                            MaterialTheme.colorScheme.primaryContainer
+                        }
                     ) {
                         Text(
                             text = badgeLabel,
                             style = MaterialTheme.typography.labelSmall,
-                            color = if (isSelected) HarvestYellow else MintGreen,
+                            color = if (isSelected) {
+                                VillageNovaTheme.colors.onAccentContainer
+                            } else {
+                                MaterialTheme.colorScheme.onPrimaryContainer
+                            },
                             modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp)
                         )
                     }
@@ -252,7 +251,7 @@ private fun RoleOptionCard(
                 Text(
                     text = description,
                     style = MaterialTheme.typography.bodyMedium,
-                    color = DarkTextSecondary
+                    color = VillageNovaTheme.colors.textSecondary
                 )
             }
 
@@ -260,7 +259,7 @@ private fun RoleOptionCard(
                 Icon(
                     imageVector = Icons.Rounded.CheckCircle,
                     contentDescription = "$title selected",
-                    tint = MintGreen,
+                    tint = ForestGreen,
                     modifier = Modifier.size(24.dp)
                 )
             }

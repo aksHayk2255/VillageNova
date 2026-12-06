@@ -7,7 +7,6 @@ async function connectDatabase(uri = env.mongodbUri) {
   }
 
   mongoose.set('strictQuery', true);
-  mongoose.set('sanitizeFilter', true);
   await mongoose.connect(uri);
   return mongoose.connection;
 }

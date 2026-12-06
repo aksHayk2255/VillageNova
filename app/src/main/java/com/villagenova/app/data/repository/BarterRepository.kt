@@ -15,6 +15,7 @@ import com.villagenova.app.data.remote.FlagBarterRequestBody
 import com.villagenova.app.data.remote.RejectBarterRequestBody
 import com.villagenova.app.data.remote.RespondCounterOfferBody
 import com.villagenova.app.data.remote.VillageNovaApiService
+import com.villagenova.app.utils.isRemoteOrHostedImageRef
 import java.io.File
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.MediaType.Companion.toMediaTypeOrNull
@@ -196,7 +197,7 @@ class RemoteBarterRepository(
             }
 
             val parts = localImagePaths
-                .filterNot { it.startsWith("http") || it.startsWith("sample://") }
+                .filterNot(::isRemoteOrHostedImageRef)
                 .mapNotNull { path ->
                     val file = File(path)
                     if (!file.exists() || file.length() == 0L) return@mapNotNull null

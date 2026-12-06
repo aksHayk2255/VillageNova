@@ -31,10 +31,6 @@ import com.villagenova.app.ui.components.EmptyState
 import com.villagenova.app.ui.components.LoadingIndicator
 import com.villagenova.app.ui.components.PrimaryButton
 import com.villagenova.app.ui.components.SecondaryButton
-import com.villagenova.app.ui.theme.DarkTextPrimary
-import com.villagenova.app.ui.theme.DarkTextSecondary
-import com.villagenova.app.ui.theme.HarvestYellow
-import com.villagenova.app.ui.theme.MintGreen
 import com.villagenova.app.ui.theme.VillageNovaTheme
 import com.villagenova.app.viewmodel.RiskReviewViewModel
 
@@ -105,8 +101,9 @@ fun AdminRiskDashboardScreen(
                         var note by remember(flag.id) { mutableStateOf("") }
                         ElevatedCard(
                             colors = CardDefaults.elevatedCardColors(
-                                containerColor = VillageNovaTheme.colors.secondaryCard
-                            )
+                                containerColor = MaterialTheme.colorScheme.surface
+                            ),
+                            elevation = CardDefaults.elevatedCardElevation(defaultElevation = 1.dp)
                         ) {
                             Column(
                                 modifier = Modifier.fillMaxWidth().padding(14.dp),
@@ -115,15 +112,33 @@ fun AdminRiskDashboardScreen(
                                 Text(
                                     text = "${flag.risk} · ${flag.score}/100 · ${flag.type.replace('_', ' ')}",
                                     style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
-                                    color = if (flag.risk == "HIGH") MaterialTheme.colorScheme.error else HarvestYellow
+                                    color = if (flag.risk == "HIGH") {
+                                        MaterialTheme.colorScheme.error
+                                    } else {
+                                        VillageNovaTheme.colors.onAccentContainer
+                                    }
                                 )
-                                Text(flag.reason, color = DarkTextPrimary)
-                                if (flag.userName.isNotBlank()) Text("Related user: ${flag.userName}", color = DarkTextSecondary)
-                                if (flag.productName.isNotBlank()) Text("Product: ${flag.productName}", color = DarkTextSecondary)
-                                if (flag.orderNumber.isNotBlank()) Text("Order: ${flag.orderNumber}", color = DarkTextSecondary)
-                                Text("Created: ${flag.createdAt}", style = MaterialTheme.typography.labelSmall, color = DarkTextSecondary)
+                                Text(flag.reason, color = VillageNovaTheme.colors.textPrimary)
+                                if (flag.userName.isNotBlank()) {
+                                    Text("Related user: ${flag.userName}", color = VillageNovaTheme.colors.textSecondary)
+                                }
+                                if (flag.productName.isNotBlank()) {
+                                    Text("Product: ${flag.productName}", color = VillageNovaTheme.colors.textSecondary)
+                                }
+                                if (flag.orderNumber.isNotBlank()) {
+                                    Text("Order: ${flag.orderNumber}", color = VillageNovaTheme.colors.textSecondary)
+                                }
+                                Text(
+                                    "Created: ${flag.createdAt}",
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = VillageNovaTheme.colors.textSecondary
+                                )
                                 flag.auditNotes.forEach { auditNote ->
-                                    Text("Audit: $auditNote", style = MaterialTheme.typography.bodySmall, color = DarkTextSecondary)
+                                    Text(
+                                        "Audit: $auditNote",
+                                        style = MaterialTheme.typography.bodySmall,
+                                        color = VillageNovaTheme.colors.textSecondary
+                                    )
                                 }
                                 OutlinedTextField(
                                     value = note,
@@ -146,7 +161,7 @@ fun AdminRiskDashboardScreen(
                                 Text(
                                     text = "Risk indicators are potential concerns, not proof of fraud. No account is automatically suspended.",
                                     style = MaterialTheme.typography.labelSmall,
-                                    color = MintGreen
+                                    color = MaterialTheme.colorScheme.primary
                                 )
                             }
                         }

@@ -60,15 +60,9 @@ import com.villagenova.app.ui.components.SecondaryButton
 import com.villagenova.app.ui.components.SectionHeader
 import com.villagenova.app.ui.components.VillageNovaLogo
 import com.villagenova.app.ui.components.VoiceInputButton
-import com.villagenova.app.ui.theme.DarkForestBackground
-import com.villagenova.app.ui.theme.DarkForestSurface
-import com.villagenova.app.ui.theme.DarkGreenText
-import com.villagenova.app.ui.theme.DarkOutline
-import com.villagenova.app.ui.theme.DarkTextPrimary
-import com.villagenova.app.ui.theme.DarkTextSecondary
+import com.villagenova.app.ui.theme.DeepForestContainer
 import com.villagenova.app.ui.theme.ForestGreen
-import com.villagenova.app.ui.theme.HarvestYellow
-import com.villagenova.app.ui.theme.MintGreen
+import com.villagenova.app.ui.theme.PureWhite
 import com.villagenova.app.ui.theme.VillageNovaTheme
 import com.villagenova.app.utils.Constants
 import com.villagenova.app.utils.LocalAppStrings
@@ -124,9 +118,12 @@ fun HomeScreen(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(innerPadding),
-            contentPadding = PaddingValues(VillageNovaTheme.dimens.screenHorizontalPadding),
+            contentPadding = PaddingValues(
+                horizontal = VillageNovaTheme.dimens.screenHorizontalPadding,
+                vertical = 12.dp
+            ),
             horizontalArrangement = Arrangement.spacedBy(12.dp),
-            verticalArrangement = Arrangement.spacedBy(16.dp)
+            verticalArrangement = Arrangement.spacedBy(14.dp)
         ) {
             item(span = { GridItemSpan(maxLineSpan) }) {
                 MintPromotionalBanner(
@@ -156,7 +153,7 @@ fun HomeScreen(
                                     product = product,
                                     onClick = { onProductClick(product.id) },
                                     onAddToCart = { viewModel.addToCart(product) },
-                                    modifier = Modifier.width(204.dp)
+                                    modifier = Modifier.width(188.dp)
                                 )
                             }
                         }
@@ -292,7 +289,7 @@ fun HomeScreen(
                                     product = product,
                                     onClick = { onProductClick(product.id) },
                                     onAddToCart = { viewModel.addToCart(product) },
-                                    modifier = Modifier.width(204.dp)
+                                    modifier = Modifier.width(188.dp)
                                 )
                             }
                         }
@@ -344,7 +341,7 @@ fun HomeScreen(
                                     product = product,
                                     onClick = { onProductClick(product.id) },
                                     onAddToCart = { viewModel.addToCart(product) },
-                                    modifier = Modifier.width(204.dp)
+                                    modifier = Modifier.width(188.dp)
                                 )
                             }
                         }
@@ -367,7 +364,7 @@ fun HomeScreen(
                                     product = product,
                                     onClick = { onProductClick(product.id) },
                                     onAddToCart = { viewModel.addToCart(product) },
-                                    modifier = Modifier.width(204.dp)
+                                    modifier = Modifier.width(188.dp)
                                 )
                             }
                         }
@@ -390,7 +387,7 @@ fun HomeScreen(
                                     product = product,
                                     onClick = { onProductClick(product.id) },
                                     onAddToCart = { viewModel.addToCart(product) },
-                                    modifier = Modifier.width(204.dp)
+                                    modifier = Modifier.width(188.dp)
                                 )
                             }
                         }
@@ -488,7 +485,7 @@ private fun HomeTopBar(
         )
         HorizontalDivider(
             thickness = 0.5.dp,
-            color = DarkOutline.copy(alpha = 0.65f)
+            color = VillageNovaTheme.colors.cardBorder
         )
     }
 }
@@ -500,38 +497,39 @@ private fun VillageNovaAiEntryCard(
     Card(
         onClick = onClick,
         shape = MaterialTheme.shapes.large,
-        colors = CardDefaults.cardColors(containerColor = DarkForestSurface),
-        border = BorderStroke(1.dp, MintGreen.copy(alpha = 0.55f))
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+        border = BorderStroke(1.dp, VillageNovaTheme.colors.cardBorder),
+        elevation = CardDefaults.cardElevation(defaultElevation = 1.dp)
     ) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 16.dp, vertical = 14.dp),
+                .padding(horizontal = 14.dp, vertical = 12.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(12.dp)
         ) {
             Surface(
                 shape = MaterialTheme.shapes.medium,
-                color = ForestGreen,
-                modifier = Modifier.size(44.dp)
+                color = DeepForestContainer,
+                modifier = Modifier.size(40.dp)
             ) {
                 Icon(
                     imageVector = Icons.Rounded.AutoAwesome,
                     contentDescription = null,
-                    tint = MintGreen,
-                    modifier = Modifier.padding(10.dp)
+                    tint = ForestGreen,
+                    modifier = Modifier.padding(9.dp)
                 )
             }
             Column(modifier = Modifier.weight(1f)) {
                 Text(
                     text = "VillageNova Assistant",
-                    style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-                    color = DarkTextPrimary
+                    style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
+                    color = VillageNovaTheme.colors.textPrimary
                 )
                 Text(
                     text = "Ask AI to find produce, compare prices or discover barter goods",
                     style = MaterialTheme.typography.bodySmall,
-                    color = DarkTextSecondary,
+                    color = VillageNovaTheme.colors.textSecondary,
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis
                 )
@@ -541,11 +539,13 @@ private fun VillageNovaAiEntryCard(
                 label = {
                     Text(
                         text = "Ask AI",
-                        color = DarkForestBackground,
+                        color = MaterialTheme.colorScheme.onPrimaryContainer,
                         fontWeight = FontWeight.SemiBold
                     )
                 },
-                colors = AssistChipDefaults.assistChipColors(containerColor = MintGreen),
+                colors = AssistChipDefaults.assistChipColors(
+                    containerColor = MaterialTheme.colorScheme.primaryContainer
+                ),
                 border = null
             )
         }
@@ -559,13 +559,14 @@ private fun MintPromotionalBanner(
 ) {
     Card(
         shape = MaterialTheme.shapes.large,
-        colors = CardDefaults.cardColors(containerColor = MintGreen),
-        elevation = CardDefaults.cardElevation(defaultElevation = 3.dp)
+        colors = CardDefaults.cardColors(containerColor = DeepForestContainer),
+        border = BorderStroke(1.dp, ForestGreen.copy(alpha = 0.22f)),
+        elevation = CardDefaults.cardElevation(defaultElevation = 1.dp)
     ) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(VillageNovaTheme.dimens.spaceLarge)
+                .padding(16.dp)
         ) {
             Surface(
                 shape = MaterialTheme.shapes.extraSmall,
@@ -574,28 +575,28 @@ private fun MintPromotionalBanner(
                 Text(
                     text = "RURAL MARKETPLACE",
                     style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.SemiBold),
-                    color = VillageNovaTheme.colors.accent,
-                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
+                    color = PureWhite,
+                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp)
                 )
             }
 
-            Spacer(modifier = Modifier.height(10.dp))
+            Spacer(modifier = Modifier.height(8.dp))
 
             Text(
                 text = "From Kerala's Villages to Your Doorstep",
-                style = MaterialTheme.typography.headlineSmall.copy(fontWeight = FontWeight.Bold),
-                color = DarkForestBackground
+                style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
+                color = VillageNovaTheme.colors.textPrimary
             )
 
-            Spacer(modifier = Modifier.height(6.dp))
+            Spacer(modifier = Modifier.height(4.dp))
 
             Text(
                 text = "Discover authentic products from local farmers, artisans and rural entrepreneurs.",
-                style = MaterialTheme.typography.bodyMedium,
-                color = DarkGreenText
+                style = MaterialTheme.typography.bodySmall,
+                color = VillageNovaTheme.colors.textSecondary
             )
 
-            Spacer(modifier = Modifier.height(14.dp))
+            Spacer(modifier = Modifier.height(12.dp))
 
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -609,21 +610,21 @@ private fun MintPromotionalBanner(
                     modifier = Modifier.weight(1f)
                 ) {
                     Row(
-                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 12.dp),
+                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp),
                         horizontalArrangement = Arrangement.Center,
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Icon(
                             imageVector = Icons.Rounded.Search,
                             contentDescription = null,
-                            tint = DarkTextPrimary,
-                            modifier = Modifier.size(18.dp)
+                            tint = PureWhite,
+                            modifier = Modifier.size(17.dp)
                         )
                         Spacer(modifier = Modifier.width(6.dp))
                         Text(
                             text = "Browse Goods",
                             style = MaterialTheme.typography.labelLarge,
-                            color = DarkTextPrimary,
+                            color = PureWhite,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis
                         )
@@ -633,26 +634,26 @@ private fun MintPromotionalBanner(
                 Surface(
                     onClick = onOpenBarter,
                     shape = MaterialTheme.shapes.medium,
-                    color = DarkForestBackground.copy(alpha = 0.10f),
-                    border = BorderStroke(1.25.dp, ForestGreen),
+                    color = PureWhite,
+                    border = BorderStroke(1.dp, ForestGreen.copy(alpha = 0.55f)),
                     modifier = Modifier.weight(1f)
                 ) {
                     Row(
-                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 12.dp),
+                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp),
                         horizontalArrangement = Arrangement.Center,
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Icon(
                             imageVector = Icons.Rounded.SwapHoriz,
                             contentDescription = null,
-                            tint = DarkForestBackground,
-                            modifier = Modifier.size(18.dp)
+                            tint = ForestGreen,
+                            modifier = Modifier.size(17.dp)
                         )
                         Spacer(modifier = Modifier.width(6.dp))
                         Text(
                             text = "Barter Hub",
                             style = MaterialTheme.typography.labelLarge,
-                            color = DarkForestBackground,
+                            color = ForestGreen,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis
                         )

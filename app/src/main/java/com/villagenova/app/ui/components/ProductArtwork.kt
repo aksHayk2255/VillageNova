@@ -21,11 +21,12 @@ import androidx.compose.ui.unit.dp
 import coil.compose.SubcomposeAsyncImage
 import com.villagenova.app.data.model.CategoryIconKey
 import com.villagenova.app.data.model.Product
-import com.villagenova.app.ui.theme.DarkForestSurfaceVariant
+import com.villagenova.app.ui.theme.DeepForestContainer
 import com.villagenova.app.ui.theme.ForestGreen
-import com.villagenova.app.ui.theme.HarvestYellow
 import com.villagenova.app.ui.theme.LeafGreen
-import com.villagenova.app.ui.theme.MintGreen
+import com.villagenova.app.ui.theme.PureWhite
+import com.villagenova.app.ui.theme.SoftSageSurface
+import com.villagenova.app.utils.resolveProductImageUrl
 
 /**
  * Displays a product's Cloudinary image URL via Coil when available, falling back
@@ -37,8 +38,7 @@ fun ProductArtwork(
     modifier: Modifier = Modifier,
     iconContainerSize: Dp = 56.dp
 ) {
-    val remoteUrl = (product.imageUrl ?: product.imagePaths.firstOrNull())
-        ?.takeIf { it.startsWith("http://") || it.startsWith("https://") }
+    val remoteUrl = resolveProductImageUrl(product.imageUrl ?: product.imagePaths.firstOrNull())
 
     if (remoteUrl != null) {
         SubcomposeAsyncImage(
@@ -77,20 +77,20 @@ private fun FallbackProductVectorArtwork(
     iconContainerSize: Dp = 56.dp
 ) {
     val accentTint = when (product.categoryIconKey) {
-        CategoryIconKey.GRAINS, CategoryIconKey.HONEY, CategoryIconKey.BANANA, CategoryIconKey.SNACKS -> HarvestYellow
+        CategoryIconKey.GRAINS, CategoryIconKey.HONEY, CategoryIconKey.BANANA, CategoryIconKey.SNACKS -> Color(0xFF9E6B00)
         CategoryIconKey.VEGETABLES, CategoryIconKey.SPICES, CategoryIconKey.BAMBOO,
-        CategoryIconKey.COCONUT, CategoryIconKey.FRUITS -> MintGreen
-        CategoryIconKey.HANDLOOM, CategoryIconKey.HANDICRAFTS, CategoryIconKey.POTTERY -> Color(0xFFE29B6B)
-        CategoryIconKey.DAIRY, CategoryIconKey.HOMEMADE -> Color(0xFFAED9A8)
-        CategoryIconKey.SEAFOOD -> Color(0xFF81C7D4)
+        CategoryIconKey.COCONUT, CategoryIconKey.FRUITS -> ForestGreen
+        CategoryIconKey.HANDLOOM, CategoryIconKey.HANDICRAFTS, CategoryIconKey.POTTERY -> Color(0xFF9B4E23)
+        CategoryIconKey.DAIRY, CategoryIconKey.HOMEMADE -> Color(0xFF2D6B4A)
+        CategoryIconKey.SEAFOOD -> Color(0xFF176678)
     }
 
     Box(
         modifier = modifier.background(
             brush = Brush.linearGradient(
                 colors = listOf(
-                    DarkForestSurfaceVariant,
-                    ForestGreen.copy(alpha = 0.72f)
+                    SoftSageSurface,
+                    DeepForestContainer
                 )
             )
         ),
@@ -101,30 +101,30 @@ private fun FallbackProductVectorArtwork(
             val h = size.height
 
             drawCircle(
-                color = accentTint.copy(alpha = 0.16f),
+                color = accentTint.copy(alpha = 0.12f),
                 radius = w * 0.34f,
-                center = Offset(w * 0.82f, h * 0.22f)
+                center = Offset(w * 0.84f, h * 0.22f)
             )
             drawCircle(
-                color = LeafGreen.copy(alpha = 0.14f),
+                color = LeafGreen.copy(alpha = 0.12f),
                 radius = w * 0.28f,
                 center = Offset(w * 0.15f, h * 0.85f)
             )
 
             val wave = Path().apply {
-                moveTo(0f, h * 0.78f)
-                quadraticTo(w * 0.38f, h * 0.62f, w, h * 0.80f)
+                moveTo(0f, h * 0.80f)
+                quadraticTo(w * 0.38f, h * 0.66f, w, h * 0.82f)
                 lineTo(w, h)
                 lineTo(0f, h)
                 close()
             }
-            drawPath(path = wave, color = Color.Black.copy(alpha = 0.14f))
+            drawPath(path = wave, color = ForestGreen.copy(alpha = 0.08f))
         }
 
         Surface(
             modifier = Modifier.size(iconContainerSize),
             shape = CircleShape,
-            color = accentTint.copy(alpha = 0.20f),
+            color = PureWhite.copy(alpha = 0.92f),
             shadowElevation = 2.dp
         ) {
             Box(contentAlignment = Alignment.Center) {

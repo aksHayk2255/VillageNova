@@ -422,3 +422,41 @@ test('Malayalam search expansion and district/barter/stock filtering work across
   assert.equal(createRes.body.data.product.sellerDistrict, 'Ernakulam');
   assert.ok(products.some((p) => p.name === 'Ernakulam Grown Cardamom'));
 });
+
+test('Mongoose Product queries cast $ne/$lte/$nin filters cleanly without sanitizeFilter CastError', () => {
+  const { Product } = require('../src/models/Product');
+  assert.ok(!mongoose.get('sanitizeFilter'));
+  const castFilter = Product.find({
+    listingStatus: 'PUBLISHED',
+    moderationStatus: { $nin: ['PENDING', 'REJECTED', 'REMOVED'] },
+    isBarterOnly: { $ne: true },
+    price: { $lte: 100 },
+    quantity: { $gt: 0 },
+  }).cast(Product);
+  assert.deepEqual(castFilter.isBarterOnly, { $ne: true });
+  assert.deepEqual(castFilter.price, { $lte: 100 });
+});
+
+test('Lean Mongoose product and barter documents normalize _id to id', () => {
+  const { formatProductResponse } = require('../src/services/productService');
+  const { toPlainDoc } = require('../src/utils/validators');
+  const oid = new mongoose.Types.ObjectId();
+  const sellerOid = new mongoose.Types.ObjectId();
+
+  const formatted = formatProductResponse({
+    _id: oid,
+    __v: 0,
+    sellerId: { _id: sellerOid, fullName: 'Wayanad Collective', village: 'Kalpetta', district: 'Wayanad' },
+    name: 'Wayanadan Black Pepper',
+    district: 'Wayanad',
+    location: 'Kalpetta',
+  });
+  assert.equal(formatted.id, String(oid));
+  assert.equal(formatted._id, undefined);
+  assert.equal(formatted.sellerId, String(sellerOid));
+  assert.equal(formatted.sellerDistrict, 'Wayanad');
+
+  const plain = toPlainDoc({ _id: oid, __v: 2, title: 'Alert' });
+  assert.equal(plain.id, String(oid));
+  assert.equal(plain._id, undefined);
+});

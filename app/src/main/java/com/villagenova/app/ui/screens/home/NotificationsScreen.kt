@@ -35,13 +35,6 @@ import com.villagenova.app.data.model.AppNotification
 import com.villagenova.app.ui.components.CustomTopBar
 import com.villagenova.app.ui.components.EmptyState
 import com.villagenova.app.ui.components.LoadingIndicator
-import com.villagenova.app.ui.theme.DarkForestSurface
-import com.villagenova.app.ui.theme.DarkForestSurfaceVariant
-import com.villagenova.app.ui.theme.DarkOutline
-import com.villagenova.app.ui.theme.DarkTextPrimary
-import com.villagenova.app.ui.theme.DarkTextSecondary
-import com.villagenova.app.ui.theme.HarvestYellow
-import com.villagenova.app.ui.theme.MintGreen
 import com.villagenova.app.ui.theme.VillageNovaTheme
 import com.villagenova.app.viewmodel.NotificationsViewModel
 import java.text.DateFormat
@@ -75,7 +68,7 @@ fun NotificationsScreen(
                 actions = {
                     if (uiState.unreadCount > 0) {
                         TextButton(onClick = viewModel::markAllRead) {
-                            Text("Mark all read", color = MintGreen)
+                            Text("Mark all read", color = MaterialTheme.colorScheme.primary)
                         }
                     }
                 }
@@ -154,7 +147,11 @@ private fun NotificationCard(
         onClick = onClick,
         shape = MaterialTheme.shapes.medium,
         colors = CardDefaults.elevatedCardColors(
-            containerColor = if (notification.isRead) DarkForestSurface else DarkForestSurfaceVariant
+            containerColor = if (notification.isRead) {
+                MaterialTheme.colorScheme.surface
+            } else {
+                VillageNovaTheme.colors.softSurface
+            }
         ),
         elevation = CardDefaults.elevatedCardElevation(defaultElevation = 1.dp)
     ) {
@@ -168,7 +165,7 @@ private fun NotificationCard(
             Surface(
                 modifier = Modifier.size(10.dp),
                 shape = CircleShape,
-                color = if (notification.isRead) DarkOutline else HarvestYellow
+                color = if (notification.isRead) VillageNovaTheme.colors.cardBorder else MaterialTheme.colorScheme.primary
             ) {
                 Box(Modifier.fillMaxSize())
             }
@@ -180,17 +177,17 @@ private fun NotificationCard(
                 Text(
                     text = notification.title,
                     style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.SemiBold),
-                    color = DarkTextPrimary
+                    color = VillageNovaTheme.colors.textPrimary
                 )
                 Text(
                     text = notification.message,
                     style = MaterialTheme.typography.bodySmall,
-                    color = DarkTextSecondary
+                    color = VillageNovaTheme.colors.textSecondary
                 )
                 Text(
                     text = "${notification.orderNumber} • $dateText",
                     style = MaterialTheme.typography.labelSmall,
-                    color = MintGreen
+                    color = MaterialTheme.colorScheme.primary
                 )
             }
         }

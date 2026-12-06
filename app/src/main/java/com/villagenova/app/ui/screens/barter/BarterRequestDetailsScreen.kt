@@ -54,14 +54,8 @@ import com.villagenova.app.ui.components.CustomTopBar
 import com.villagenova.app.ui.components.EmptyState
 import com.villagenova.app.ui.components.LoadingIndicator
 import com.villagenova.app.ui.components.PrimaryButton
-import com.villagenova.app.ui.theme.DarkForestSurface
-import com.villagenova.app.ui.theme.DarkForestSurfaceVariant
-import com.villagenova.app.ui.theme.DarkOutline
-import com.villagenova.app.ui.theme.DarkTextPrimary
-import com.villagenova.app.ui.theme.DarkTextSecondary
 import com.villagenova.app.ui.theme.ForestGreen
-import com.villagenova.app.ui.theme.HarvestYellow
-import com.villagenova.app.ui.theme.MintGreen
+import com.villagenova.app.ui.theme.PureWhite
 import com.villagenova.app.ui.theme.VillageNovaTheme
 import com.villagenova.app.utils.Formatters
 import com.villagenova.app.viewmodel.BarterRequestDetailsViewModel
@@ -94,9 +88,9 @@ fun BarterRequestDetailsScreen(
     if (showAcceptConfirmDialog) {
         AlertDialog(
             onDismissRequest = { showAcceptConfirmDialog = false },
-            containerColor = DarkForestSurface,
-            titleContentColor = DarkTextPrimary,
-            textContentColor = DarkTextSecondary,
+            containerColor = MaterialTheme.colorScheme.surface,
+            titleContentColor = VillageNovaTheme.colors.textPrimary,
+            textContentColor = VillageNovaTheme.colors.textSecondary,
             title = { Text("Confirm Exchange Acceptance") },
             text = { Text("Accepting commits to coordinating this barter swap. Inventory will update once both parties confirm delivery/receipt.") },
             confirmButton = {
@@ -105,7 +99,7 @@ fun BarterRequestDetailsScreen(
                         showAcceptConfirmDialog = false
                         viewModel.acceptRequest()
                     }
-                ) { Text("Accept Exchange", color = MintGreen) }
+                ) { Text("Accept Exchange", color = MaterialTheme.colorScheme.primary) }
             },
             dismissButton = {
                 TextButton(onClick = { showAcceptConfirmDialog = false }) { Text("Cancel") }
@@ -116,9 +110,9 @@ fun BarterRequestDetailsScreen(
     if (showAcceptCounterConfirmDialog) {
         AlertDialog(
             onDismissRequest = { showAcceptCounterConfirmDialog = false },
-            containerColor = DarkForestSurface,
-            titleContentColor = DarkTextPrimary,
-            textContentColor = DarkTextSecondary,
+            containerColor = MaterialTheme.colorScheme.surface,
+            titleContentColor = VillageNovaTheme.colors.textPrimary,
+            textContentColor = VillageNovaTheme.colors.textSecondary,
             title = { Text("Confirm Counter-Offer Terms") },
             text = { Text("Do you explicitly agree to the proposed counter-offer quantities and cash adjustment?") },
             confirmButton = {
@@ -127,7 +121,7 @@ fun BarterRequestDetailsScreen(
                         showAcceptCounterConfirmDialog = false
                         viewModel.respondToCounterOffer(accept = true)
                     }
-                ) { Text("Confirm & Accept", color = MintGreen) }
+                ) { Text("Confirm & Accept", color = MaterialTheme.colorScheme.primary) }
             },
             dismissButton = {
                 TextButton(onClick = { showAcceptCounterConfirmDialog = false }) { Text("Cancel") }
@@ -203,8 +197,8 @@ fun BarterRequestDetailsScreen(
                     // Status & Participants Header
                     Surface(
                         shape = MaterialTheme.shapes.large,
-                        color = DarkForestSurface,
-                        border = BorderStroke(1.dp, DarkOutline)
+                        color = MaterialTheme.colorScheme.surface,
+                        border = BorderStroke(1.dp, VillageNovaTheme.colors.cardBorder)
                     ) {
                         Column(
                             modifier = Modifier
@@ -220,19 +214,19 @@ fun BarterRequestDetailsScreen(
                                 Text(
                                     text = "Exchange Summary",
                                     style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-                                    color = DarkTextPrimary
+                                    color = VillageNovaTheme.colors.textPrimary
                                 )
                                 BarterStatusBadge(status = req.status)
                             }
                             Text(
                                 text = "Requester: ${req.requester.fullName} (${req.requester.village.ifBlank { "Community" }})",
                                 style = MaterialTheme.typography.bodySmall,
-                                color = DarkTextSecondary
+                                color = VillageNovaTheme.colors.textSecondary
                             )
                             Text(
                                 text = "Product Owner: ${req.receiver.fullName} (${req.receiver.village.ifBlank { "Community" }})",
                                 style = MaterialTheme.typography.bodySmall,
-                                color = DarkTextSecondary
+                                color = VillageNovaTheme.colors.textSecondary
                             )
                             if (req.flaggedForReview) {
                                 Text(
@@ -247,8 +241,8 @@ fun BarterRequestDetailsScreen(
                     // Both Products Comparison
                     Surface(
                         shape = MaterialTheme.shapes.large,
-                        color = DarkForestSurface,
-                        border = BorderStroke(1.dp, DarkOutline)
+                        color = MaterialTheme.colorScheme.surface,
+                        border = BorderStroke(1.dp, VillageNovaTheme.colors.cardBorder)
                     ) {
                         Column(
                             modifier = Modifier
@@ -259,43 +253,43 @@ fun BarterRequestDetailsScreen(
                             Text(
                                 text = "REQUESTED PRODUCT",
                                 style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                                color = HarvestYellow
+                                color = VillageNovaTheme.colors.onAccentContainer
                             )
                             Text(
                                 text = "${req.requestedQuantity} × ${req.requestedProduct?.name ?: "Product"}",
                                 style = MaterialTheme.typography.titleMedium,
-                                color = DarkTextPrimary
+                                color = VillageNovaTheme.colors.textPrimary
                             )
-                            HorizontalDivider(color = DarkOutline)
+                            HorizontalDivider(color = VillageNovaTheme.colors.cardBorder)
                             Text(
                                 text = "OFFERED IN EXCHANGE",
                                 style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                                color = MintGreen
+                                color = MaterialTheme.colorScheme.primary
                             )
                             Text(
                                 text = "${req.offeredQuantity} × ${req.offeredProduct?.name ?: "Item"}",
                                 style = MaterialTheme.typography.titleMedium,
-                                color = DarkTextPrimary
+                                color = VillageNovaTheme.colors.textPrimary
                             )
                             if (req.offeredProductDescription.isNotBlank()) {
                                 Text(
                                     text = req.offeredProductDescription,
                                     style = MaterialTheme.typography.bodySmall,
-                                    color = DarkTextSecondary
+                                    color = VillageNovaTheme.colors.textSecondary
                                 )
                             }
                             if (req.message.isNotBlank()) {
                                 Text(
                                     text = "Message: \"${req.message}\"",
                                     style = MaterialTheme.typography.bodySmall,
-                                    color = DarkTextPrimary
+                                    color = VillageNovaTheme.colors.textPrimary
                                 )
                             }
                             if (req.cashAdjustment.amount > 0 && req.cashAdjustment.direction != CashAdjustmentDirection.NONE) {
                                 Text(
                                     text = "Cash Adjustment: ${Formatters.formatCurrency(req.cashAdjustment.amount)} • ${req.cashAdjustment.direction.label}",
                                     style = MaterialTheme.typography.labelLarge,
-                                    color = HarvestYellow
+                                    color = VillageNovaTheme.colors.onAccentContainer
                                 )
                             }
                         }
@@ -306,8 +300,8 @@ fun BarterRequestDetailsScreen(
                         val co = req.counterOffer
                         Surface(
                             shape = MaterialTheme.shapes.large,
-                            color = DarkForestSurfaceVariant,
-                            border = BorderStroke(1.dp, Color(0xFF64B5F6).copy(alpha = 0.7f))
+                            color = Color(0xFFEAF3FD),
+                            border = BorderStroke(1.dp, Color(0xFF1565C0).copy(alpha = 0.35f))
                         ) {
                             Column(
                                 modifier = Modifier
@@ -318,25 +312,25 @@ fun BarterRequestDetailsScreen(
                                 Text(
                                     text = "ACTIVE COUNTER-OFFER",
                                     style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                                    color = Color(0xFF90CAF9)
+                                    color = Color(0xFF1565C0)
                                 )
                                 Text(
                                     text = "Owner proposes: ${co.requestedQuantity} × requested item for ${co.offeredQuantity} × offered item",
                                     style = MaterialTheme.typography.bodyMedium,
-                                    color = DarkTextPrimary
+                                    color = VillageNovaTheme.colors.textPrimary
                                 )
                                 if (co.cashAdjustment.amount > 0) {
                                     Text(
                                         text = "Proposed cash: ${Formatters.formatCurrency(co.cashAdjustment.amount)} (${co.cashAdjustment.direction.label})",
                                         style = MaterialTheme.typography.bodySmall,
-                                        color = HarvestYellow
+                                        color = VillageNovaTheme.colors.onAccentContainer
                                     )
                                 }
                                 if (co.message.isNotBlank()) {
                                     Text(
                                         text = co.message,
                                         style = MaterialTheme.typography.bodySmall,
-                                        color = DarkTextSecondary
+                                        color = VillageNovaTheme.colors.textSecondary
                                     )
                                 }
                             }
@@ -351,7 +345,7 @@ fun BarterRequestDetailsScreen(
                                     text = "Accept Exchange",
                                     isLoading = uiState.isUpdating,
                                     containerColor = ForestGreen,
-                                    contentColor = DarkTextPrimary,
+                                    contentColor = PureWhite,
                                     onClick = { showAcceptConfirmDialog = true }
                                 )
                             }
@@ -364,9 +358,9 @@ fun BarterRequestDetailsScreen(
                                     enabled = !uiState.isUpdating,
                                     modifier = Modifier.weight(1f),
                                     shape = MaterialTheme.shapes.medium,
-                                    border = BorderStroke(1.dp, Color(0xFF64B5F6))
+                                    border = BorderStroke(1.dp, Color(0xFF1565C0))
                                 ) {
-                                    Text("Counter-Offer", color = Color(0xFF90CAF9))
+                                    Text("Counter-Offer", color = Color(0xFF1565C0))
                                 }
                                 OutlinedButton(
                                     onClick = { viewModel.rejectRequest() },
@@ -391,7 +385,7 @@ fun BarterRequestDetailsScreen(
                                 text = "Accept Counter",
                                 isLoading = uiState.isUpdating,
                                 containerColor = ForestGreen,
-                                contentColor = DarkTextPrimary,
+                                contentColor = PureWhite,
                                 onClick = { showAcceptCounterConfirmDialog = true },
                                 modifier = Modifier.weight(1f)
                             )
@@ -413,9 +407,9 @@ fun BarterRequestDetailsScreen(
                             enabled = !uiState.isUpdating,
                             modifier = Modifier.fillMaxWidth(),
                             shape = MaterialTheme.shapes.medium,
-                            border = BorderStroke(1.dp, HarvestYellow.copy(alpha = 0.7f))
+                            border = BorderStroke(1.dp, VillageNovaTheme.colors.onAccentContainer.copy(alpha = 0.6f))
                         ) {
-                            Text("Cancel Pending Request", color = HarvestYellow)
+                            Text("Cancel Pending Request", color = VillageNovaTheme.colors.onAccentContainer)
                         }
                     }
 
@@ -435,8 +429,8 @@ fun BarterRequestDetailsScreen(
                     if (req.offerHistory.isNotEmpty()) {
                         Surface(
                             shape = MaterialTheme.shapes.large,
-                            color = DarkForestSurface,
-                            border = BorderStroke(1.dp, DarkOutline)
+                            color = MaterialTheme.colorScheme.surface,
+                            border = BorderStroke(1.dp, VillageNovaTheme.colors.cardBorder)
                         ) {
                             Column(
                                 modifier = Modifier
@@ -447,13 +441,13 @@ fun BarterRequestDetailsScreen(
                                 Text(
                                     text = "OFFER & STATUS HISTORY",
                                     style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                                    color = MintGreen
+                                    color = MaterialTheme.colorScheme.primary
                                 )
                                 req.offerHistory.forEach { entry ->
                                     Text(
                                         text = "• ${entry.action}: ${entry.offeredQuantity} offered ↔ ${entry.requestedQuantity} requested${if (entry.message.isNotBlank()) " (${entry.message})" else ""}",
                                         style = MaterialTheme.typography.bodySmall,
-                                        color = DarkTextSecondary
+                                        color = VillageNovaTheme.colors.textSecondary
                                     )
                                 }
                             }
@@ -472,15 +466,15 @@ fun BarterRequestDetailsScreen(
                             enabled = !uiState.isUpdating,
                             modifier = Modifier.fillMaxWidth(),
                             shape = MaterialTheme.shapes.medium,
-                            border = BorderStroke(1.dp, DarkOutline)
+                            border = BorderStroke(1.dp, VillageNovaTheme.colors.cardBorder)
                         ) {
                             Icon(
                                 imageVector = Icons.Rounded.Flag,
                                 contentDescription = null,
-                                tint = DarkTextSecondary
+                                tint = VillageNovaTheme.colors.textSecondary
                             )
                             Spacer(modifier = Modifier.padding(4.dp))
-                            Text("Report Problem / Flag for Review", color = DarkTextSecondary)
+                            Text("Report Problem / Flag for Review", color = VillageNovaTheme.colors.textSecondary)
                         }
                     }
 
@@ -515,8 +509,8 @@ private fun ExchangeCoordinationSection(
 
     Surface(
         shape = MaterialTheme.shapes.large,
-        color = DarkForestSurfaceVariant,
-        border = BorderStroke(1.dp, MintGreen.copy(alpha = 0.55f))
+        color = VillageNovaTheme.colors.softSurface,
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.35f))
     ) {
         Column(
             modifier = Modifier
@@ -527,18 +521,18 @@ private fun ExchangeCoordinationSection(
             Text(
                 text = "EXCHANGE INSTRUCTIONS & COORDINATION",
                 style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                color = MintGreen
+                color = MaterialTheme.colorScheme.primary
             )
             Text(
                 text = "1. Agree on pickup or local meetup below.\n2. Inspect exchanged goods in person.\n3. Both parties confirm receipt to finalize & update stock.",
                 style = MaterialTheme.typography.bodySmall,
-                color = DarkTextSecondary
+                color = VillageNovaTheme.colors.textSecondary
             )
 
             Text(
                 text = "Confirmations: Requester (${if (request.requesterConfirmedCompletion) "Confirmed" else "Pending"}) • Owner (${if (request.receiverConfirmedCompletion) "Confirmed" else "Pending"})",
                 style = MaterialTheme.typography.labelMedium,
-                color = HarvestYellow
+                color = VillageNovaTheme.colors.onAccentContainer
             )
 
             if (request.status == BarterRequestStatus.ACCEPTED) {
@@ -556,7 +550,7 @@ private fun ExchangeCoordinationSection(
                             label = { Text(method.label) },
                             colors = FilterChipDefaults.filterChipColors(
                                 selectedContainerColor = ForestGreen,
-                                selectedLabelColor = DarkTextPrimary
+                                selectedLabelColor = PureWhite
                             )
                         )
                     }
@@ -579,9 +573,9 @@ private fun ExchangeCoordinationSection(
                     enabled = !isUpdating,
                     modifier = Modifier.fillMaxWidth(),
                     shape = MaterialTheme.shapes.medium,
-                    border = BorderStroke(1.dp, MintGreen.copy(alpha = 0.65f))
+                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.65f))
                 ) {
-                    Text("Save Pickup / Delivery Plan", color = MintGreen)
+                    Text("Save Pickup / Delivery Plan", color = MaterialTheme.colorScheme.primary)
                 }
 
                 PrimaryButton(
@@ -590,7 +584,7 @@ private fun ExchangeCoordinationSection(
                     enabled = !currentUserConfirmed && !isUpdating,
                     isLoading = isUpdating,
                     containerColor = ForestGreen,
-                    contentColor = DarkTextPrimary,
+                    contentColor = PureWhite,
                     onClick = onConfirmCompletion
                 )
             }
@@ -613,9 +607,9 @@ private fun CounterOfferDialog(
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        containerColor = DarkForestSurface,
-        titleContentColor = DarkTextPrimary,
-        textContentColor = DarkTextSecondary,
+        containerColor = MaterialTheme.colorScheme.surface,
+        titleContentColor = VillageNovaTheme.colors.textPrimary,
+        textContentColor = VillageNovaTheme.colors.textSecondary,
         title = { Text("Send Counter-Offer") },
         text = {
             Column(
@@ -672,7 +666,7 @@ private fun CounterOfferDialog(
                     )
                 }
             ) {
-                Text("Send Offer", color = MintGreen)
+                Text("Send Offer", color = MaterialTheme.colorScheme.primary)
             }
         },
         dismissButton = {
@@ -689,9 +683,9 @@ private fun FlagIssueDialog(
     var reason by remember { mutableStateOf("") }
     AlertDialog(
         onDismissRequest = onDismiss,
-        containerColor = DarkForestSurface,
-        titleContentColor = DarkTextPrimary,
-        textContentColor = DarkTextSecondary,
+        containerColor = MaterialTheme.colorScheme.surface,
+        titleContentColor = VillageNovaTheme.colors.textPrimary,
+        textContentColor = VillageNovaTheme.colors.textSecondary,
         title = { Text("Flag Exchange for Admin Review") },
         text = {
             CustomTextField(

@@ -31,12 +31,8 @@ import com.villagenova.app.ui.components.CustomTextField
 import com.villagenova.app.ui.components.CustomTopBar
 import com.villagenova.app.ui.components.PrimaryButton
 import com.villagenova.app.ui.components.SecondaryButton
-import com.villagenova.app.ui.theme.DarkForestBackground
-import com.villagenova.app.ui.theme.DarkForestSurface
-import com.villagenova.app.ui.theme.DarkOutline
-import com.villagenova.app.ui.theme.DarkTextPrimary
-import com.villagenova.app.ui.theme.DarkTextSecondary
 import com.villagenova.app.ui.theme.ForestGreen
+import com.villagenova.app.ui.theme.PureWhite
 import com.villagenova.app.ui.theme.VillageNovaTheme
 import com.villagenova.app.viewmodel.AuthViewModel
 
@@ -52,11 +48,10 @@ fun ForgotPasswordScreen(
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
 
-    VillageNovaTheme(darkTheme = true) {
-        Scaffold(
-            modifier = modifier.fillMaxSize(),
-            containerColor = DarkForestBackground,
-            topBar = {
+    Scaffold(
+        modifier = modifier.fillMaxSize(),
+        containerColor = MaterialTheme.colorScheme.background,
+        topBar = {
                 CustomTopBar(
                     title = "Forgot Password",
                     subtitle = "Account recovery preview",
@@ -79,9 +74,9 @@ fun ForgotPasswordScreen(
                 ) {
                     Surface(
                         shape = MaterialTheme.shapes.large,
-                        color = DarkForestSurface,
-                        border = BorderStroke(1.dp, DarkOutline),
-                        shadowElevation = 2.dp
+                        color = MaterialTheme.colorScheme.surface,
+                        border = BorderStroke(1.dp, VillageNovaTheme.colors.cardBorder),
+                        shadowElevation = 1.dp
                     ) {
                         Column(
                             modifier = Modifier
@@ -92,12 +87,12 @@ fun ForgotPasswordScreen(
                             Text(
                                 text = "Recover Your Password",
                                 style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
-                                color = DarkTextPrimary
+                                color = VillageNovaTheme.colors.textPrimary
                             )
                             Text(
                                 text = "Enter your registered mobile number or email address to preview the password recovery flow.",
                                 style = MaterialTheme.typography.bodyMedium,
-                                color = DarkTextSecondary
+                                color = VillageNovaTheme.colors.textSecondary
                             )
 
                             CustomTextField(
@@ -124,7 +119,7 @@ fun ForgotPasswordScreen(
                                 text = "Continue",
                                 isLoading = uiState.isLoading,
                                 containerColor = ForestGreen,
-                                contentColor = DarkTextPrimary,
+                                contentColor = PureWhite,
                                 onClick = viewModel::submitForgotPassword
                             )
 
@@ -140,5 +135,4 @@ fun ForgotPasswordScreen(
                 }
             }
         }
-    }
 }

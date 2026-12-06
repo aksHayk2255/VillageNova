@@ -9,7 +9,7 @@ const { Product, PRODUCT_CATEGORIES, PRODUCT_UNITS } = require('../models/Produc
 const defaultCloudinaryService = require('./cloudinaryService');
 const { createNotificationService } = require('./notificationService');
 const AppError = require('../utils/AppError');
-const { isValidObjectId, escapeRegex, maybeLean, maybeSelect } = require('../utils/validators');
+const { isValidObjectId, escapeRegex, maybeLean, maybeSelect, toPlainDoc } = require('../utils/validators');
 
 const PRODUCT_POPULATE_FIELDS =
   'name category price unit quantity images location barterAvailable barterPreferences barterPreferredCategories barterPreferredItems barterPartialCashAllowed listingStatus';
@@ -105,13 +105,15 @@ function formatBarterRequestResponse(doc) {
 }
 
 function formatProductCatalogItem(doc) {
-  if (!doc) return null;
-  const obj = typeof doc.toJSON === 'function' ? doc.toJSON() : { ...doc };
+  const obj = toPlainDoc(doc);
+  if (!obj) return null;
   if (obj.sellerId && typeof obj.sellerId === 'object') {
     obj.sellerName = obj.sellerId.fullName || 'Village Producer';
-    obj.sellerLocation = obj.sellerId.village || obj.location || '';
+    obj.sellerLocation = obj.district || obj.sellerId.district || obj.sellerId.village || obj.location || '';
+    obj.sellerDistrict = obj.district || obj.sellerId.district || obj.location || '';
     obj.sellerId = String(obj.sellerId._id || obj.sellerId.id);
   } else if (obj.sellerId) {
+    obj.sellerDistrict = obj.district || obj.location || '';
     obj.sellerId = String(obj.sellerId);
   }
   return obj;

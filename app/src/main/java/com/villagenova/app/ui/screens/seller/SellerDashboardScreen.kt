@@ -61,14 +61,8 @@ import com.villagenova.app.ui.components.EmptyState
 import com.villagenova.app.ui.components.LoadingIndicator
 import com.villagenova.app.ui.components.PrimaryButton
 import com.villagenova.app.ui.components.SectionHeader
-import com.villagenova.app.ui.theme.DarkForestSurface
-import com.villagenova.app.ui.theme.DarkForestSurfaceVariant
-import com.villagenova.app.ui.theme.DarkOutline
-import com.villagenova.app.ui.theme.DarkTextPrimary
-import com.villagenova.app.ui.theme.DarkTextSecondary
 import com.villagenova.app.ui.theme.ForestGreen
-import com.villagenova.app.ui.theme.HarvestYellow
-import com.villagenova.app.ui.theme.MintGreen
+import com.villagenova.app.ui.theme.PureWhite
 import com.villagenova.app.ui.theme.VillageNovaTheme
 import com.villagenova.app.utils.Formatters
 import com.villagenova.app.viewmodel.SellerViewModel
@@ -111,9 +105,9 @@ fun SellerDashboardScreen(
         val target = productToDelete!!
         AlertDialog(
             onDismissRequest = { productToDelete = null },
-            containerColor = DarkForestSurface,
-            titleContentColor = DarkTextPrimary,
-            textContentColor = DarkTextSecondary,
+            containerColor = MaterialTheme.colorScheme.surface,
+            titleContentColor = VillageNovaTheme.colors.textPrimary,
+            textContentColor = VillageNovaTheme.colors.textSecondary,
             title = { Text("Delete Listing?") },
             text = {
                 Text("Are you sure you want to remove \"${target.name}\" from your store? This action cannot be undone.")
@@ -130,7 +124,7 @@ fun SellerDashboardScreen(
             },
             dismissButton = {
                 TextButton(onClick = { productToDelete = null }) {
-                    Text("Cancel", color = MintGreen)
+                    Text("Cancel", color = MaterialTheme.colorScheme.primary)
                 }
             }
         )
@@ -199,13 +193,13 @@ fun SellerDashboardScreen(
                         MetricTile(
                             title = "Monthly Sales",
                             value = Formatters.formatCurrency(uiState.monthlySales),
-                            accentColor = MintGreen,
+                            accentColor = MaterialTheme.colorScheme.primary,
                             modifier = Modifier.weight(1f)
                         )
                         MetricTile(
                             title = "Pending Orders",
                             value = uiState.pendingOrders.toString(),
-                            accentColor = HarvestYellow,
+                            accentColor = VillageNovaTheme.colors.onAccentContainer,
                             modifier = Modifier.weight(1f)
                         )
                     }
@@ -216,13 +210,13 @@ fun SellerDashboardScreen(
                         MetricTile(
                             title = "Active Listings",
                             value = uiState.activeListingsCount.toString(),
-                            accentColor = MintGreen,
+                            accentColor = MaterialTheme.colorScheme.primary,
                             modifier = Modifier.weight(1f)
                         )
                         MetricTile(
                             title = "Barter Leads",
                             value = uiState.barterLeadsCount.toString(),
-                            accentColor = HarvestYellow,
+                            accentColor = VillageNovaTheme.colors.onAccentContainer,
                             modifier = Modifier.weight(1f)
                         )
                     }
@@ -237,7 +231,8 @@ fun SellerDashboardScreen(
                 )
                 ElevatedCard(
                     shape = MaterialTheme.shapes.large,
-                    colors = CardDefaults.elevatedCardColors(containerColor = DarkForestSurface)
+                    colors = CardDefaults.elevatedCardColors(containerColor = MaterialTheme.colorScheme.surface),
+                    elevation = CardDefaults.elevatedCardElevation(defaultElevation = 1.dp)
                 ) {
                     Column(
                         modifier = Modifier
@@ -249,7 +244,7 @@ fun SellerDashboardScreen(
                         when {
                             insights.isLoading -> Text(
                                 text = "Loading verified order history...",
-                                color = DarkTextSecondary
+                                color = VillageNovaTheme.colors.textSecondary
                             )
                             insights.errorMessage != null -> Column(
                                 verticalArrangement = Arrangement.spacedBy(8.dp)
@@ -259,14 +254,14 @@ fun SellerDashboardScreen(
                             }
                             analytics == null || analytics.totalProductsSold == 0 -> Text(
                                 text = "No completed sales history is available yet. Forecasts will appear when orders provide enough data.",
-                                color = DarkTextSecondary
+                                color = VillageNovaTheme.colors.textSecondary
                             )
                             else -> {
                                 val availableAnalytics = requireNotNull(analytics)
                                 Text(
                                     text = "${availableAnalytics.totalProductsSold} products sold · ${Formatters.formatCurrency(availableAnalytics.totalRevenue)} verified revenue",
                                     style = MaterialTheme.typography.titleSmall,
-                                    color = DarkTextPrimary
+                                    color = VillageNovaTheme.colors.textPrimary
                                 )
                                 Text(
                                     text = "Popular categories: ${
@@ -274,36 +269,36 @@ fun SellerDashboardScreen(
                                             .ifBlank { "No category sales yet" }
                                     }",
                                     style = MaterialTheme.typography.bodySmall,
-                                    color = DarkTextSecondary
+                                    color = VillageNovaTheme.colors.textSecondary
                                 )
                                 availableAnalytics.forecasts.take(5).forEach { forecast ->
                                     Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
                                         Text(
                                             text = forecast.productName,
                                             style = MaterialTheme.typography.titleSmall,
-                                            color = MintGreen
+                                            color = MaterialTheme.colorScheme.primary
                                         )
                                         Text(
                                             text = "Current stock: ${forecast.currentStock} ${forecast.unit}",
                                             style = MaterialTheme.typography.bodySmall,
-                                            color = DarkTextPrimary
+                                            color = VillageNovaTheme.colors.textPrimary
                                         )
                                         if (forecast.sufficientData) {
                                             Text(
                                                 text = "Estimated demand: ${forecast.estimated7DayDemand} ${forecast.unit} / 7 days · ${forecast.estimated30DayDemand} ${forecast.unit} / 30 days · ${forecast.trend.lowercase()}",
                                                 style = MaterialTheme.typography.bodySmall,
-                                                color = DarkTextSecondary
+                                                color = VillageNovaTheme.colors.textSecondary
                                             )
                                             Text(
                                                 text = forecast.recommendation,
                                                 style = MaterialTheme.typography.bodySmall,
-                                                color = HarvestYellow
+                                                color = VillageNovaTheme.colors.onAccentContainer
                                             )
                                         } else {
                                             Text(
                                                 text = "Not enough order history for a reliable estimate.",
                                                 style = MaterialTheme.typography.bodySmall,
-                                                color = DarkTextSecondary
+                                                color = VillageNovaTheme.colors.textSecondary
                                             )
                                         }
                                     }
@@ -311,34 +306,34 @@ fun SellerDashboardScreen(
                                 if (availableAnalytics.forecasts.isEmpty()) {
                                     Text(
                                         text = "No product inventory is available to forecast.",
-                                        color = DarkTextSecondary
+                                        color = VillageNovaTheme.colors.textSecondary
                                     )
                                 }
                                 if (insights.recommendations.isNotEmpty()) {
                                     Text(
                                         text = "AI suggestions (based on calculated metrics)",
                                         style = MaterialTheme.typography.titleSmall,
-                                        color = MintGreen
+                                        color = MaterialTheme.colorScheme.primary
                                     )
                                     insights.recommendations.forEach { recommendation ->
-                                        Text("• $recommendation", color = DarkTextPrimary)
+                                        Text("• $recommendation", color = VillageNovaTheme.colors.textPrimary)
                                     }
                                 } else if (insights.aiErrorMessage != null) {
                                     Text(
                                         text = insights.aiErrorMessage.orEmpty(),
                                         style = MaterialTheme.typography.bodySmall,
-                                        color = DarkTextSecondary
+                                        color = VillageNovaTheme.colors.textSecondary
                                     )
                                 }
                                 Text(
                                     text = availableAnalytics.forecastDisclaimer,
                                     style = MaterialTheme.typography.labelSmall,
-                                    color = DarkTextSecondary
+                                    color = VillageNovaTheme.colors.textSecondary
                                 )
                                 Text(
                                     text = availableAnalytics.seasonalPatterns,
                                     style = MaterialTheme.typography.labelSmall,
-                                    color = DarkTextSecondary
+                                    color = VillageNovaTheme.colors.textSecondary
                                 )
                             }
                         }
@@ -387,7 +382,7 @@ fun SellerDashboardScreen(
                 PrimaryButton(
                     text = "+ Add New Listing",
                     containerColor = ForestGreen,
-                    contentColor = DarkTextPrimary,
+                    contentColor = PureWhite,
                     onClick = onAddListing
                 )
             }
@@ -434,14 +429,14 @@ private fun MetricTile(
     ElevatedCard(
         modifier = modifier,
         shape = MaterialTheme.shapes.medium,
-        colors = CardDefaults.elevatedCardColors(containerColor = DarkForestSurface),
-        elevation = CardDefaults.elevatedCardElevation(defaultElevation = 2.dp)
+        colors = CardDefaults.elevatedCardColors(containerColor = MaterialTheme.colorScheme.surface),
+        elevation = CardDefaults.elevatedCardElevation(defaultElevation = 1.dp)
     ) {
         Column(modifier = Modifier.padding(14.dp)) {
             Text(
                 text = title,
                 style = MaterialTheme.typography.labelMedium,
-                color = DarkTextSecondary
+                color = VillageNovaTheme.colors.textSecondary
             )
             Spacer(modifier = Modifier.height(6.dp))
             Text(
@@ -466,30 +461,49 @@ private fun ManagementShortcutCard(
         onClick = onClick,
         modifier = modifier,
         shape = MaterialTheme.shapes.medium,
-        color = DarkForestSurfaceVariant,
-        border = BorderStroke(1.dp, DarkOutline)
+        color = if (highlightBadge) VillageNovaTheme.colors.accentContainer else MaterialTheme.colorScheme.surface,
+        border = BorderStroke(
+            1.dp,
+            if (highlightBadge) {
+                VillageNovaTheme.colors.onAccentContainer.copy(alpha = 0.35f)
+            } else {
+                VillageNovaTheme.colors.cardBorder
+            }
+        )
     ) {
         Row(
-            modifier = Modifier.padding(12.dp),
+            modifier = Modifier.padding(10.dp),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(10.dp)
+            horizontalArrangement = Arrangement.spacedBy(8.dp)
         ) {
             Icon(
                 imageVector = icon,
                 contentDescription = title,
-                tint = if (highlightBadge) HarvestYellow else MintGreen,
-                modifier = Modifier.size(22.dp)
+                tint = if (highlightBadge) {
+                    VillageNovaTheme.colors.onAccentContainer
+                } else {
+                    MaterialTheme.colorScheme.primary
+                },
+                modifier = Modifier.size(20.dp)
             )
             Column {
                 Text(
                     text = title,
                     style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.SemiBold),
-                    color = DarkTextPrimary
+                    color = VillageNovaTheme.colors.textPrimary,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
                 )
                 Text(
                     text = subtitle,
                     style = MaterialTheme.typography.bodySmall,
-                    color = if (highlightBadge) HarvestYellow else DarkTextSecondary
+                    color = if (highlightBadge) {
+                        VillageNovaTheme.colors.onAccentContainer
+                    } else {
+                        VillageNovaTheme.colors.textSecondary
+                    },
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
                 )
             }
         }
@@ -505,16 +519,16 @@ private fun SellerListingCard(
     onToggleAvailability: () -> Unit
 ) {
     val statusColor = when (product.listingStatus) {
-        ListingStatus.PUBLISHED -> MintGreen
-        ListingStatus.DRAFT -> HarvestYellow
-        ListingStatus.UNAVAILABLE -> DarkTextSecondary
+        ListingStatus.PUBLISHED -> MaterialTheme.colorScheme.primary
+        ListingStatus.DRAFT -> VillageNovaTheme.colors.onAccentContainer
+        ListingStatus.UNAVAILABLE -> VillageNovaTheme.colors.textSecondary
     }
 
     ElevatedCard(
         onClick = onClick,
         shape = MaterialTheme.shapes.large,
-        colors = CardDefaults.elevatedCardColors(containerColor = DarkForestSurface),
-        elevation = CardDefaults.elevatedCardElevation(defaultElevation = 2.dp)
+        colors = CardDefaults.elevatedCardColors(containerColor = MaterialTheme.colorScheme.surface),
+        elevation = CardDefaults.elevatedCardElevation(defaultElevation = 1.dp)
     ) {
         Column(
             modifier = Modifier
@@ -548,14 +562,14 @@ private fun SellerListingCard(
                         Text(
                             text = product.category,
                             style = MaterialTheme.typography.labelSmall,
-                            color = MintGreen,
+                            color = MaterialTheme.colorScheme.primary,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis
                         )
                         Surface(
                             shape = MaterialTheme.shapes.extraSmall,
-                            color = statusColor.copy(alpha = 0.16f),
-                            border = BorderStroke(0.5.dp, statusColor.copy(alpha = 0.6f))
+                            color = statusColor.copy(alpha = 0.12f),
+                            border = BorderStroke(0.5.dp, statusColor.copy(alpha = 0.45f))
                         ) {
                             Text(
                                 text = product.listingStatus.label,
@@ -569,7 +583,7 @@ private fun SellerListingCard(
                     Text(
                         text = product.name,
                         style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.SemiBold),
-                        color = DarkTextPrimary,
+                        color = VillageNovaTheme.colors.textPrimary,
                         maxLines = 2,
                         overflow = TextOverflow.Ellipsis
                     )
@@ -581,12 +595,12 @@ private fun SellerListingCard(
                         Text(
                             text = "${Formatters.formatCurrency(product.price)} / ${product.unit}",
                             style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
-                            color = HarvestYellow
+                            color = MaterialTheme.colorScheme.primary
                         )
                         Text(
                             text = "• Qty: ${product.stock}",
                             style = MaterialTheme.typography.bodySmall,
-                            color = DarkTextSecondary
+                            color = VillageNovaTheme.colors.textSecondary
                         )
                     }
 
@@ -597,26 +611,26 @@ private fun SellerListingCard(
                         Icon(
                             imageVector = Icons.Rounded.LocationOn,
                             contentDescription = null,
-                            tint = MintGreen,
+                            tint = MaterialTheme.colorScheme.primary,
                             modifier = Modifier.size(13.dp)
                         )
                         Text(
                             text = product.sellerLocation,
                             style = MaterialTheme.typography.bodySmall,
-                            color = DarkTextSecondary
+                            color = VillageNovaTheme.colors.textSecondary
                         )
                         if (product.barterAvailable) {
                             Spacer(modifier = Modifier.width(4.dp))
                             Icon(
                                 imageVector = Icons.Rounded.SwapHoriz,
                                 contentDescription = "Barter eligible",
-                                tint = HarvestYellow,
+                                tint = VillageNovaTheme.colors.onAccentContainer,
                                 modifier = Modifier.size(14.dp)
                             )
                             Text(
                                 text = "Barter",
                                 style = MaterialTheme.typography.labelSmall,
-                                color = HarvestYellow
+                                color = VillageNovaTheme.colors.onAccentContainer
                             )
                         }
                     }
@@ -633,10 +647,10 @@ private fun SellerListingCard(
                         checked = product.listingStatus == ListingStatus.PUBLISHED,
                         onCheckedChange = { onToggleAvailability() },
                         colors = SwitchDefaults.colors(
-                            checkedThumbColor = DarkTextPrimary,
+                            checkedThumbColor = PureWhite,
                             checkedTrackColor = ForestGreen,
-                            uncheckedThumbColor = DarkTextSecondary,
-                            uncheckedTrackColor = DarkForestSurfaceVariant
+                            uncheckedThumbColor = VillageNovaTheme.colors.textSecondary,
+                            uncheckedTrackColor = VillageNovaTheme.colors.softSurface
                         )
                     )
                     Spacer(modifier = Modifier.width(8.dp))
@@ -647,7 +661,7 @@ private fun SellerListingCard(
                             "Hidden"
                         },
                         style = MaterialTheme.typography.labelMedium,
-                        color = DarkTextSecondary
+                        color = VillageNovaTheme.colors.textSecondary
                     )
                 }
 

@@ -11,7 +11,7 @@ const { Product } = require('../models/Product');
 const { User } = require('../models/User');
 const { createNotificationService } = require('./notificationService');
 const AppError = require('../utils/AppError');
-const { isValidMobileNumber, isValidObjectId, maybeLean, maybeSelect } = require('../utils/validators');
+const { isValidMobileNumber, isValidObjectId, maybeLean, maybeSelect, toPlainDoc } = require('../utils/validators');
 
 const PIN_CODE_REGEX = /^[1-9][0-9]{5}$/;
 const FREE_DELIVERY_THRESHOLD = 500;
@@ -85,8 +85,8 @@ function validateShippingAddress(address = {}) {
 }
 
 function formatOrderResponse(orderDoc) {
-  if (!orderDoc) return null;
-  const obj = typeof orderDoc.toJSON === 'function' ? orderDoc.toJSON() : { ...orderDoc };
+  const obj = toPlainDoc(orderDoc);
+  if (!obj) return null;
   if (obj.customerId && typeof obj.customerId === 'object') {
     obj.customerId = String(obj.customerId._id || obj.customerId.id);
   } else if (obj.customerId) {

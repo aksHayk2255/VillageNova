@@ -193,7 +193,7 @@ fun SearchScreen(
                         label = { Text(text = sort.label) },
                         colors = FilterChipDefaults.filterChipColors(
                             selectedContainerColor = VillageNovaTheme.colors.accentContainer,
-                            selectedLabelColor = VillageNovaTheme.colors.accent
+                            selectedLabelColor = VillageNovaTheme.colors.onAccentContainer
                         )
                     )
                 }

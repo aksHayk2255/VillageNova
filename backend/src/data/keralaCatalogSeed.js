@@ -889,16 +889,31 @@ async function seedKeralaCatalog({
 
   const fallbackSellerId = [...sellerByDistrict.values()][0];
   let insertedProducts = 0;
+  let updatedImages = 0;
   let skippedExisting = 0;
 
   for (const item of KERALA_DEMO_PRODUCTS) {
     const sellerId = sellerByDistrict.get(item.district) || fallbackSellerId;
+    const imageUrl = `/images/products/${item.seedKey}.jpg`;
     const existing =
       (await productModel.findOne({ seedKey: item.seedKey })) ||
       (await productModel.findOne({ sellerId, name: item.name }));
 
     if (existing) {
-      skippedExisting += 1;
+      const needsImage =
+        !Array.isArray(existing.images) ||
+        existing.images.length === 0 ||
+        !existing.images.includes(imageUrl);
+      if (needsImage && typeof existing.save === 'function') {
+        existing.images = Array.isArray(existing.images) && existing.images.length > 0
+          ? existing.images
+          : [imageUrl];
+        if (!existing.seedKey) existing.seedKey = item.seedKey;
+        await existing.save();
+        updatedImages += 1;
+      } else {
+        skippedExisting += 1;
+      }
       continue;
     }
 
@@ -910,7 +925,7 @@ async function seedKeralaCatalog({
       price: item.price,
       quantity: item.quantity,
       unit: item.unit,
-      images: [],
+      images: [imageUrl],
       location: item.location,
       district: KERALA_DISTRICTS.includes(item.district) ? item.district : 'Ernakulam',
       barterAvailable: Boolean(item.barterAvailable),
@@ -932,6 +947,7 @@ async function seedKeralaCatalog({
     totalCatalogEntries: KERALA_DEMO_PRODUCTS.length,
     createdSellers,
     insertedProducts,
+    updatedImages,
     skippedExisting,
   };
 }

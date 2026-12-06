@@ -28,6 +28,7 @@ import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.FilledIconButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButtonDefaults
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -43,9 +44,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
-import com.villagenova.app.ui.theme.DarkForestBackground
-import com.villagenova.app.ui.theme.HarvestYellow
-import com.villagenova.app.ui.theme.MintGreen
+import com.villagenova.app.ui.theme.VillageNovaTheme
 import com.villagenova.app.utils.AppLanguage
 import com.villagenova.app.utils.LocalAppLanguage
 import com.villagenova.app.utils.LocalAppStrings
@@ -174,14 +173,23 @@ fun VoiceInputButton(
         },
         enabled = enabled,
         colors = IconButtonDefaults.filledIconButtonColors(
-            containerColor = if (listening) HarvestYellow else MintGreen,
-            contentColor = DarkForestBackground
+            containerColor = if (listening) {
+                VillageNovaTheme.colors.accentContainer
+            } else {
+                MaterialTheme.colorScheme.primaryContainer
+            },
+            contentColor = if (listening) {
+                VillageNovaTheme.colors.onAccentContainer
+            } else {
+                MaterialTheme.colorScheme.onPrimaryContainer
+            }
         ),
-        modifier = modifier.size(48.dp)
+        modifier = modifier.size(40.dp)
     ) {
         Icon(
             imageVector = if (listening) Icons.Rounded.Stop else Icons.Rounded.Mic,
-            contentDescription = strings.voiceSearchCdFallback()
+            contentDescription = strings.voiceSearchCdFallback(),
+            modifier = Modifier.size(20.dp)
         )
     }
 
@@ -325,10 +333,10 @@ fun SpeakerButton(
         },
         enabled = enabled && ttsEnabled && ttsReady && ttsLanguageAvailable,
         colors = IconButtonDefaults.filledIconButtonColors(
-            containerColor = MintGreen,
-            contentColor = DarkForestBackground
+            containerColor = MaterialTheme.colorScheme.primaryContainer,
+            contentColor = MaterialTheme.colorScheme.onPrimaryContainer
         ),
-        modifier = modifier.size(40.dp)
+        modifier = modifier.size(38.dp)
     ) {
         Icon(
             imageVector = if (isSpeaking) Icons.AutoMirrored.Rounded.VolumeOff else Icons.AutoMirrored.Rounded.VolumeUp,

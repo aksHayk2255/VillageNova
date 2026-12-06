@@ -9,7 +9,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
@@ -48,20 +48,20 @@ fun CategoryCard(
 
     OutlinedCard(
         onClick = onClick,
-        modifier = modifier.widthIn(min = 128.dp),
+        modifier = modifier.width(142.dp),
         shape = MaterialTheme.shapes.medium,
         border = BorderStroke(if (isSelected) 1.5.dp else 1.dp, borderColor),
         colors = CardDefaults.outlinedCardColors(containerColor = containerColor),
-        elevation = CardDefaults.outlinedCardElevation(defaultElevation = 1.dp)
+        elevation = CardDefaults.outlinedCardElevation(defaultElevation = if (isSelected) 2.dp else 0.dp)
     ) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 14.dp, vertical = 12.dp),
+                .padding(horizontal = 12.dp, vertical = 12.dp),
             verticalArrangement = Arrangement.Center
         ) {
             Surface(
-                modifier = Modifier.size(40.dp),
+                modifier = Modifier.size(36.dp),
                 shape = CircleShape,
                 color = if (isSelected) {
                     MaterialTheme.colorScheme.primary
@@ -78,17 +78,18 @@ fun CategoryCard(
                         } else {
                             MaterialTheme.colorScheme.primary
                         },
-                        modifier = Modifier.size(22.dp)
+                        modifier = Modifier.size(20.dp)
                     )
                 }
             }
 
-            Spacer(modifier = Modifier.height(10.dp))
+            Spacer(modifier = Modifier.height(8.dp))
 
             Text(
                 text = category.name,
                 style = MaterialTheme.typography.titleSmall,
                 color = VillageNovaTheme.colors.textPrimary,
+                minLines = 2,
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis
             )

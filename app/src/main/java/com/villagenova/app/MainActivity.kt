@@ -1,7 +1,9 @@
 package com.villagenova.app
 
+import android.graphics.Color
 import android.os.Bundle
 import androidx.activity.ComponentActivity
+import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.runtime.CompositionLocalProvider
@@ -24,7 +26,10 @@ import com.villagenova.app.utils.LocalizationCatalog
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
+        enableEdgeToEdge(
+            statusBarStyle = SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT),
+            navigationBarStyle = SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT)
+        )
 
         val appContainer = (application as VillageNovaApplication).appContainer
         setContent {
@@ -46,7 +51,7 @@ class MainActivity : ComponentActivity() {
                 LocalVoiceInputEnabled provides voiceInputEnabled,
                 LocalTtsEnabled provides ttsEnabled
             ) {
-                VillageNovaTheme(darkTheme = true) {
+                VillageNovaTheme(darkTheme = false) {
                     VillageNovaApp(appContainer = appContainer)
                 }
             }

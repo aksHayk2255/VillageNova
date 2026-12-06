@@ -57,14 +57,8 @@ import com.villagenova.app.ui.components.CustomTopBar
 import com.villagenova.app.ui.components.EmptyState
 import com.villagenova.app.ui.components.LoadingIndicator
 import com.villagenova.app.ui.screens.seller.SellerProductThumbnail
-import com.villagenova.app.ui.theme.DarkForestSurface
-import com.villagenova.app.ui.theme.DarkForestSurfaceVariant
-import com.villagenova.app.ui.theme.DarkOutline
-import com.villagenova.app.ui.theme.DarkTextPrimary
-import com.villagenova.app.ui.theme.DarkTextSecondary
 import com.villagenova.app.ui.theme.ForestGreen
-import com.villagenova.app.ui.theme.HarvestYellow
-import com.villagenova.app.ui.theme.MintGreen
+import com.villagenova.app.ui.theme.PureWhite
 import com.villagenova.app.ui.theme.VillageNovaTheme
 import com.villagenova.app.utils.Formatters
 import com.villagenova.app.viewmodel.OrderDetailsViewModel
@@ -107,9 +101,9 @@ fun OrderDetailsScreen(
     if (showCancelConfirm && uiState.order != null) {
         AlertDialog(
             onDismissRequest = { showCancelConfirm = false },
-            containerColor = DarkForestSurface,
-            titleContentColor = DarkTextPrimary,
-            textContentColor = DarkTextSecondary,
+            containerColor = MaterialTheme.colorScheme.surface,
+            titleContentColor = VillageNovaTheme.colors.textPrimary,
+            textContentColor = VillageNovaTheme.colors.textSecondary,
             title = { Text("Cancel Order?") },
             text = {
                 Text("Cancel order ${uiState.order?.orderNumber}? Reserved stock will be returned to the seller.")
@@ -126,7 +120,7 @@ fun OrderDetailsScreen(
             },
             dismissButton = {
                 TextButton(onClick = { showCancelConfirm = false }) {
-                    Text("Keep Order", color = MintGreen)
+                    Text("Keep Order", color = MaterialTheme.colorScheme.primary)
                 }
             }
         )
@@ -183,8 +177,8 @@ fun OrderDetailsScreen(
                     // Ordered Products
                     Surface(
                         shape = MaterialTheme.shapes.large,
-                        color = DarkForestSurface,
-                        border = BorderStroke(1.dp, DarkOutline)
+                        color = MaterialTheme.colorScheme.surface,
+                        border = BorderStroke(1.dp, VillageNovaTheme.colors.cardBorder)
                     ) {
                         Column(
                             modifier = Modifier
@@ -199,13 +193,13 @@ fun OrderDetailsScreen(
                                 Icon(
                                     imageVector = Icons.Rounded.Storefront,
                                     contentDescription = null,
-                                    tint = HarvestYellow,
+                                    tint = VillageNovaTheme.colors.onAccentContainer,
                                     modifier = Modifier.size(18.dp)
                                 )
                                 Text(
                                     text = "Seller: ${order.sellerName}",
                                     style = MaterialTheme.typography.titleMedium,
-                                    color = DarkTextPrimary
+                                    color = VillageNovaTheme.colors.textPrimary
                                 )
                             }
 
@@ -215,7 +209,7 @@ fun OrderDetailsScreen(
                                     Text(
                                         text = "Pickup location: $pickupLocation",
                                         style = MaterialTheme.typography.bodySmall,
-                                        color = DarkTextSecondary
+                                        color = VillageNovaTheme.colors.textSecondary
                                     )
                                     OpenMapButton("View Pickup Location", pickupLocation)
                                 }
@@ -238,18 +232,18 @@ fun OrderDetailsScreen(
                                         Text(
                                             text = item.productName,
                                             style = MaterialTheme.typography.titleSmall,
-                                            color = DarkTextPrimary
+                                            color = VillageNovaTheme.colors.textPrimary
                                         )
                                         Text(
                                             text = "${item.quantity} × ${Formatters.formatCurrency(item.unitPrice)}",
                                             style = MaterialTheme.typography.bodySmall,
-                                            color = DarkTextSecondary
+                                            color = VillageNovaTheme.colors.textSecondary
                                         )
                                     }
                                     Text(
                                         text = Formatters.formatCurrency(item.totalPrice),
                                         style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
-                                        color = MintGreen
+                                        color = MaterialTheme.colorScheme.primary
                                     )
                                 }
                             }
@@ -259,8 +253,8 @@ fun OrderDetailsScreen(
                     // Delivery Address & Payment Card
                     Surface(
                         shape = MaterialTheme.shapes.large,
-                        color = DarkForestSurface,
-                        border = BorderStroke(1.dp, DarkOutline)
+                        color = MaterialTheme.colorScheme.surface,
+                        border = BorderStroke(1.dp, VillageNovaTheme.colors.cardBorder)
                     ) {
                         Column(
                             modifier = Modifier
@@ -275,13 +269,13 @@ fun OrderDetailsScreen(
                                 Icon(
                                     imageVector = Icons.Rounded.LocationOn,
                                     contentDescription = null,
-                                    tint = MintGreen,
+                                    tint = MaterialTheme.colorScheme.primary,
                                     modifier = Modifier.size(18.dp)
                                 )
                                 Text(
                                     text = "Delivery Address",
                                     style = MaterialTheme.typography.titleMedium,
-                                    color = DarkTextPrimary
+                                    color = VillageNovaTheme.colors.textPrimary
                                 )
                             }
                             Text(
@@ -289,7 +283,7 @@ fun OrderDetailsScreen(
                                     "${order.shippingAddress.houseName}, ${order.shippingAddress.village}, " +
                                     "${order.shippingAddress.district} - ${order.shippingAddress.pinCode}",
                                 style = MaterialTheme.typography.bodySmall,
-                                color = DarkTextSecondary
+                                color = VillageNovaTheme.colors.textSecondary
                             )
                             val latitude = order.shippingAddress.latitude
                             val longitude = order.shippingAddress.longitude
@@ -300,7 +294,7 @@ fun OrderDetailsScreen(
                                 )
                             }
 
-                            HorizontalDivider(color = DarkOutline)
+                            HorizontalDivider(color = VillageNovaTheme.colors.cardBorder)
 
                             Row(
                                 verticalAlignment = Alignment.CenterVertically,
@@ -309,17 +303,17 @@ fun OrderDetailsScreen(
                                 Icon(
                                     imageVector = Icons.Rounded.Payment,
                                     contentDescription = null,
-                                    tint = HarvestYellow,
+                                    tint = VillageNovaTheme.colors.onAccentContainer,
                                     modifier = Modifier.size(18.dp)
                                 )
                                 Text(
                                     text = "${order.paymentMethod.label} • ${order.paymentStatus.label}",
                                     style = MaterialTheme.typography.bodyMedium,
-                                    color = DarkTextPrimary
+                                    color = VillageNovaTheme.colors.textPrimary
                                 )
                             }
 
-                            HorizontalDivider(color = DarkOutline)
+                            HorizontalDivider(color = VillageNovaTheme.colors.cardBorder)
 
                             OrderTotalLine("Subtotal", Formatters.formatCurrency(order.subtotal))
                             OrderTotalLine(
@@ -393,8 +387,8 @@ private fun OrderTrackingTimelineCard(order: Order) {
 
     Surface(
         shape = MaterialTheme.shapes.large,
-        color = DarkForestSurface,
-        border = BorderStroke(1.dp, DarkOutline)
+        color = MaterialTheme.colorScheme.surface,
+        border = BorderStroke(1.dp, VillageNovaTheme.colors.cardBorder)
     ) {
         Column(
             modifier = Modifier
@@ -405,7 +399,7 @@ private fun OrderTrackingTimelineCard(order: Order) {
             Text(
                 text = "Order Timeline",
                 style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-                color = DarkTextPrimary
+                color = VillageNovaTheme.colors.textPrimary
             )
 
             if (isTerminatedNegative) {
@@ -438,15 +432,18 @@ private fun OrderTrackingTimelineCard(order: Order) {
                             Surface(
                                 modifier = Modifier.size(24.dp),
                                 shape = CircleShape,
-                                color = if (completed) ForestGreen else DarkForestSurfaceVariant,
-                                border = BorderStroke(1.dp, if (completed) MintGreen else DarkOutline)
+                                color = if (completed) ForestGreen else VillageNovaTheme.colors.softSurface,
+                                border = BorderStroke(
+                                    1.dp,
+                                    if (completed) ForestGreen else VillageNovaTheme.colors.cardBorder
+                                )
                             ) {
                                 Box(contentAlignment = Alignment.Center) {
                                     if (completed) {
                                         Icon(
                                             imageVector = Icons.Rounded.Check,
                                             contentDescription = null,
-                                            tint = MintGreen,
+                                            tint = PureWhite,
                                             modifier = Modifier.size(14.dp)
                                         )
                                     }
@@ -457,7 +454,9 @@ private fun OrderTrackingTimelineCard(order: Order) {
                                     modifier = Modifier
                                         .width(2.dp)
                                         .height(22.dp)
-                                        .background(if (currentIndex > idx) MintGreen else DarkOutline)
+                                        .background(
+                                            if (currentIndex > idx) ForestGreen else VillageNovaTheme.colors.cardBorder
+                                        )
                                 )
                             }
                         }
@@ -468,13 +467,17 @@ private fun OrderTrackingTimelineCard(order: Order) {
                                 style = MaterialTheme.typography.titleSmall.copy(
                                     fontWeight = if (completed) FontWeight.SemiBold else FontWeight.Normal
                                 ),
-                                color = if (completed) DarkTextPrimary else DarkTextSecondary
+                                color = if (completed) {
+                                    VillageNovaTheme.colors.textPrimary
+                                } else {
+                                    VillageNovaTheme.colors.textSecondary
+                                }
                             )
                             if (timeLabel != null) {
                                 Text(
                                     text = timeLabel,
                                     style = MaterialTheme.typography.bodySmall,
-                                    color = MintGreen
+                                    color = MaterialTheme.colorScheme.primary
                                 )
                             }
                         }
@@ -498,7 +501,7 @@ private fun OrderTotalLine(
         Text(
             text = label,
             style = if (highlight) MaterialTheme.typography.titleMedium else MaterialTheme.typography.bodySmall,
-            color = if (highlight) DarkTextPrimary else DarkTextSecondary
+            color = if (highlight) VillageNovaTheme.colors.textPrimary else VillageNovaTheme.colors.textSecondary
         )
         Text(
             text = value,
@@ -507,7 +510,11 @@ private fun OrderTotalLine(
             } else {
                 MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.SemiBold)
             },
-            color = if (highlight) HarvestYellow else DarkTextPrimary
+            color = if (highlight) {
+                VillageNovaTheme.colors.onAccentContainer
+            } else {
+                VillageNovaTheme.colors.textPrimary
+            }
         )
     }
 }

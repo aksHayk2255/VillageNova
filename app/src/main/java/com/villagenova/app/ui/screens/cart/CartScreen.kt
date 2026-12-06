@@ -48,13 +48,8 @@ import com.villagenova.app.ui.components.CustomTopBar
 import com.villagenova.app.ui.components.EmptyState
 import com.villagenova.app.ui.components.PrimaryButton
 import com.villagenova.app.ui.components.ProductArtwork
-import com.villagenova.app.ui.theme.DarkForestSurface
-import com.villagenova.app.ui.theme.DarkOutline
-import com.villagenova.app.ui.theme.DarkTextPrimary
-import com.villagenova.app.ui.theme.DarkTextSecondary
 import com.villagenova.app.ui.theme.ForestGreen
-import com.villagenova.app.ui.theme.HarvestYellow
-import com.villagenova.app.ui.theme.MintGreen
+import com.villagenova.app.ui.theme.PureWhite
 import com.villagenova.app.ui.theme.VillageNovaTheme
 import com.villagenova.app.utils.Formatters
 import com.villagenova.app.viewmodel.CartViewModel
@@ -143,9 +138,9 @@ fun CartScreen(
                 }
 
                 Surface(
-                    color = DarkForestSurface,
-                    border = BorderStroke(1.dp, DarkOutline),
-                    shadowElevation = 6.dp,
+                    color = MaterialTheme.colorScheme.surface,
+                    border = BorderStroke(1.dp, VillageNovaTheme.colors.cardBorder),
+                    shadowElevation = 4.dp,
                     shape = MaterialTheme.shapes.large
                 ) {
                     Column(
@@ -170,7 +165,7 @@ fun CartScreen(
                                 Formatters.formatCurrency(uiState.deliveryFee)
                             }
                         )
-                        HorizontalDivider(color = DarkOutline)
+                        HorizontalDivider(color = VillageNovaTheme.colors.cardBorder)
                         SummaryRow(
                             label = "Estimated Total",
                             value = Formatters.formatCurrency(uiState.total),
@@ -181,7 +176,7 @@ fun CartScreen(
                             text = "Proceed to Checkout",
                             enabled = !uiState.hasUnavailableItems,
                             containerColor = ForestGreen,
-                            contentColor = DarkTextPrimary,
+                            contentColor = PureWhite,
                             onClick = onProceedToCheckout
                         )
                     }
@@ -202,8 +197,8 @@ private fun CartItemRow(
 
     ElevatedCard(
         shape = MaterialTheme.shapes.large,
-        colors = CardDefaults.elevatedCardColors(containerColor = DarkForestSurface),
-        elevation = CardDefaults.elevatedCardElevation(defaultElevation = 2.dp)
+        colors = CardDefaults.elevatedCardColors(containerColor = MaterialTheme.colorScheme.surface),
+        elevation = CardDefaults.elevatedCardElevation(defaultElevation = 1.dp)
     ) {
         Row(
             modifier = Modifier
@@ -227,21 +222,21 @@ private fun CartItemRow(
                 Text(
                     text = item.product.name,
                     style = MaterialTheme.typography.titleMedium,
-                    color = DarkTextPrimary,
+                    color = VillageNovaTheme.colors.textPrimary,
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis
                 )
                 Text(
                     text = "Sold by ${item.product.sellerName}",
                     style = MaterialTheme.typography.bodySmall,
-                    color = DarkTextSecondary,
+                    color = VillageNovaTheme.colors.textSecondary,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
                 )
                 Text(
                     text = "${Formatters.formatCurrency(item.product.price)} / ${item.product.unit}",
                     style = MaterialTheme.typography.labelMedium,
-                    color = MintGreen
+                    color = MaterialTheme.colorScheme.primary
                 )
                 if (isExceedingStock) {
                     Text(
@@ -260,7 +255,7 @@ private fun CartItemRow(
                 Text(
                     text = Formatters.formatCurrency(item.subtotal),
                     style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
-                    color = HarvestYellow
+                    color = VillageNovaTheme.colors.textPrimary
                 )
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     IconButton(onClick = onDecrement, modifier = Modifier.size(32.dp)) {
@@ -273,7 +268,7 @@ private fun CartItemRow(
                     Text(
                         text = item.quantity.toString(),
                         style = MaterialTheme.typography.titleSmall,
-                        color = DarkTextPrimary,
+                        color = VillageNovaTheme.colors.textPrimary,
                         modifier = Modifier.padding(horizontal = 4.dp)
                     )
                     IconButton(onClick = onIncrement, modifier = Modifier.size(32.dp)) {
@@ -315,7 +310,7 @@ private fun SummaryRow(
             } else {
                 MaterialTheme.typography.bodyMedium
             },
-            color = if (emphasize) DarkTextPrimary else DarkTextSecondary
+            color = if (emphasize) VillageNovaTheme.colors.textPrimary else VillageNovaTheme.colors.textSecondary
         )
         Text(
             text = value,
@@ -324,7 +319,7 @@ private fun SummaryRow(
             } else {
                 MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.SemiBold)
             },
-            color = if (emphasize) MintGreen else DarkTextPrimary
+            color = if (emphasize) MaterialTheme.colorScheme.primary else VillageNovaTheme.colors.textPrimary
         )
     }
 }

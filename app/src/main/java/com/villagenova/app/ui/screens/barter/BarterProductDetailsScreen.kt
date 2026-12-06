@@ -36,14 +36,8 @@ import com.villagenova.app.ui.components.EmptyState
 import com.villagenova.app.ui.components.LoadingIndicator
 import com.villagenova.app.ui.components.PrimaryButton
 import com.villagenova.app.ui.components.ProductArtwork
-import com.villagenova.app.ui.theme.DarkForestSurface
-import com.villagenova.app.ui.theme.DarkForestSurfaceVariant
-import com.villagenova.app.ui.theme.DarkOutline
-import com.villagenova.app.ui.theme.DarkTextPrimary
-import com.villagenova.app.ui.theme.DarkTextSecondary
 import com.villagenova.app.ui.theme.ForestGreen
-import com.villagenova.app.ui.theme.HarvestYellow
-import com.villagenova.app.ui.theme.MintGreen
+import com.villagenova.app.ui.theme.PureWhite
 import com.villagenova.app.ui.theme.VillageNovaTheme
 import com.villagenova.app.utils.Formatters
 import com.villagenova.app.viewmodel.BarterProductDetailsViewModel
@@ -116,13 +110,13 @@ fun BarterProductDetailsScreen(
                     Text(
                         text = product.category.uppercase(),
                         style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
-                        color = MintGreen
+                        color = MaterialTheme.colorScheme.primary
                     )
 
                     Text(
                         text = product.name,
                         style = MaterialTheme.typography.headlineSmall.copy(fontWeight = FontWeight.Bold),
-                        color = DarkTextPrimary
+                        color = VillageNovaTheme.colors.textPrimary
                     )
 
                     Row(
@@ -133,26 +127,26 @@ fun BarterProductDetailsScreen(
                         Text(
                             text = "Reference Value: ${Formatters.formatCurrency(product.price)} / ${product.unit}",
                             style = MaterialTheme.typography.titleMedium,
-                            color = HarvestYellow
+                            color = VillageNovaTheme.colors.onAccentContainer
                         )
                         Text(
                             text = "${product.stock} ${product.unit} available",
                             style = MaterialTheme.typography.labelLarge,
-                            color = MintGreen
+                            color = MaterialTheme.colorScheme.primary
                         )
                     }
 
                     Text(
                         text = product.description,
                         style = MaterialTheme.typography.bodyMedium,
-                        color = DarkTextSecondary
+                        color = VillageNovaTheme.colors.textSecondary
                     )
 
                     // Owner Details Card
                     Surface(
                         shape = MaterialTheme.shapes.large,
-                        color = DarkForestSurface,
-                        border = BorderStroke(1.dp, DarkOutline)
+                        color = MaterialTheme.colorScheme.surface,
+                        border = BorderStroke(1.dp, VillageNovaTheme.colors.cardBorder)
                     ) {
                         Row(
                             modifier = Modifier
@@ -164,14 +158,14 @@ fun BarterProductDetailsScreen(
                             Icon(
                                 imageVector = Icons.Rounded.Storefront,
                                 contentDescription = null,
-                                tint = HarvestYellow,
+                                tint = MaterialTheme.colorScheme.primary,
                                 modifier = Modifier.size(26.dp)
                             )
                             Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                                 Text(
                                     text = product.sellerName,
                                     style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.SemiBold),
-                                    color = DarkTextPrimary
+                                    color = VillageNovaTheme.colors.textPrimary
                                 )
                                 Row(
                                     verticalAlignment = Alignment.CenterVertically,
@@ -180,13 +174,13 @@ fun BarterProductDetailsScreen(
                                     Icon(
                                         imageVector = Icons.Rounded.LocationOn,
                                         contentDescription = null,
-                                        tint = MintGreen,
+                                        tint = MaterialTheme.colorScheme.primary,
                                         modifier = Modifier.size(14.dp)
                                     )
                                     Text(
                                         text = product.sellerLocation,
                                         style = MaterialTheme.typography.bodySmall,
-                                        color = DarkTextSecondary
+                                        color = VillageNovaTheme.colors.textSecondary
                                     )
                                 }
                             }
@@ -196,8 +190,8 @@ fun BarterProductDetailsScreen(
                     // Exchange Preferences Card
                     Surface(
                         shape = MaterialTheme.shapes.large,
-                        color = DarkForestSurfaceVariant,
-                        border = BorderStroke(1.dp, HarvestYellow.copy(alpha = 0.55f))
+                        color = VillageNovaTheme.colors.accentContainer.copy(alpha = 0.65f),
+                        border = BorderStroke(1.dp, VillageNovaTheme.colors.accent.copy(alpha = 0.5f))
                     ) {
                         Column(
                             modifier = Modifier
@@ -208,27 +202,27 @@ fun BarterProductDetailsScreen(
                             Text(
                                 text = "Seller Exchange Preferences",
                                 style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-                                color = HarvestYellow
+                                color = VillageNovaTheme.colors.onAccentContainer
                             )
                             if (product.barterPreferredCategories.isNotEmpty()) {
                                 Text(
                                     text = "Preferred categories: ${product.barterPreferredCategories.joinToString(", ")}",
                                     style = MaterialTheme.typography.bodySmall,
-                                    color = DarkTextPrimary
+                                    color = VillageNovaTheme.colors.textPrimary
                                 )
                             }
                             if (!product.barterPreferredItems.isNullOrBlank()) {
                                 Text(
                                     text = "Interested in receiving: ${product.barterPreferredItems}",
                                     style = MaterialTheme.typography.bodySmall,
-                                    color = DarkTextPrimary
+                                    color = VillageNovaTheme.colors.textPrimary
                                 )
                             }
                             if (!product.barterPreference.isNullOrBlank()) {
                                 Text(
                                     text = "Notes: ${product.barterPreference}",
                                     style = MaterialTheme.typography.bodySmall,
-                                    color = DarkTextSecondary
+                                    color = VillageNovaTheme.colors.textSecondary
                                 )
                             }
                             Text(
@@ -238,7 +232,7 @@ fun BarterProductDetailsScreen(
                                     "Partial cash adjustment: Goods-only swap preferred"
                                 },
                                 style = MaterialTheme.typography.labelMedium,
-                                color = if (product.barterPartialCashAllowed) MintGreen else DarkTextSecondary
+                                color = if (product.barterPartialCashAllowed) MaterialTheme.colorScheme.primary else VillageNovaTheme.colors.textSecondary
                             )
                         }
                     }
@@ -248,7 +242,7 @@ fun BarterProductDetailsScreen(
                         leadingIcon = Icons.Rounded.SwapHoriz,
                         enabled = product.barterAvailable && product.inStock,
                         containerColor = ForestGreen,
-                        contentColor = DarkTextPrimary,
+                        contentColor = PureWhite,
                         onClick = { onRequestExchange(product.id) }
                     )
 

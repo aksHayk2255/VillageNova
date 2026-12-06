@@ -20,6 +20,7 @@ import com.villagenova.app.data.model.CategoryIconKey
 import com.villagenova.app.data.model.Product
 import com.villagenova.app.data.model.SellerCatalogOptions
 import com.villagenova.app.ui.components.ProductArtwork
+import com.villagenova.app.utils.resolveProductImageUrl
 
 /**
  * Renders either a remote Cloudinary URL via Coil, a local picked image file,
@@ -32,8 +33,7 @@ fun SellerProductThumbnail(
     category: String,
     modifier: Modifier = Modifier
 ) {
-    val isRemoteUrl = imagePath?.startsWith("http://") == true ||
-        imagePath?.startsWith("https://") == true
+    val resolvedRemoteUrl = remember(imagePath) { resolveProductImageUrl(imagePath) }
 
     val iconKey = remember(imagePath, category) {
         if (imagePath?.startsWith("sample://") == true) {
@@ -59,9 +59,9 @@ fun SellerProductThumbnail(
         )
     }
 
-    if (isRemoteUrl) {
+    if (resolvedRemoteUrl != null) {
         SubcomposeAsyncImage(
-            model = imagePath,
+            model = resolvedRemoteUrl,
             contentDescription = productName,
             contentScale = ContentScale.Crop,
             modifier = modifier,
@@ -84,7 +84,10 @@ fun SellerProductThumbnail(
     }
 
     val bitmap by produceState<ImageBitmap?>(initialValue = null, imagePath) {
-        value = if (!imagePath.isNullOrBlank() && !imagePath.startsWith("sample://")) {
+        value = if (!imagePath.isNullOrBlank() &&
+            !imagePath.startsWith("sample://") &&
+            !imagePath.startsWith("/images/")
+        ) {
             withContext(Dispatchers.IO) {
                 runCatching {
                     val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }

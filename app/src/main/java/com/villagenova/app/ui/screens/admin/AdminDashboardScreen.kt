@@ -61,15 +61,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.villagenova.app.data.model.AdminSection
-import com.villagenova.app.ui.theme.DarkForestBackground
-import com.villagenova.app.ui.theme.DarkForestSurface
-import com.villagenova.app.ui.theme.DarkForestSurfaceVariant
-import com.villagenova.app.ui.theme.DarkOutline
-import com.villagenova.app.ui.theme.DarkTextPrimary
-import com.villagenova.app.ui.theme.DarkTextSecondary
 import com.villagenova.app.ui.theme.ForestGreen
-import com.villagenova.app.ui.theme.HarvestYellow
-import com.villagenova.app.ui.theme.MintGreen
+import com.villagenova.app.ui.theme.PureWhite
+import com.villagenova.app.ui.theme.VillageNovaTheme
 import com.villagenova.app.viewmodel.AdminDashboardViewModel
 import kotlinx.coroutines.launch
 
@@ -129,8 +123,8 @@ fun AdminDashboardScreen(
                     modifier = Modifier
                         .width(250.dp)
                         .fillMaxHeight(),
-                    color = DarkForestSurface,
-                    border = BorderStroke(1.dp, DarkOutline)
+                    color = MaterialTheme.colorScheme.surface,
+                    border = BorderStroke(1.dp, VillageNovaTheme.colors.cardBorder)
                 ) {
                     drawerContent(false)
                 }
@@ -148,8 +142,8 @@ fun AdminDashboardScreen(
                 drawerState = drawerState,
                 drawerContent = {
                     ModalDrawerSheet(
-                        drawerContainerColor = DarkForestSurface,
-                        drawerContentColor = DarkTextPrimary
+                        drawerContainerColor = MaterialTheme.colorScheme.surface,
+                        drawerContentColor = VillageNovaTheme.colors.textPrimary
                     ) {
                         drawerContent(true)
                     }
@@ -186,17 +180,17 @@ private fun AdminSidebarContent(
         Text(
             text = "VillageNova Admin",
             style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
-            color = MintGreen,
+            color = MaterialTheme.colorScheme.primary,
             modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp)
         )
         Text(
             text = "Signed in: $adminName",
             style = MaterialTheme.typography.bodySmall,
-            color = DarkTextSecondary,
+            color = VillageNovaTheme.colors.textSecondary,
             modifier = Modifier.padding(horizontal = 12.dp)
         )
         Spacer(modifier = Modifier.height(6.dp))
-        HorizontalDivider(color = DarkOutline)
+        HorizontalDivider(color = VillageNovaTheme.colors.cardBorder)
         Spacer(modifier = Modifier.height(4.dp))
 
         AdminSection.entries.forEach { section ->
@@ -207,7 +201,10 @@ private fun AdminSidebarContent(
                     if (section == AdminSection.NOTIFICATIONS && unreadNotifications > 0) {
                         BadgedBox(
                             badge = {
-                                Badge(containerColor = HarvestYellow, contentColor = DarkForestBackground) {
+                                Badge(
+                                    containerColor = VillageNovaTheme.colors.accentContainer,
+                                    contentColor = VillageNovaTheme.colors.onAccentContainer
+                                ) {
                                     Text(unreadNotifications.toString())
                                 }
                             }
@@ -221,17 +218,17 @@ private fun AdminSidebarContent(
                 label = { Text(section.label) },
                 colors = NavigationDrawerItemDefaults.colors(
                     selectedContainerColor = ForestGreen,
-                    selectedIconColor = MintGreen,
-                    selectedTextColor = DarkTextPrimary,
-                    unselectedContainerColor = DarkForestSurface,
-                    unselectedIconColor = DarkTextSecondary,
-                    unselectedTextColor = DarkTextSecondary
+                    selectedIconColor = PureWhite,
+                    selectedTextColor = PureWhite,
+                    unselectedContainerColor = MaterialTheme.colorScheme.surface,
+                    unselectedIconColor = VillageNovaTheme.colors.textSecondary,
+                    unselectedTextColor = VillageNovaTheme.colors.textPrimary
                 )
             )
         }
 
         Spacer(modifier = Modifier.weight(1f))
-        HorizontalDivider(color = DarkOutline)
+        HorizontalDivider(color = VillageNovaTheme.colors.cardBorder)
         NavigationDrawerItem(
             selected = false,
             onClick = onSignOut,
@@ -244,7 +241,7 @@ private fun AdminSidebarContent(
             },
             label = { Text("Sign Out", color = MaterialTheme.colorScheme.error) },
             colors = NavigationDrawerItemDefaults.colors(
-                unselectedContainerColor = DarkForestSurfaceVariant
+                unselectedContainerColor = VillageNovaTheme.colors.softSurface
             )
         )
     }
@@ -262,19 +259,23 @@ private fun AdminScaffoldContent(
 ) {
     Scaffold(
         modifier = Modifier.fillMaxSize(),
-        containerColor = DarkForestBackground,
+        containerColor = MaterialTheme.colorScheme.background,
         snackbarHost = { SnackbarHost(snackbarHostState) },
         topBar = {
             Column {
                 TopAppBar(
                     colors = TopAppBarDefaults.topAppBarColors(
-                        containerColor = DarkForestBackground,
-                        titleContentColor = DarkTextPrimary
+                        containerColor = MaterialTheme.colorScheme.surface,
+                        titleContentColor = VillageNovaTheme.colors.textPrimary
                     ),
                     navigationIcon = {
                         if (showMenuButton) {
                             IconButton(onClick = onOpenMenu) {
-                                Icon(Icons.Rounded.Menu, contentDescription = "Open menu", tint = MintGreen)
+                                Icon(
+                                    Icons.Rounded.Menu,
+                                    contentDescription = "Open menu",
+                                    tint = MaterialTheme.colorScheme.primary
+                                )
                             }
                         }
                     },
@@ -287,7 +288,7 @@ private fun AdminScaffoldContent(
                             Text(
                                 text = "Kerala Marketplace Administration",
                                 style = MaterialTheme.typography.bodySmall,
-                                color = DarkTextSecondary
+                                color = VillageNovaTheme.colors.textSecondary
                             )
                         }
                     },
@@ -296,26 +297,45 @@ private fun AdminScaffoldContent(
                             if (state.unreadNotificationsCount > 0) {
                                 BadgedBox(
                                     badge = {
-                                        Badge(containerColor = HarvestYellow, contentColor = DarkForestBackground) {
+                                        Badge(
+                                            containerColor = VillageNovaTheme.colors.accentContainer,
+                                            contentColor = VillageNovaTheme.colors.onAccentContainer
+                                        ) {
                                             Text(state.unreadNotificationsCount.toString())
                                         }
                                     }
                                 ) {
-                                    Icon(Icons.Rounded.Notifications, contentDescription = "Notifications", tint = MintGreen)
+                                    Icon(
+                                        Icons.Rounded.Notifications,
+                                        contentDescription = "Notifications",
+                                        tint = MaterialTheme.colorScheme.primary
+                                    )
                                 }
                             } else {
-                                Icon(Icons.Rounded.Notifications, contentDescription = "Notifications", tint = MintGreen)
+                                Icon(
+                                    Icons.Rounded.Notifications,
+                                    contentDescription = "Notifications",
+                                    tint = MaterialTheme.colorScheme.primary
+                                )
                             }
                         }
                         IconButton(onClick = { viewModel.selectSection(state.activeSection) }) {
-                            Icon(Icons.Rounded.Refresh, contentDescription = "Refresh", tint = MintGreen)
+                            Icon(
+                                Icons.Rounded.Refresh,
+                                contentDescription = "Refresh",
+                                tint = MaterialTheme.colorScheme.primary
+                            )
                         }
                         IconButton(onClick = onSignOut) {
-                            Icon(Icons.AutoMirrored.Rounded.Logout, contentDescription = "Logout", tint = HarvestYellow)
+                            Icon(
+                                Icons.AutoMirrored.Rounded.Logout,
+                                contentDescription = "Logout",
+                                tint = MaterialTheme.colorScheme.error
+                            )
                         }
                     }
                 )
-                HorizontalDivider(color = DarkOutline)
+                HorizontalDivider(color = VillageNovaTheme.colors.cardBorder)
             }
         }
     ) { innerPadding ->

@@ -11,7 +11,7 @@ const {
 const { maybeLean, maybeSelect } = require('../utils/validators');
 
 const AI_PRODUCT_SELECT =
-  'sellerId name description category price quantity unit images location barterAvailable barterPreferences rating reviewCount listingStatus moderationStatus isBarterOnly';
+  'sellerId name description category price quantity unit images location district barterAvailable barterPreferences barterPreferredCategories barterPreferredItems barterPartialCashAllowed rating reviewCount listingStatus moderationStatus isBarterOnly';
 
 const TRANSLATION_DISCLAIMER =
   'AI-generated translation. Seller-provided original listing description remains unchanged.';
@@ -153,11 +153,13 @@ function formatCatalogProduct(doc) {
   const id = String(obj.id || obj._id || '');
   let sellerName = obj.sellerName || 'Village Producer';
   let sellerLocation = obj.sellerLocation || obj.location || '';
+  let sellerDistrict = obj.sellerDistrict || obj.district || sellerLocation;
   let sellerId = obj.sellerId ? String(obj.sellerId) : '';
 
   if (obj.sellerId && typeof obj.sellerId === 'object') {
     sellerName = obj.sellerId.fullName || sellerName;
     sellerLocation = obj.sellerId.village || sellerLocation;
+    sellerDistrict = obj.district || obj.sellerId.district || sellerLocation;
     sellerId = String(obj.sellerId._id || obj.sellerId.id || '');
   }
 
@@ -166,6 +168,7 @@ function formatCatalogProduct(doc) {
     sellerId,
     sellerName,
     sellerLocation,
+    sellerDistrict,
     name: obj.name || '',
     description: obj.description || '',
     category: obj.category || 'Other',
@@ -174,8 +177,15 @@ function formatCatalogProduct(doc) {
     unit: obj.unit || 'Piece',
     images: Array.isArray(obj.images) ? obj.images : [],
     location: obj.location || sellerLocation,
+    district: obj.district || sellerDistrict,
     barterAvailable: Boolean(obj.barterAvailable),
     barterPreferences: obj.barterPreferences || '',
+    barterPreferredCategories: Array.isArray(obj.barterPreferredCategories)
+      ? obj.barterPreferredCategories
+      : [],
+    barterPreferredItems: obj.barterPreferredItems || '',
+    barterPartialCashAllowed:
+      obj.barterPartialCashAllowed !== undefined ? Boolean(obj.barterPartialCashAllowed) : true,
     rating: Number(obj.rating || 4.8),
     reviewCount: Number(obj.reviewCount || 0),
     listingStatus: obj.listingStatus || 'PUBLISHED',
@@ -240,7 +250,7 @@ function createAiService({
 
     const docs = await maybeLean(
       maybeSelect(productModel.find(findFilter), AI_PRODUCT_SELECT)
-        .populate('sellerId', 'fullName village')
+        .populate('sellerId', 'fullName village district')
         .sort({ reviewCount: -1, rating: -1 })
         .limit(80)
     );
@@ -585,7 +595,7 @@ function createAiService({
 
       const docs = await maybeLean(
         maybeSelect(productModel.find(recFilter), AI_PRODUCT_SELECT)
-          .populate('sellerId', 'fullName village')
+          .populate('sellerId', 'fullName village district')
           .sort({ reviewCount: -1, rating: -1 })
           .limit(100)
       );

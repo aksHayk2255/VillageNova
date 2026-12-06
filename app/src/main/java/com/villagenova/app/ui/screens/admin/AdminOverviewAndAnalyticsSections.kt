@@ -38,14 +38,9 @@ import com.villagenova.app.data.model.AdminDateRange
 import com.villagenova.app.ui.components.EmptyState
 import com.villagenova.app.ui.components.LoadingIndicator
 import com.villagenova.app.ui.components.SectionHeader
-import com.villagenova.app.ui.theme.DarkForestSurface
-import com.villagenova.app.ui.theme.DarkForestSurfaceVariant
-import com.villagenova.app.ui.theme.DarkOutline
-import com.villagenova.app.ui.theme.DarkTextPrimary
-import com.villagenova.app.ui.theme.DarkTextSecondary
 import com.villagenova.app.ui.theme.ForestGreen
-import com.villagenova.app.ui.theme.HarvestYellow
-import com.villagenova.app.ui.theme.MintGreen
+import com.villagenova.app.ui.theme.PureWhite
+import com.villagenova.app.ui.theme.VillageNovaTheme
 import com.villagenova.app.utils.Formatters
 import com.villagenova.app.viewmodel.AdminDashboardUiState
 import com.villagenova.app.viewmodel.AdminDashboardViewModel
@@ -87,12 +82,12 @@ fun AdminOverviewSection(
             SectionHeader(title = "User Statistics", subtitle = "Registered community accounts")
             StatGrid(
                 items = listOf(
-                    StatItem("Total Users", ov.totalUsers.toString(), MintGreen),
-                    StatItem("Customers", ov.totalCustomers.toString(), DarkTextPrimary),
-                    StatItem("Sellers", ov.totalSellers.toString(), HarvestYellow),
-                    StatItem("Active", ov.activeUsers.toString(), MintGreen),
+                    StatItem("Total Users", ov.totalUsers.toString(), MaterialTheme.colorScheme.primary),
+                    StatItem("Customers", ov.totalCustomers.toString(), VillageNovaTheme.colors.textPrimary),
+                    StatItem("Sellers", ov.totalSellers.toString(), VillageNovaTheme.colors.onAccentContainer),
+                    StatItem("Active", ov.activeUsers.toString(), MaterialTheme.colorScheme.primary),
                     StatItem("Suspended", ov.suspendedUsers.toString(), MaterialTheme.colorScheme.error),
-                    StatItem("Recent Reg.", ov.recentlyRegisteredUsers.toString(), HarvestYellow)
+                    StatItem("Recent Reg.", ov.recentlyRegisteredUsers.toString(), VillageNovaTheme.colors.onAccentContainer)
                 )
             )
         }
@@ -101,11 +96,11 @@ fun AdminOverviewSection(
             SectionHeader(title = "Product Statistics", subtitle = "Catalog & moderation status")
             StatGrid(
                 items = listOf(
-                    StatItem("Total Listed", ov.totalProducts.toString(), MintGreen),
-                    StatItem("Active", ov.activeProducts.toString(), MintGreen),
-                    StatItem("Pending", ov.pendingProducts.toString(), HarvestYellow),
+                    StatItem("Total Listed", ov.totalProducts.toString(), MaterialTheme.colorScheme.primary),
+                    StatItem("Active", ov.activeProducts.toString(), MaterialTheme.colorScheme.primary),
+                    StatItem("Pending", ov.pendingProducts.toString(), VillageNovaTheme.colors.onAccentContainer),
                     StatItem("Rejected", ov.rejectedProducts.toString(), MaterialTheme.colorScheme.error),
-                    StatItem("Out of Stock", ov.outOfStockProducts.toString(), HarvestYellow),
+                    StatItem("Out of Stock", ov.outOfStockProducts.toString(), VillageNovaTheme.colors.onAccentContainer),
                     StatItem("Reported", ov.reportedProducts.toString(), MaterialTheme.colorScheme.error)
                 )
             )
@@ -118,11 +113,11 @@ fun AdminOverviewSection(
             )
             StatGrid(
                 items = listOf(
-                    StatItem("Total Orders", ov.totalOrders.toString(), MintGreen),
-                    StatItem("Pending", ov.pendingOrders.toString(), HarvestYellow),
-                    StatItem("Processing", ov.processingOrders.toString(), MintGreen),
-                    StatItem("Shipped", ov.shippedOrders.toString(), MintGreen),
-                    StatItem("Delivered", ov.deliveredOrders.toString(), MintGreen),
+                    StatItem("Total Orders", ov.totalOrders.toString(), MaterialTheme.colorScheme.primary),
+                    StatItem("Pending", ov.pendingOrders.toString(), VillageNovaTheme.colors.onAccentContainer),
+                    StatItem("Processing", ov.processingOrders.toString(), MaterialTheme.colorScheme.primary),
+                    StatItem("Shipped", ov.shippedOrders.toString(), MaterialTheme.colorScheme.primary),
+                    StatItem("Delivered", ov.deliveredOrders.toString(), MaterialTheme.colorScheme.primary),
                     StatItem("Cancelled", ov.cancelledOrders.toString(), MaterialTheme.colorScheme.error)
                 )
             )
@@ -132,11 +127,11 @@ fun AdminOverviewSection(
             SectionHeader(title = "Barter Statistics", subtitle = "Community exchange overview")
             StatGrid(
                 items = listOf(
-                    StatItem("Total Requests", ov.totalBarterRequests.toString(), MintGreen),
-                    StatItem("Pending", ov.pendingBarterRequests.toString(), HarvestYellow),
-                    StatItem("Accepted", ov.acceptedBarterRequests.toString(), MintGreen),
-                    StatItem("Completed", ov.completedBarterExchanges.toString(), MintGreen),
-                    StatItem("Rejected", ov.rejectedBarterRequests.toString(), DarkTextSecondary),
+                    StatItem("Total Requests", ov.totalBarterRequests.toString(), MaterialTheme.colorScheme.primary),
+                    StatItem("Pending", ov.pendingBarterRequests.toString(), VillageNovaTheme.colors.onAccentContainer),
+                    StatItem("Accepted", ov.acceptedBarterRequests.toString(), MaterialTheme.colorScheme.primary),
+                    StatItem("Completed", ov.completedBarterExchanges.toString(), MaterialTheme.colorScheme.primary),
+                    StatItem("Rejected", ov.rejectedBarterRequests.toString(), VillageNovaTheme.colors.textSecondary),
                     StatItem("Disputed", ov.disputedBarterExchanges.toString(), MaterialTheme.colorScheme.error)
                 )
             )
@@ -149,11 +144,11 @@ fun AdminOverviewSection(
             )
             StatGrid(
                 items = listOf(
-                    StatItem("Simulated Tx (DEMO)", ov.totalSimulatedTransactions.toString(), HarvestYellow),
-                    StatItem("Demo Success", ov.successfulDemoPayments.toString(), MintGreen),
+                    StatItem("Simulated Tx (DEMO)", ov.totalSimulatedTransactions.toString(), VillageNovaTheme.colors.onAccentContainer),
+                    StatItem("Demo Success", ov.successfulDemoPayments.toString(), MaterialTheme.colorScheme.primary),
                     StatItem("Demo Failed", ov.failedDemoPayments.toString(), MaterialTheme.colorScheme.error),
-                    StatItem("COD Orders", ov.codOrders.toString(), MintGreen),
-                    StatItem("COD Pending", ov.pendingCodPayments.toString(), HarvestYellow),
+                    StatItem("COD Orders", ov.codOrders.toString(), MaterialTheme.colorScheme.primary),
+                    StatItem("COD Pending", ov.pendingCodPayments.toString(), VillageNovaTheme.colors.onAccentContainer),
                     StatItem("Open Risk Flags", ov.openRiskFlags.toString(), MaterialTheme.colorScheme.error)
                 )
             )
@@ -163,21 +158,21 @@ fun AdminOverviewSection(
             AdminChartCard(
                 title = "User Registration Activity",
                 points = ov.userRegistrationsChart,
-                barColor = MintGreen
+                barColor = MaterialTheme.colorScheme.primary
             )
         }
         item {
             AdminChartCard(
                 title = "Order Activity",
                 points = ov.orderActivityChart,
-                barColor = HarvestYellow
+                barColor = VillageNovaTheme.colors.accent
             )
         }
         item {
             AdminChartCard(
                 title = "Product Category Distribution",
                 points = ov.categoryDistributionChart,
-                barColor = MintGreen
+                barColor = MaterialTheme.colorScheme.primary
             )
         }
         item {
@@ -186,14 +181,14 @@ fun AdminOverviewSection(
                 points = ov.monthlyActivityChart.map {
                     AdminChartPoint(it.month, it.users + it.orders + it.barters + it.products)
                 },
-                barColor = HarvestYellow
+                barColor = VillageNovaTheme.colors.accent
             )
         }
         item {
             AdminChartCard(
                 title = "Barter Activity Overview",
                 points = ov.barterOverviewChart,
-                barColor = MintGreen
+                barColor = MaterialTheme.colorScheme.primary
             )
         }
     }
@@ -220,8 +215,8 @@ fun AdminAnalyticsSection(
         item {
             Surface(
                 shape = MaterialTheme.shapes.large,
-                color = DarkForestSurface,
-                border = BorderStroke(1.dp, DarkOutline)
+                color = MaterialTheme.colorScheme.surface,
+                border = BorderStroke(1.dp, VillageNovaTheme.colors.cardBorder)
             ) {
                 Column(
                     modifier = Modifier.fillMaxWidth().padding(14.dp),
@@ -230,15 +225,17 @@ fun AdminAnalyticsSection(
                     Text(
                         text = "CSV Reports Export (Sanitized DB Records)",
                         style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-                        color = MintGreen
+                        color = MaterialTheme.colorScheme.primary
                     )
                     LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         items(listOf("analytics", "users", "products", "orders", "barter")) { type ->
                             OutlinedButton(
                                 onClick = { viewModel.exportCsv(type) },
                                 enabled = !state.isMutating,
-                                border = BorderStroke(1.dp, MintGreen.copy(alpha = 0.7f)),
-                                colors = ButtonDefaults.outlinedButtonColors(contentColor = MintGreen)
+                                border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.6f)),
+                                colors = ButtonDefaults.outlinedButtonColors(
+                                    contentColor = MaterialTheme.colorScheme.primary
+                                )
                             ) {
                                 Text("Export ${type.replaceFirstChar { it.uppercase() }} CSV")
                             }
@@ -252,7 +249,7 @@ fun AdminAnalyticsSection(
             AdminChartCard(
                 title = "District-Wise User Distribution",
                 points = report.districtUsers.map { AdminChartPoint(it.district, it.count) },
-                barColor = MintGreen
+                barColor = MaterialTheme.colorScheme.primary
             )
         }
 
@@ -260,7 +257,7 @@ fun AdminAnalyticsSection(
             AdminChartCard(
                 title = "District-Wise Seller Distribution",
                 points = report.districtSellers.map { AdminChartPoint(it.district, it.count) },
-                barColor = HarvestYellow
+                barColor = VillageNovaTheme.colors.accent
             )
         }
 
@@ -268,15 +265,15 @@ fun AdminAnalyticsSection(
             AdminChartCard(
                 title = "Monthly Registration Statistics",
                 points = report.monthlyRegistrations.map { AdminChartPoint(it.month, it.users) },
-                barColor = MintGreen
+                barColor = MaterialTheme.colorScheme.primary
             )
         }
 
         item {
             Surface(
                 shape = MaterialTheme.shapes.large,
-                color = DarkForestSurface,
-                border = BorderStroke(1.dp, DarkOutline)
+                color = MaterialTheme.colorScheme.surface,
+                border = BorderStroke(1.dp, VillageNovaTheme.colors.cardBorder)
             ) {
                 Column(
                     modifier = Modifier.fillMaxWidth().padding(14.dp),
@@ -285,38 +282,46 @@ fun AdminAnalyticsSection(
                     Text(
                         text = "Popular Categories & Best-Selling Products",
                         style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-                        color = DarkTextPrimary
+                        color = VillageNovaTheme.colors.textPrimary
                     )
                     Text(
                         text = "Orders in range: ${report.totalOrderTrendCount} • Barters in range: ${report.totalBarterTrendCount}",
                         style = MaterialTheme.typography.bodySmall,
-                        color = HarvestYellow
+                        color = VillageNovaTheme.colors.onAccentContainer
                     )
-                    HorizontalDivider(color = DarkOutline)
+                    HorizontalDivider(color = VillageNovaTheme.colors.cardBorder)
                     report.popularCategories.take(8).forEach { cat ->
                         Row(
                             modifier = Modifier.fillMaxWidth(),
                             horizontalArrangement = Arrangement.SpaceBetween
                         ) {
-                            Text(cat.category, color = DarkTextPrimary, modifier = Modifier.weight(1f))
+                            Text(
+                                cat.category,
+                                color = VillageNovaTheme.colors.textPrimary,
+                                modifier = Modifier.weight(1f)
+                            )
                             Text(
                                 "${cat.listedCount} listed • ${cat.unitsSold} sold",
-                                color = MintGreen,
+                                color = MaterialTheme.colorScheme.primary,
                                 style = MaterialTheme.typography.bodySmall
                             )
                         }
                     }
                     if (report.bestSellingProducts.isNotEmpty()) {
-                        HorizontalDivider(color = DarkOutline)
+                        HorizontalDivider(color = VillageNovaTheme.colors.cardBorder)
                         report.bestSellingProducts.take(6).forEach { p ->
                             Row(
                                 modifier = Modifier.fillMaxWidth(),
                                 horizontalArrangement = Arrangement.SpaceBetween
                             ) {
-                                Text(p.productName, color = DarkTextPrimary, modifier = Modifier.weight(1f))
+                                Text(
+                                    p.productName,
+                                    color = VillageNovaTheme.colors.textPrimary,
+                                    modifier = Modifier.weight(1f)
+                                )
                                 Text(
                                     "${p.unitsSold} sold • ${Formatters.formatCurrency(p.revenue)}",
-                                    color = HarvestYellow,
+                                    color = VillageNovaTheme.colors.onAccentContainer,
                                     style = MaterialTheme.typography.bodySmall
                                 )
                             }
@@ -341,7 +346,7 @@ private fun AdminDateRangeRow(
                 label = { Text(range.label) },
                 colors = FilterChipDefaults.filterChipColors(
                     selectedContainerColor = ForestGreen,
-                    selectedLabelColor = DarkTextPrimary
+                    selectedLabelColor = PureWhite
                 )
             )
         }
@@ -352,22 +357,25 @@ private data class StatItem(val title: String, val value: String, val color: Col
 
 @Composable
 private fun StatGrid(items: List<StatItem>) {
-    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        items.chunked(3).forEach { rowItems ->
+    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        items.chunked(2).forEach { rowItems ->
             Row(
                 modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(8.dp)
+                horizontalArrangement = Arrangement.spacedBy(10.dp)
             ) {
                 rowItems.forEach { stat ->
                     ElevatedCard(
                         modifier = Modifier.weight(1f),
-                        colors = CardDefaults.elevatedCardColors(containerColor = DarkForestSurface)
+                        colors = CardDefaults.elevatedCardColors(
+                            containerColor = MaterialTheme.colorScheme.surface
+                        ),
+                        elevation = CardDefaults.elevatedCardElevation(defaultElevation = 1.dp)
                     ) {
-                        Column(modifier = Modifier.padding(12.dp)) {
+                        Column(modifier = Modifier.padding(14.dp)) {
                             Text(
                                 text = stat.title,
-                                style = MaterialTheme.typography.labelSmall,
-                                color = DarkTextSecondary,
+                                style = MaterialTheme.typography.labelMedium,
+                                color = VillageNovaTheme.colors.textSecondary,
                                 maxLines = 1,
                                 overflow = TextOverflow.Ellipsis
                             )
@@ -380,7 +388,7 @@ private fun StatGrid(items: List<StatItem>) {
                         }
                     }
                 }
-                repeat(3 - rowItems.size) {
+                repeat(2 - rowItems.size) {
                     Spacer(modifier = Modifier.weight(1f))
                 }
             }
@@ -395,7 +403,8 @@ private fun AdminChartCard(
     barColor: Color
 ) {
     ElevatedCard(
-        colors = CardDefaults.elevatedCardColors(containerColor = DarkForestSurface)
+        colors = CardDefaults.elevatedCardColors(containerColor = MaterialTheme.colorScheme.surface),
+        elevation = CardDefaults.elevatedCardElevation(defaultElevation = 1.dp)
     ) {
         Column(
             modifier = Modifier.fillMaxWidth().padding(14.dp),
@@ -404,13 +413,13 @@ private fun AdminChartCard(
             Text(
                 text = title,
                 style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
-                color = DarkTextPrimary
+                color = VillageNovaTheme.colors.textPrimary
             )
             if (points.isEmpty() || points.all { it.count == 0 }) {
                 Text(
                     text = "No activity recorded for this range.",
                     style = MaterialTheme.typography.bodySmall,
-                    color = DarkTextSecondary
+                    color = VillageNovaTheme.colors.textSecondary
                 )
             } else {
                 val maxCount = (points.maxOfOrNull { it.count } ?: 1).coerceAtLeast(1)
@@ -442,19 +451,19 @@ private fun AdminChartCard(
                         Text(
                             text = pt.label,
                             style = MaterialTheme.typography.bodySmall,
-                            color = DarkTextSecondary,
+                            color = VillageNovaTheme.colors.textSecondary,
                             modifier = Modifier.weight(1f),
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis
                         )
                         Surface(
-                            color = DarkForestSurfaceVariant,
+                            color = VillageNovaTheme.colors.softSurface,
                             shape = MaterialTheme.shapes.extraSmall
                         ) {
                             Text(
                                 text = pt.count.toString(),
-                                style = MaterialTheme.typography.labelSmall,
-                                color = barColor,
+                                style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.SemiBold),
+                                color = VillageNovaTheme.colors.textPrimary,
                                 modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp)
                             )
                         }

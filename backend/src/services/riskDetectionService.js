@@ -5,7 +5,7 @@ const { Product } = require('../models/Product');
 const { Order } = require('../models/Order');
 const { BarterRequest } = require('../models/BarterRequest');
 const AppError = require('../utils/AppError');
-const { isValidObjectId, maybeLean, maybeSelect } = require('../utils/validators');
+const { isValidObjectId, maybeLean, maybeSelect, toPlainDoc } = require('../utils/validators');
 
 function classifyRisk(score) {
   if (score >= 75) return 'HIGH';
@@ -232,7 +232,7 @@ function createRiskDetectionService({
         .sort({ createdAt: -1 })
         .limit(safeLimit)
     );
-    return { flags: items };
+    return { flags: items.map(toPlainDoc) };
   }
 
   async function updateFlag(id, admin, action, note = '') {

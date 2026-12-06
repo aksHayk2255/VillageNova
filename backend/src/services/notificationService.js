@@ -1,7 +1,7 @@
 const { Notification } = require('../models/Notification');
 const { User } = require('../models/User');
 const AppError = require('../utils/AppError');
-const { isValidObjectId, maybeLean, maybeSelect } = require('../utils/validators');
+const { isValidObjectId, maybeLean, maybeSelect, toPlainDoc } = require('../utils/validators');
 
 const STATUS_TO_EVENT = {
   CONFIRMED: {
@@ -159,9 +159,11 @@ function createNotificationService(notificationModel = Notification, userModel =
           .limit(50)
       );
 
-      const formatted = notifications.map((n) =>
-        typeof n.toJSON === 'function' ? n.toJSON() : n
-      );
+      const formatted = notifications.map((n) => {
+        const obj = toPlainDoc(n);
+        if (obj && obj.recipientId) obj.recipientId = String(obj.recipientId);
+        return obj;
+      });
       const unreadCount = formatted.filter((n) => !n.isRead).length;
       return {
         notifications: formatted,
