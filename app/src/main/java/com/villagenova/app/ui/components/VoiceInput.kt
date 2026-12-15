@@ -1,7 +1,7 @@
 package com.villagenova.app.ui.components
 
 import android.Manifest
-import android.content.Context
+import android.app.Activity
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Bundle
@@ -12,12 +12,10 @@ import android.speech.tts.TextToSpeech
 import android.speech.tts.UtteranceProgressListener
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.VolumeOff
@@ -28,6 +26,7 @@ import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.FilledIconButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButtonDefaults
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
@@ -45,7 +44,6 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import com.villagenova.app.ui.theme.VillageNovaTheme
-import com.villagenova.app.utils.AppLanguage
 import com.villagenova.app.utils.LocalAppLanguage
 import com.villagenova.app.utils.LocalAppStrings
 import com.villagenova.app.utils.LocalTtsEnabled
@@ -65,27 +63,105 @@ fun VoiceInputButton(
     var errorText by remember { mutableStateOf<String?>(null) }
     var showDialog by remember { mutableStateOf(false) }
     var recognizer by remember { mutableStateOf<SpeechRecognizer?>(null) }
+    var busyRetried by remember { mutableStateOf(false) }
 
-    fun stopRecognizer() {
-        recognizer?.cancel()
-        recognizer?.destroy()
+    fun releaseRecognizer() {
+        val current = recognizer
         recognizer = null
+        if (current != null) {
+            runCatching { current.setRecognitionListener(null) }
+            runCatching { current.destroy() }
+        }
         listening = false
     }
 
-    fun startListening() {
-        errorText = null
-        recognizedText = ""
-        if (!SpeechRecognizer.isRecognitionAvailable(context)) {
+    fun cancelRecognizer() {
+        val current = recognizer
+        recognizer = null
+        if (current != null) {
+            runCatching { current.cancel() }
+            runCatching { current.setRecognitionListener(null) }
+            runCatching { current.destroy() }
+        }
+        listening = false
+    }
+
+    fun buildSpeechIntent(): Intent = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).apply {
+        putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
+        putExtra(RecognizerIntent.EXTRA_LANGUAGE, language.bcp47Tag)
+        putExtra(RecognizerIntent.EXTRA_LANGUAGE_PREFERENCE, language.bcp47Tag)
+        putExtra(RecognizerIntent.EXTRA_CALLING_PACKAGE, context.packageName)
+        putExtra(RecognizerIntent.EXTRA_PARTIAL_RESULTS, true)
+        putExtra(RecognizerIntent.EXTRA_MAX_RESULTS, 5)
+        putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_COMPLETE_SILENCE_LENGTH_MILLIS, 1500L)
+        putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_POSSIBLY_COMPLETE_SILENCE_LENGTH_MILLIS, 1500L)
+        putExtra(RecognizerIntent.EXTRA_PROMPT, strings.tapMicToSpeak)
+    }
+
+    val systemSpeechLauncher = rememberLauncherForActivityResult(
+        ActivityResultContracts.StartActivityForResult()
+    ) { result ->
+        listening = false
+        if (result.resultCode == Activity.RESULT_OK) {
+            val matches = result.data?.getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS)
+            val spoken = matches?.firstOrNull()?.trim().orEmpty()
+            if (spoken.isNotBlank()) {
+                recognizedText = spoken
+                errorText = null
+                showDialog = true
+            } else {
+                errorText = strings.voiceNoSpeechError
+                showDialog = true
+            }
+        } else if (result.resultCode != Activity.RESULT_CANCELED) {
             errorText = strings.voiceUnavailableError
             showDialog = true
+        }
+    }
+
+    fun launchSystemSpeechFallback(): Boolean {
+        val intent = buildSpeechIntent()
+        val canResolve = intent.resolveActivity(context.packageManager) != null
+        if (!canResolve) return false
+        return runCatching {
+            systemSpeechLauncher.launch(intent)
+            true
+        }.getOrDefault(false)
+    }
+
+    fun startListening(isRetry: Boolean = false) {
+        cancelRecognizer()
+        errorText = null
+        recognizedText = ""
+        if (!isRetry) {
+            busyRetried = false
+        }
+
+        if (!SpeechRecognizer.isRecognitionAvailable(context)) {
+            if (!launchSystemSpeechFallback()) {
+                errorText = strings.voiceUnavailableError
+                showDialog = true
+            }
             return
         }
-        val speechRecognizer = SpeechRecognizer.createSpeechRecognizer(context)
+
+        val speechRecognizer = runCatching {
+            SpeechRecognizer.createSpeechRecognizer(context)
+        }.getOrNull()
+
+        if (speechRecognizer == null) {
+            if (!launchSystemSpeechFallback()) {
+                errorText = strings.voiceUnavailableError
+                showDialog = true
+            }
+            return
+        }
+
         recognizer = speechRecognizer
         speechRecognizer.setRecognitionListener(object : RecognitionListener {
             override fun onReadyForSpeech(params: Bundle?) {
                 listening = true
+                errorText = null
             }
 
             override fun onBeginningOfSpeech() = Unit
@@ -96,27 +172,50 @@ fun VoiceInputButton(
             }
 
             override fun onError(error: Int) {
-                listening = false
+                if (error == SpeechRecognizer.ERROR_RECOGNIZER_BUSY && !busyRetried) {
+                    busyRetried = true
+                    releaseRecognizer()
+                    startListening(isRetry = true)
+                    return
+                }
+
+                releaseRecognizer()
+
+                if ((error == SpeechRecognizer.ERROR_NO_MATCH ||
+                        error == SpeechRecognizer.ERROR_SPEECH_TIMEOUT) &&
+                    recognizedText.isNotBlank()
+                ) {
+                    errorText = null
+                    showDialog = true
+                    return
+                }
+
                 errorText = when (error) {
-                    SpeechRecognizer.ERROR_NO_MATCH -> strings.voiceNoSpeechError
+                    SpeechRecognizer.ERROR_NO_MATCH,
+                    SpeechRecognizer.ERROR_SPEECH_TIMEOUT -> strings.voiceNoSpeechError
+                    SpeechRecognizer.ERROR_INSUFFICIENT_PERMISSIONS -> strings.micPermissionDeniedError
                     SpeechRecognizer.ERROR_NETWORK,
                     SpeechRecognizer.ERROR_NETWORK_TIMEOUT -> strings.voiceNetworkError
                     SpeechRecognizer.ERROR_LANGUAGE_NOT_SUPPORTED,
                     SpeechRecognizer.ERROR_LANGUAGE_UNAVAILABLE -> strings.voiceUnsupportedLanguageError
                     SpeechRecognizer.ERROR_AUDIO,
                     SpeechRecognizer.ERROR_CLIENT,
-                    SpeechRecognizer.ERROR_SERVER -> strings.voiceUnavailableError
+                    SpeechRecognizer.ERROR_SERVER,
+                    SpeechRecognizer.ERROR_RECOGNIZER_BUSY -> strings.voiceUnavailableError
                     else -> strings.voiceUnavailableError
                 }
                 showDialog = true
             }
 
             override fun onResults(results: Bundle) {
-                listening = false
                 val matches = results.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION)
-                recognizedText = matches?.firstOrNull().orEmpty()
-                showDialog = recognizedText.isNotBlank()
-                if (recognizedText.isBlank()) {
+                val finalText = matches?.firstOrNull()?.trim().orEmpty().ifBlank { recognizedText.trim() }
+                releaseRecognizer()
+                if (finalText.isNotBlank()) {
+                    recognizedText = finalText
+                    errorText = null
+                    showDialog = true
+                } else {
                     errorText = strings.voiceNoSpeechError
                     showDialog = true
                 }
@@ -124,20 +223,28 @@ fun VoiceInputButton(
 
             override fun onPartialResults(partialResults: Bundle) {
                 val matches = partialResults.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION)
-                if (!matches.isNullOrEmpty()) recognizedText = matches[0]
+                val partial = matches?.firstOrNull()?.trim().orEmpty()
+                if (partial.isNotBlank()) {
+                    recognizedText = partial
+                }
             }
 
             override fun onEvent(eventType: Int, params: Bundle?) = Unit
         })
 
-        val intent = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).apply {
-            putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
-            putExtra(RecognizerIntent.EXTRA_LANGUAGE, language.bcp47Tag)
-            putExtra(RecognizerIntent.EXTRA_PARTIAL_RESULTS, true)
-            putExtra(RecognizerIntent.EXTRA_PROMPT, strings.tapMicToSpeak)
-        }
         listening = true
-        speechRecognizer.startListening(intent)
+        showDialog = true
+        runCatching {
+            speechRecognizer.startListening(buildSpeechIntent())
+        }.onFailure {
+            releaseRecognizer()
+            if (!launchSystemSpeechFallback()) {
+                errorText = strings.voiceUnavailableError
+                showDialog = true
+            } else {
+                showDialog = false
+            }
+        }
     }
 
     val permissionLauncher = rememberLauncherForActivityResult(
@@ -150,7 +257,7 @@ fun VoiceInputButton(
     }
 
     DisposableEffect(Unit) {
-        onDispose { stopRecognizer() }
+        onDispose { cancelRecognizer() }
     }
 
     fun launchWithPermission() {
@@ -166,7 +273,8 @@ fun VoiceInputButton(
     FilledIconButton(
         onClick = {
             if (listening) {
-                stopRecognizer()
+                runCatching { recognizer?.stopListening() }
+                listening = false
             } else {
                 launchWithPermission()
             }
@@ -195,17 +303,27 @@ fun VoiceInputButton(
 
     if (showDialog) {
         AlertDialog(
-            onDismissRequest = { showDialog = false },
+            onDismissRequest = {
+                cancelRecognizer()
+                showDialog = false
+            },
             title = { Text(if (listening) strings.listeningInLanguage else strings.recognizedSpeechLabel) },
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     if (!errorText.isNullOrBlank()) {
                         Text(text = errorText.orEmpty())
                     } else {
+                        if (listening) {
+                            LinearProgressIndicator(modifier = Modifier.fillMaxWidth())
+                        }
                         OutlinedTextField(
                             value = recognizedText,
                             onValueChange = { recognizedText = it },
-                            label = { Text(strings.recognizedSpeechLabel) },
+                            label = {
+                                Text(
+                                    if (listening) strings.tapMicToSpeak else strings.recognizedSpeechLabel
+                                )
+                            },
                             modifier = Modifier.fillMaxWidth()
                         )
                         if (listening) {
@@ -218,27 +336,39 @@ fun VoiceInputButton(
                 }
             },
             confirmButton = {
-                TextButton(
-                    onClick = {
-                        val query = recognizedText.trim()
-                        if (query.isNotBlank()) {
-                            showDialog = false
-                            onRecognized(query)
+                if (listening) {
+                    TextButton(
+                        onClick = {
+                            runCatching { recognizer?.stopListening() }
+                            listening = false
                         }
-                    },
-                    enabled = recognizedText.isNotBlank()
-                ) { Text(strings.submitVoiceQuery) }
+                    ) { Text(strings.stopListeningFallback()) }
+                } else {
+                    TextButton(
+                        onClick = {
+                            val query = recognizedText.trim()
+                            if (query.isNotBlank()) {
+                                cancelRecognizer()
+                                showDialog = false
+                                onRecognized(query)
+                            }
+                        },
+                        enabled = recognizedText.isNotBlank()
+                    ) { Text(strings.submitVoiceQuery) }
+                }
             },
             dismissButton = {
                 Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                    if (errorText != null) {
+                    if (!listening && (errorText != null || recognizedText.isNotBlank())) {
                         TextButton(onClick = {
                             errorText = null
-                            showDialog = false
                             launchWithPermission()
                         }) { Text(strings.retryVoice) }
                     }
-                    TextButton(onClick = { stopRecognizer(); showDialog = false }) {
+                    TextButton(onClick = {
+                        cancelRecognizer()
+                        showDialog = false
+                    }) {
                         Text(strings.stopSpeakingCdFallback())
                     }
                 }
@@ -252,6 +382,9 @@ private fun com.villagenova.app.utils.VillageNovaStrings.voiceSearchCdFallback()
 
 private fun com.villagenova.app.utils.VillageNovaStrings.stopSpeakingCdFallback(): String =
     "Cancel"
+
+private fun com.villagenova.app.utils.VillageNovaStrings.stopListeningFallback(): String =
+    "Done"
 
 @Composable
 fun SpeakerButton(
