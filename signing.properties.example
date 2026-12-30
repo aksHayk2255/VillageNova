@@ -1,0 +1,7 @@
+# Copy to signing.properties (gitignored) or pass via environment variables / -P flags
+# Never commit signing.properties or your .jks keystore file.
+RELEASE_STORE_FILE=villagenova-release.jks
+RELEASE_STORE_PASSWORD=replace_with_keystore_password
+RELEASE_KEY_ALIAS=villagenova
+RELEASE_KEY_PASSWORD=replace_with_key_password
+RELEASE_API_BASE_URL=https://villagenova-api.onrender.com/api/

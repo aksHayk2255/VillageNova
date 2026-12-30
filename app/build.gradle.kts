@@ -1,4 +1,5 @@
 import java.util.Properties
+import org.gradle.api.GradleException
 
 plugins {
     alias(libs.plugins.android.application)
@@ -11,21 +12,69 @@ val localProperties = Properties().apply {
         propertiesFile.inputStream().use { load(it) }
     }
 }
-val mapsApiKey = providers.gradleProperty("MAPS_API_KEY")
-    .orElse(providers.environmentVariable("MAPS_API_KEY"))
-    .orElse(localProperties.getProperty("MAPS_API_KEY") ?: "")
-    .get()
+val signingProperties = Properties().apply {
+    val propertiesFile = rootProject.file("signing.properties")
+    if (propertiesFile.exists()) {
+        propertiesFile.inputStream().use { load(it) }
+    }
+}
+
+fun resolveConfigValue(key: String, defaultValue: String = ""): String =
+    providers.gradleProperty(key)
+        .orElse(providers.environmentVariable(key))
+        .orElse(localProperties.getProperty(key) ?: signingProperties.getProperty(key) ?: defaultValue)
+        .get()
+
+val mapsApiKey = resolveConfigValue("MAPS_API_KEY")
 val mapsConfigured = mapsApiKey.isNotBlank() &&
     !mapsApiKey.contains("your_", ignoreCase = true) &&
     !mapsApiKey.contains("placeholder", ignoreCase = true)
-val debugApiBaseUrl = providers.gradleProperty("DEBUG_API_BASE_URL")
-    .orElse(providers.environmentVariable("DEBUG_API_BASE_URL"))
-    .orElse(localProperties.getProperty("DEBUG_API_BASE_URL") ?: "http://10.0.2.2:5000/api/")
-    .get()
-val releaseApiBaseUrl = providers.gradleProperty("RELEASE_API_BASE_URL")
-    .orElse(providers.environmentVariable("RELEASE_API_BASE_URL"))
-    .orElse(localProperties.getProperty("RELEASE_API_BASE_URL") ?: "https://api.villagenova.in/api/")
-    .get()
+val debugApiBaseUrl = resolveConfigValue("DEBUG_API_BASE_URL", "http://10.0.2.2:5000/api/")
+val releaseApiBaseUrl = resolveConfigValue("RELEASE_API_BASE_URL", "https://api.villagenova.in/api/")
+
+val releaseStoreFile = resolveConfigValue("RELEASE_STORE_FILE")
+val releaseStorePassword = resolveConfigValue("RELEASE_STORE_PASSWORD")
+val releaseKeyAlias = resolveConfigValue("RELEASE_KEY_ALIAS")
+val releaseKeyPassword = resolveConfigValue("RELEASE_KEY_PASSWORD")
+val releaseSigningConfigured = releaseStoreFile.isNotBlank() &&
+    releaseStorePassword.isNotBlank() &&
+    releaseKeyAlias.isNotBlank() &&
+    releaseKeyPassword.isNotBlank()
+
+val isReleaseTaskRequested = gradle.startParameter.taskNames.any {
+    it.contains("Release", ignoreCase = true)
+}
+if (isReleaseTaskRequested) {
+    val normalizedReleaseUrl = releaseApiBaseUrl.trim().lowercase()
+    if (!normalizedReleaseUrl.startsWith("https://")) {
+        throw GradleException(
+            "RELEASE_API_BASE_URL must use HTTPS for release builds. Current value: '$releaseApiBaseUrl'"
+        )
+    }
+    if (!normalizedReleaseUrl.endsWith("/")) {
+        throw GradleException(
+            "RELEASE_API_BASE_URL must end with '/'. Current value: '$releaseApiBaseUrl'"
+        )
+    }
+    if (normalizedReleaseUrl.contains("localhost") ||
+        normalizedReleaseUrl.contains("127.0.0.1") ||
+        normalizedReleaseUrl.contains("10.0.2.2")
+    ) {
+        throw GradleException(
+            "RELEASE_API_BASE_URL must never point to localhost or emulator addresses in release builds."
+        )
+    }
+    if (!releaseSigningConfigured) {
+        throw GradleException(
+            "Release signing credentials are missing. Provide RELEASE_STORE_FILE, RELEASE_STORE_PASSWORD, RELEASE_KEY_ALIAS, and RELEASE_KEY_PASSWORD via Gradle properties, environment variables, or signing.properties."
+        )
+    }
+    if (!rootProject.file(releaseStoreFile).exists()) {
+        throw GradleException(
+            "Release keystore file not found at '$releaseStoreFile'."
+        )
+    }
+}
 
 android {
     namespace = "com.villagenova.app"
@@ -43,11 +92,25 @@ android {
         manifestPlaceholders["MAPS_API_KEY"] = mapsApiKey
     }
 
+    signingConfigs {
+        create("release") {
+            if (releaseSigningConfigured) {
+                storeFile = rootProject.file(releaseStoreFile)
+                storePassword = releaseStorePassword
+                keyAlias = releaseKeyAlias
+                keyPassword = releaseKeyPassword
+            }
+        }
+    }
+
     buildTypes {
         debug {
             buildConfigField("String", "API_BASE_URL", "\"${debugApiBaseUrl.replace("\\", "\\\\").replace("\"", "\\\"")}\"")
         }
         release {
+            if (releaseSigningConfigured) {
+                signingConfig = signingConfigs.getByName("release")
+            }
             buildConfigField("String", "API_BASE_URL", "\"${releaseApiBaseUrl.replace("\\", "\\\\").replace("\"", "\\\"")}\"")
             isMinifyEnabled = false
             proguardFiles(

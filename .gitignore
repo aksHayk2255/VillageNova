@@ -8,3 +8,9 @@ build/
 app/build/
 node_modules/
 *.iml
+
+# Database backups & signing secrets
+backup/
+*.jks
+*.keystore
+signing.properties
